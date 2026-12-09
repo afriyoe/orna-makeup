@@ -1,14 +1,16 @@
 // ==UserScript==
 // @name         ORNA Makeup Studio - Generate (ChatGPT)
 // @namespace    ornakuy
-// @version      1.0.3
-// @description  Jembatan dashboard ORNA Makeup Studio ↔ ChatGPT. Dashboard mengirim job (prompt + kanvas UV + foto referensi), tab ChatGPT khusus (chatgpt.com/?orna=makeup) membuat gambarnya di temporary chat baru, hasilnya otomatis kembali ke tab Generate AI di dashboard. Tanpa server, semua lewat penyimpanan Tampermonkey di browser ini.
+// @version      1.1.0
+// @description  Jembatan dashboard ORNA Makeup Studio ↔ ChatGPT. Dashboard mengirim job (prompt + kanvas UV + foto referensi), tab ChatGPT khusus (chatgpt.com/?orna=makeup) membuat gambarnya di temporary chat baru, hasilnya otomatis kembali ke tab Generate AI di dashboard. Bisa lokal (dashboard & ChatGPT di browser yang sama) atau lewat GitHub (dashboard di perangkat/browser mana pun, ChatGPT di VPS).
 // @match        https://chatgpt.com/*
 // @match        https://afriyoe.github.io/orna-makeup/*
 // @match        http://localhost:8765/*
 // @grant        GM_getValue
 // @grant        GM_setValue
 // @grant        GM_addValueChangeListener
+// @grant        GM_xmlhttpRequest
+// @connect      api.github.com
 // @updateURL    https://raw.githubusercontent.com/afriyoe/orna-makeup/main/tampermonkey/orna-makeup-autogen.user.js
 // @downloadURL  https://raw.githubusercontent.com/afriyoe/orna-makeup/main/tampermonkey/orna-makeup-autogen.user.js
 // @run-at       document-start
@@ -18,7 +20,7 @@
   if (/chatgpt\.com$/.test(location.hostname) && /[?&#]orna=makeup/.test(location.search + location.hash)) sessionStorage.setItem('orna_tab', 'makeup');
   while (!document.body) await new Promise(r => setTimeout(r, 50));
   await new Promise(r => document.readyState === 'complete' ? r() : window.addEventListener('load', r, { once: true }));
-  const VERSION = '1.0.3';
+  const VERSION = '1.1.0';
   const S = { get: (k, d) => GM_getValue('mk_' + k, d), set: (k, v) => GM_setValue('mk_' + k, v) };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -59,7 +61,7 @@
     pill.textContent = '💄 Jadikan tab Makeup';
     pill.title = 'ORNA Makeup Studio: pakai tab ini untuk generate makeup dari dashboard';
     pill.style.cssText = 'position:fixed;left:14px;bottom:90px;z-index:99999;background:#2a1730;color:#f4eaf3;border:1px solid #ff4f93;border-radius:999px;padding:6px 12px;font:12px system-ui;cursor:pointer;opacity:.85';
-    pill.onclick = () => { sessionStorage.setItem('orna_tab', 'makeup'); location.href = 'https://chatgpt.com/?temporary-chat=true'; };
+    pill.onclick = () => { sessionStorage.setItem('orna_tab', 'makeup'); location.href = 'https://chatgpt.com/'; };
     document.body.appendChild(pill);
     return;
   }
@@ -73,7 +75,7 @@
   box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>💄 ORNA Makeup Bot</b>
     <label style="cursor:pointer"><input type="checkbox" id="mkOn"> aktif</label></div>
     <div id="mkStat" style="color:#d8c3d6;min-height:30px;white-space:pre-wrap"></div>
-    <div style="display:flex;gap:6px;margin-top:6px"><button id="mkNow" style="flex:1">▶ Cek antrean</button><button id="mkClr">🗑</button></div>`;
+    <div style="display:flex;gap:6px;margin-top:6px"><button id="mkNow" style="flex:1">▶ Cek antrean</button><button id="mkCfg">⚙</button><button id="mkClr">🗑</button></div>`;
   document.body.appendChild(box);
   box.querySelectorAll('button').forEach(b => b.style.cssText = 'background:#2a1730;color:#f4eaf3;border:1px solid #ff4f93;border-radius:8px;padding:5px 8px;cursor:pointer');
   const logEl = box.querySelector('#mkStat');
@@ -81,6 +83,7 @@
   on.checked = S.get('on', true);
   on.onchange = () => { S.set('on', on.checked); if (on.checked) tick(true); else { setSt(null); status('Dimatikan'); } };
   box.querySelector('#mkNow').onclick = () => tick(true);
+  box.querySelector('#mkCfg').onclick = () => { const t = prompt('Token GitHub (fine-grained, repo orna-makeup, Contents: Read & write) untuk mode VPS / beda browser. Kosongkan = hanya mode lokal:', S.get('ghToken', '')); if (t !== null) { S.set('ghToken', t.trim()); status(t.trim() ? 'Token disimpan, mode GitHub aktif' : 'Mode lokal saja'); tick(true); } };
   box.querySelector('#mkClr').onclick = () => { if (confirmClear()) { S.set('queue', []); setSt(null); status('Antrean dikosongkan'); } };
   function confirmClear() { return (S.get('queue', []) || []).length === 0 || window.confirm('Kosongkan antrean makeup?'); }
 
@@ -145,7 +148,39 @@
     return await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(String(fr.result)); fr.readAsDataURL(b); });
   }
 
-  function pushResult(obj) { const res = S.get('results', []) || []; res.push(obj); S.set('results', res); }
+  // ---------- antrean GitHub (branch gen-queue di afriyoe/orna-makeup) ----------
+  const GH = { repo: 'afriyoe/orna-makeup', branch: 'gen-queue' };
+  function ghReq(method, path, body, accept) {
+    const tok = S.get('ghToken', ''); if (!tok) return Promise.reject(new Error('token GitHub belum diisi (⚙)'));
+    return new Promise((res, rej) => GM_xmlhttpRequest({ method, url: 'https://api.github.com' + path, data: body ? JSON.stringify(body) : undefined,
+      headers: { Authorization: 'Bearer ' + tok, Accept: accept || 'application/vnd.github+json', 'Content-Type': 'application/json' }, timeout: 120000,
+      onload: r => (r.status >= 200 && r.status < 300) ? res(r.responseText ? (accept ? r.responseText : JSON.parse(r.responseText)) : null) : rej(new Error(method + ' ' + r.status + ' ' + (r.responseText || '').slice(0, 120))),
+      onerror: () => rej(new Error('jaringan')), ontimeout: () => rej(new Error('timeout')) }));
+  }
+  const ghPath = p => `/repos/${GH.repo}/contents/${p}`;
+  async function ghPut(path, b64, msg) { let sha; try { sha = (await ghReq('GET', ghPath(path) + `?ref=${GH.branch}`)).sha; } catch (e) {} return ghReq('PUT', ghPath(path), { message: msg, content: b64, branch: GH.branch, sha }); }
+  const b64json = o => btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+  async function ghNextJob() {
+    let list = []; try { list = await ghReq('GET', ghPath('jobs') + `?ref=${GH.branch}`); } catch (e) { if (/404/.test(e.message)) return null; throw e; }
+    for (const f of list.filter(f => f.name.endsWith('.json')).sort((a, b) => a.name.localeCompare(b.name))) {
+      const id = f.name.replace(/\.json$/, '');
+      try { await ghReq('GET', ghPath(`results/${id}/claimed.json`) + `?ref=${GH.branch}`); continue; } catch (e) { /* not claimed */ }
+      await ghPut(`results/${id}/claimed.json`, b64json({ by: navigator.userAgent.slice(0, 60), at: new Date().toISOString() }), `claim ${id}`);
+      const job = JSON.parse(await ghReq('GET', ghPath(`jobs/${f.name}`) + `?ref=${GH.branch}`, null, 'application/vnd.github.raw'));
+      job._gh = true; return job;
+    }
+    return null;
+  }
+  async function ghPushResult(obj) {
+    const id = obj.jobId;
+    if (obj.error) return ghPut(`results/${id}/${obj.n}.error.json`, b64json({ error: obj.error }), `error ${id} #${obj.n}`);
+    return ghPut(`results/${id}/${obj.n}.png`, obj.dataUrl.split(',')[1], `result ${id} #${obj.n}`);
+  }
+
+  async function pushResult(obj) {
+    if (st() && st().job && st().job._gh) { try { await ghPushResult(obj); } catch (e) { status('⚠ upload GitHub: ' + e.message); } return; }
+    const res = S.get('results', []) || []; res.push(obj); S.set('results', res);
+  }
 
   async function tick(force) {
     if (!S.get('on', true)) { status('Mati. Centang "aktif".'); return; }
@@ -155,27 +190,29 @@
       if (s && s.phase === 'wait') {
         try {
           const dataUrl = await collect(s);
-          pushResult({ jobId: s.job.id, n: s.n, dataUrl, meta: s.job.meta, prompt: s.job.prompt });
+          await pushResult({ jobId: s.job.id, n: s.n, dataUrl, meta: s.job.meta, prompt: s.job.prompt });
           status(`✓ hasil ${s.n}/${s.job.count} terkirim ke dashboard`);
-        } catch (e) { pushResult({ jobId: s.job.id, n: s.n, error: e.message }); status('✗ ' + e.message); }
+        } catch (e) { await pushResult({ jobId: s.job.id, n: s.n, error: e.message }); status('✗ ' + e.message); }
         // next copy of the same job?
-        if (s.n < s.job.count) { setSt({ phase: 'start', job: s.job, n: s.n + 1, t: Date.now() }); location.href = 'https://chatgpt.com/?temporary-chat=true'; return; }
+        if (s.n < s.job.count) { setSt({ phase: 'start', job: s.job, n: s.n + 1, t: Date.now() }); location.href = 'https://chatgpt.com/'; return; }
         setSt(null); s = null; await sleep(3000);
       }
       if (s && s.phase === 'start') {
         setSt({ ...s, phase: 'wait', t: Date.now(), imgCount: genImgs().length });
         status(`mengirim job ${s.job.id} (${s.n}/${s.job.count})…`);
-        try { await sendJob(s.job); } catch (e) { setSt(null); pushResult({ jobId: s.job.id, n: s.n, error: e.message }); status('✗ ' + e.message); return; }
+        try { await sendJob(s.job); } catch (e) { await pushResult({ jobId: s.job.id, n: s.n, error: e.message }); setSt(null); status('✗ ' + e.message); return; }
         status(`menunggu gambar ${s.n}/${s.job.count}…`);
         tick.busy = false; return tick();
       }
       const pause = S.get('pauseUntil', 0);
       if (pause > Date.now() && !force) { status(`Jeda (batas ChatGPT) sampai ${new Date(pause).toLocaleTimeString()}`); return; }
       const q = S.get('queue', []) || [];
-      if (!q.length) { status('Menunggu job dari dashboard ORNA Makeup…'); return; }
-      const job = q.shift(); S.set('queue', q);
+      let job = null;
+      if (q.length) { job = q.shift(); S.set('queue', q); }
+      else if (S.get('ghToken', '')) { try { job = await ghNextJob(); } catch (e) { status('⚠ GitHub: ' + e.message); return; } }
+      if (!job) { status(`Menunggu job dari dashboard ORNA Makeup…${S.get('ghToken', '') ? '\n(antrean GitHub dicek tiap 30 dtk)' : '\n(⚙ isi token GitHub untuk mode VPS)'}`); return; }
       setSt({ phase: 'start', job, n: 1, t: Date.now() });
-      location.href = 'https://chatgpt.com/?temporary-chat=true'; // chat baru per gambar (tanpa memori gaya sebelumnya)
+      location.href = 'https://chatgpt.com/'; // chat BARU biasa per gambar (temporary chat tidak boleh generate gambar)
     } catch (e) { status('⚠ ' + e.message); }
     finally { tick.busy = false; }
   }

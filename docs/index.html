@@ -163,12 +163,13 @@ img.zoom{cursor:zoom-in}
     </div>
     <div class="card">
       <h3 style="margin-top:0">Mesin AI</h3>
-      <div class="row"><div><label>Generate pakai</label><select id="gProv"><option value="gemini">Google Gemini (API key)</option><option value="chatgpt">ChatGPT (Tampermonkey)</option></select></div></div>
+      <div class="row"><div><label>Generate pakai</label><select id="gProv"><option value="gemini">Google Gemini (API key)</option><option value="chatgpt">ChatGPT – browser ini (Tampermonkey)</option><option value="chatgpt_gh">ChatGPT – VPS / browser lain (lewat GitHub)</option></select></div></div>
       <div id="gGptBox" class="note" style="display:none">
         <div id="gExt">🔌 Mengecek ekstensi Tampermonkey…</div>
+        <div id="gGhNote" style="display:none;margin-top:4px">🌐 Mode VPS: job disimpan di branch <code>gen-queue</code> repo ini (pakai token di ⚙️ Pengaturan). Di VPS: Tampermonkey + script ini, buka tab ChatGPT makeup, klik ⚙ di panel bot lalu isi token GitHub yang sama. Hasil muncul di sini otomatis (cek tiap 15 dtk), dari browser/perangkat mana pun.</div>
         <ol style="margin:6px 0 0 18px;padding:0">
           <li>Pasang Tampermonkey, lalu <a href="https://raw.githubusercontent.com/afriyoe/orna-makeup/main/tampermonkey/orna-makeup-autogen.user.js" target="_blank">install script ORNA Makeup</a>.</li>
-          <li><a href="https://chatgpt.com/?orna=makeup&temporary-chat=true" target="_blank">Buka tab ChatGPT khusus makeup</a> (biarkan terbuka, sudah login).</li>
+          <li><a href="https://chatgpt.com/?orna=makeup" target="_blank">Buka tab ChatGPT khusus makeup</a> (biarkan terbuka, sudah login).</li>
           <li>Klik Generate di sini → job dikirim ke tab itu → hasil otomatis muncul di bawah.</li>
         </ol>
         <div class="row" style="margin-top:6px"><button class="btn small ghost" onclick="extSend({type:'clear'})">Kosongkan antrean</button></div>
@@ -678,6 +679,7 @@ async function genRun(){
   const prov=$('#gProv').value;
   const key=localStorage.om_gkey||$('#gKey').value.trim();
   if(prov==='gemini' && !key){ toast('Isi Gemini API key dulu (kanan) atau pilih ChatGPT'); return $('#gKey').focus() }
+  if(prov==='chatgpt_gh' && !S.token){ toast('Isi token GitHub di ⚙️ Pengaturan dulu'); return document.querySelector('[data-t=settings]').click() }
   if(prov==='chatgpt' && !EXT.ok){ extSend({type:'ping'}); await new Promise(r=>setTimeout(r,1200)); }
   if(prov==='chatgpt' && !EXT.ok){ $('#gLog').textContent='⚠️ Script Tampermonkey belum terdeteksi di halaman ini. Tekan Ctrl+F5 (refresh) lalu coba lagi; pastikan "Izinkan skrip pengguna" di chrome://extensions sudah ON.'; return; }
   if(!$('#gIdea').value.trim() && !G.refs.length && $('#gStyle').value==='(tanpa gaya – pakai ide saja)'){ return toast('Tulis konsep, tambah foto referensi, atau pilih gaya') }
@@ -688,10 +690,21 @@ async function genRun(){
     const parts=[{text:prompt}];
     if(mode==='paint') parts.push({inline_data:{mime_type:'image/png', data:await toB64Jpeg(`assets/ai_canvas_${tpl}.png`)}});
     for(const f of G.refs) parts.push({inline_data:{mime_type:'image/png', data:await toB64Jpeg(f, 1024)}});
+    if(prov==='chatgpt_gh'){
+      const id='job'+Date.now().toString(36);
+      const images=parts.filter(p=>p.inline_data).map(p=>'data:image/png;base64,'+p.inline_data.data);
+      const job={id, mode, count:n, images, prompt:GPT_PREFIX+prompt, meta:{mode, tpl, region:$('#gRegion').value, side:$('#gSide').value, pair:$('#gPair').value==='1', src:'chatgpt-vps'}};
+      $('#gLog').textContent='📤 Mengirim job ke antrean GitHub…';
+      await ghQueueEnsure();
+      await gh(`/repos/${S.owner}/${S.repo}/contents/jobs/${id}.json`, {method:'PUT', body:JSON.stringify({message:`job ${id}`, branch:'gen-queue', content:b64(JSON.stringify(job))})});
+      const pend=JSON.parse(localStorage.om_ghjobs||'[]'); pend.push({id, count:n, meta:job.meta, prompt:job.prompt, got:[]}); localStorage.om_ghjobs=JSON.stringify(pend);
+      $('#gLog').textContent=`📨 ${n} gambar masuk antrean GitHub (job ${id}). Bot ChatGPT di VPS akan mengambilnya; hasil muncul otomatis.`;
+      ghPoll(); return;
+    }
     if(prov==='chatgpt'){
       const id='job'+Date.now().toString(36);
       const images=parts.filter(p=>p.inline_data).map(p=>'data:image/png;base64,'+p.inline_data.data);
-      extSend({type:'job', job:{id, mode, count:n, images, prompt:'Create an image with your IMAGE GENERATION tool (draw it as a new picture). Do NOT use Python, code, analysis or file editing, and do not give a download link: reply with the generated image only. Square output.\n\n'+prompt,
+      extSend({type:'job', job:{id, mode, count:n, images, prompt:GPT_PREFIX+prompt,
         meta:{mode, tpl, region:$('#gRegion').value, side:$('#gSide').value, pair:$('#gPair').value==='1', src:'chatgpt'}}});
       $('#gLog').textContent=`📨 ${n} gambar diantrekan ke ChatGPT. Hasil akan muncul otomatis di bawah.`;
       return;
@@ -778,6 +791,37 @@ function useResult(id){
   document.querySelector('[data-t=build]').click();
 }
 
+// ------------------------------------------------------------------ GitHub queue (ChatGPT on a VPS / other browser)
+const GPT_PREFIX='Create an image with your IMAGE GENERATION tool (draw it as a new picture). Do NOT use Python, code, analysis or file editing, and do not give a download link: reply with the generated image only. Square output.\n\n';
+async function ghQueueEnsure(){
+  try{ await gh(`/repos/${S.owner}/${S.repo}/git/ref/heads/gen-queue`) }
+  catch(e){ const main=await gh(`/repos/${S.owner}/${S.repo}/git/ref/heads/${S.branch}`);
+    await gh(`/repos/${S.owner}/${S.repo}/git/refs`, {method:'POST', body:JSON.stringify({ref:'refs/heads/gen-queue', sha:main.object.sha})}) }
+}
+let ghPolling=false;
+async function ghPoll(){
+  if(ghPolling) return; ghPolling=true;
+  try{
+    let pend=JSON.parse(localStorage.om_ghjobs||'[]');
+    for(const j of pend){
+      let files=[]; try{ files=await gh(`/repos/${S.owner}/${S.repo}/contents/results/${j.id}?ref=gen-queue`) }catch(e){ continue }
+      for(const f of files){
+        if(j.got.includes(f.name) || f.name==='claimed.json') continue;
+        if(f.name.endsWith('.png')){
+          const r=await fetch(`https://api.github.com/repos/${S.owner}/${S.repo}/contents/results/${j.id}/${f.name}?ref=gen-queue`, {headers:{Authorization:'Bearer '+S.token, Accept:'application/vnd.github.raw'}});
+          const blob=await r.blob(); const url=await new Promise(ok=>{const fr=new FileReader(); fr.onload=()=>ok(fr.result); fr.readAsDataURL(blob)});
+          await addResult(url, {...j.meta, prompt:j.prompt}); $('#gLog').textContent=`✅ Hasil VPS masuk (job ${j.id}, ${f.name})`;
+        } else if(f.name.endsWith('.error.json')) { $('#gLog').textContent=`⚠️ VPS gagal (job ${j.id}, ${f.name})`; }
+        j.got.push(f.name);
+      }
+      if(files.some(f=>f.name==='claimed.json') && !j.claimedShown){ j.claimedShown=true; $('#gLog').textContent=`🤖 Bot VPS sedang mengerjakan job ${j.id}…` }
+    }
+    pend=pend.filter(j=>j.got.filter(n=>n!=='claimed.json').length < j.count && Date.now()-parseInt(j.id.slice(3),36) < 6*3600e3);
+    localStorage.om_ghjobs=JSON.stringify(pend);
+  }catch(e){ console.warn(e) } finally{ ghPolling=false }
+}
+setInterval(()=>{ if(JSON.parse(localStorage.om_ghjobs||'[]').length && S.token) ghPoll() }, 15000);
+
 // ------------------------------------------------------------------ Tampermonkey bridge (ChatGPT)
 const EXT={ok:false, version:null};
 function extSend(m){ window.postMessage({src:'orna-mk-page', ...m}, '*') }
@@ -809,7 +853,7 @@ setInterval(()=>{ if(!EXT.ok) extSend({type:'ping'}) }, 3000);
   const gm=()=>{$('#gModelCustomWrap').style.display=$('#gModel').value==='custom'?'block':'none'}; $('#gModel').onchange=gm; gm();
   const gmode=()=>{document.querySelectorAll('.gPaintOnly').forEach(e=>e.style.display=$('#gMode').value==='paint'?'':'none'); genPromptPreview()};
   $('#gMode').onchange=gmode; gmode();
-  const gprov=()=>{ localStorage.om_gprov=$('#gProv').value; const g=$('#gProv').value==='chatgpt'; $('#gGptBox').style.display=g?'block':'none'; $('#gGemBox').style.display=g?'none':'block'; if(g) extSend({type:'ping'}) };
+  const gprov=()=>{ localStorage.om_gprov=$('#gProv').value; const g=$('#gProv').value.startsWith('chatgpt'); $('#gGptBox').style.display=g?'block':'none'; $('#gGemBox').style.display=g?'none':'block'; if(g) extSend({type:'ping'}); $('#gGhNote').style.display=$('#gProv').value==='chatgpt_gh'?'block':'none'; };
   if(localStorage.om_gprov) $('#gProv').value=localStorage.om_gprov; $('#gProv').onchange=gprov; gprov();
   ['#gSide','#gRefMode'].forEach(q=>$(q).addEventListener('change',genPromptPreview));
   ['#gStyle','#gRegion','#gTpl','#gIdea'].forEach(q=>$(q).addEventListener('input',genPromptPreview));
