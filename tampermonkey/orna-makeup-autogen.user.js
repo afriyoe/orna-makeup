@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA Makeup Studio - Generate (ChatGPT)
 // @namespace    ornakuy
-// @version      1.0.1
+// @version      1.0.2
 // @description  Jembatan dashboard ORNA Makeup Studio ↔ ChatGPT. Dashboard mengirim job (prompt + kanvas UV + foto referensi), tab ChatGPT khusus (chatgpt.com/?orna=makeup) membuat gambarnya di temporary chat baru, hasilnya otomatis kembali ke tab Generate AI di dashboard. Tanpa server, semua lewat penyimpanan Tampermonkey di browser ini.
 // @match        https://chatgpt.com/*
 // @match        https://afriyoe.github.io/orna-makeup/*
@@ -18,7 +18,7 @@
   if (/chatgpt\.com$/.test(location.hostname) && /[?&#]orna=makeup/.test(location.search + location.hash)) sessionStorage.setItem('orna_tab', 'makeup');
   while (!document.body) await new Promise(r => setTimeout(r, 50));
   await new Promise(r => document.readyState === 'complete' ? r() : window.addEventListener('load', r, { once: true }));
-  const VERSION = '1.0.1';
+  const VERSION = '1.0.2';
   const S = { get: (k, d) => GM_getValue('mk_' + k, d), set: (k, v) => GM_setValue('mk_' + k, v) };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -58,7 +58,7 @@
     const pill = document.createElement('button');
     pill.textContent = '💄 Jadikan tab Makeup';
     pill.title = 'ORNA Makeup Studio: pakai tab ini untuk generate makeup dari dashboard';
-    pill.style.cssText = 'position:fixed;right:14px;bottom:90px;z-index:99999;background:#2a1730;color:#f4eaf3;border:1px solid #ff4f93;border-radius:999px;padding:6px 12px;font:12px system-ui;cursor:pointer;opacity:.85';
+    pill.style.cssText = 'position:fixed;left:14px;bottom:90px;z-index:99999;background:#2a1730;color:#f4eaf3;border:1px solid #ff4f93;border-radius:999px;padding:6px 12px;font:12px system-ui;cursor:pointer;opacity:.85';
     pill.onclick = () => { sessionStorage.setItem('orna_tab', 'makeup'); location.href = 'https://chatgpt.com/?temporary-chat=true'; };
     document.body.appendChild(pill);
     return;
