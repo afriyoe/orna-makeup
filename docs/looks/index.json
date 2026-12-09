@@ -1,5 +1,26 @@
 [
  {
+  "slug": "silver-fire",
+  "name": "silver fire",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-09T19:42:52Z",
+  "items": [
+   {
+    "name": "silver fire",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_silver_fire_Face01.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ]
+ },
+ {
   "slug": "strawberry-kawaii-berry",
   "name": "Strawberry Kawaii Berry",
   "template": "blocky",
