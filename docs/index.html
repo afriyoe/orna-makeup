@@ -691,7 +691,7 @@ async function genRun(){
     if(prov==='chatgpt'){
       const id='job'+Date.now().toString(36);
       const images=parts.filter(p=>p.inline_data).map(p=>'data:image/png;base64,'+p.inline_data.data);
-      extSend({type:'job', job:{id, mode, count:n, images, prompt:'Generate the image now (use image generation, square output).\n'+prompt,
+      extSend({type:'job', job:{id, mode, count:n, images, prompt:'Create an image with your IMAGE GENERATION tool (draw it as a new picture). Do NOT use Python, code, analysis or file editing, and do not give a download link: reply with the generated image only. Square output.\n\n'+prompt,
         meta:{mode, tpl, region:$('#gRegion').value, side:$('#gSide').value, pair:$('#gPair').value==='1', src:'chatgpt'}}});
       $('#gLog').textContent=`📨 ${n} gambar diantrekan ke ChatGPT. Hasil akan muncul otomatis di bawah.`;
       return;

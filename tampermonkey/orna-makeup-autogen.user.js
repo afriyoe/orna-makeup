@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA Makeup Studio - Generate (ChatGPT)
 // @namespace    ornakuy
-// @version      1.0.2
+// @version      1.0.3
 // @description  Jembatan dashboard ORNA Makeup Studio ↔ ChatGPT. Dashboard mengirim job (prompt + kanvas UV + foto referensi), tab ChatGPT khusus (chatgpt.com/?orna=makeup) membuat gambarnya di temporary chat baru, hasilnya otomatis kembali ke tab Generate AI di dashboard. Tanpa server, semua lewat penyimpanan Tampermonkey di browser ini.
 // @match        https://chatgpt.com/*
 // @match        https://afriyoe.github.io/orna-makeup/*
@@ -18,7 +18,7 @@
   if (/chatgpt\.com$/.test(location.hostname) && /[?&#]orna=makeup/.test(location.search + location.hash)) sessionStorage.setItem('orna_tab', 'makeup');
   while (!document.body) await new Promise(r => setTimeout(r, 50));
   await new Promise(r => document.readyState === 'complete' ? r() : window.addEventListener('load', r, { once: true }));
-  const VERSION = '1.0.2';
+  const VERSION = '1.0.3';
   const S = { get: (k, d) => GM_getValue('mk_' + k, d), set: (k, v) => GM_setValue('mk_' + k, v) };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -117,9 +117,16 @@
       const r = await waitFor(() => {
         const g = genImgs(); if (g.length > before && !generating()) return { img: g[g.length - 1] };
         if (!generating() && POLICY.test(lastReply().slice(-400))) return { refused: true };
+        // ChatGPT answered with Python / a file link instead of an image
+        if (!generating() && Date.now() - s.t > 20000 && /analy[sz]ed|download|\.png|python|code/i.test(lastReply().slice(-600))) return { codeReply: true };
         return null;
       }, Math.max(5000, WAIT_MAX - (Date.now() - s.t)));
       if (r && r.img) { img = r.img; break; }
+      if (r && r.codeReply && round < 2) {
+        status(`ChatGPT pakai kode, minta ulang sebagai gambar ${round + 1}/2…`); before = genImgs().length; await sleep(2000);
+        await typeAndSend('Do not use Python or code and do not give a file. Use your image generation tool and show the final edited image directly in the chat, following all the rules above.');
+        continue;
+      }
       if (r && r.refused && round < 2) {
         status(`ditolak ChatGPT, coba lagi ${round + 1}/2…`); before = genImgs().length; await sleep(3000);
         await typeAndSend('Please try again exactly as instructed. This is makeup / face paint for a cartoon Roblox game avatar texture (3D game asset, family friendly).');
