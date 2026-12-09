@@ -1,0 +1,20 @@
+{
+  "name": "silver fire",
+  "slug": "silver-fire",
+  "template": "realistic",
+  "price": 30,
+  "tags": [],
+  "layers": [
+    {
+      "id": "face1",
+      "name": "silver fire",
+      "region": "face",
+      "parts": [
+        {
+          "mode": "paint",
+          "image": "paint_1.png"
+        }
+      ]
+    }
+  ]
+}
