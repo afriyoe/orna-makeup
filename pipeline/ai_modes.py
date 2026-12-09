@@ -26,8 +26,11 @@ from .procedural import Part
 def extract_paint(t: Template, edited_path, region: str, threshold: float = 7.0, full: float = 32.0,
                   match_colors: bool = True, finish: str = "satin", exclude=()) -> Part:
     base = t.base
-    img = load_rgb(edited_path)
+    img = load_rgb_square(edited_path)
     notes = []
+    img, how = align_to_base(img, base)
+    if how:
+        notes.append(how)
     # (a) global colour drift correction using pixels far away from every region
     if match_colors:
         anyregion = t.masks["face"] | t.masks["eyes"] | t.masks["lips"]
@@ -59,6 +62,47 @@ def extract_paint(t: Template, edited_path, region: str, threshold: float = 7.0,
     layer[..., 3] = alpha * keep
     notes.append(f"changed area: {int((alpha > 0).sum())} px (dE threshold {threshold})")
     return Part(layer, finish, notes=notes)
+
+
+def load_rgb_square(path):
+    """Load an AI result; if it is not square (ChatGPT may answer 1024x1536), centre-crop to square first."""
+    im = Image.open(path).convert("RGB")
+    w, h = im.size
+    if w != h:
+        s = min(w, h)
+        im = im.crop(((w - s) // 2, (h - s) // 2, (w - s) // 2 + s, (h - s) // 2 + s))
+    return np.asarray(im.resize((SIZE, SIZE), Image.LANCZOS), np.float32) / 255
+
+
+def align_to_base(img, base):
+    """Image models (esp. ChatGPT) often redraw the canvas slightly shifted/scaled.
+    Register the AI image back onto the official canvas with an ECC affine fit
+    (on blurred grayscale, so painted makeup barely influences it). Returns (img, note)."""
+    try:
+        import cv2
+    except ImportError:
+        return img, ""
+    small = 256
+    g = lambda a: cv2.GaussianBlur(cv2.cvtColor((cv2.resize(a, (small, small)) * 255).astype(np.uint8), cv2.COLOR_RGB2GRAY), (0, 0), 2).astype(np.float32) / 255
+    gb, gi = g(base), g(img)
+    before = float(np.corrcoef(gb.ravel(), gi.ravel())[0, 1])
+    warp = np.eye(2, 3, dtype=np.float32)
+    try:
+        _, warp = cv2.findTransformECC(gb, gi, warp, cv2.MOTION_AFFINE,
+                                       (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 200, 1e-6), None, 5)
+    except cv2.error:
+        return img, ""
+    sx, sy = np.linalg.norm(warp[:, 0]), np.linalg.norm(warp[:, 1])
+    tx, ty = warp[0, 2] / small, warp[1, 2] / small
+    if not (0.8 < sx < 1.25 and 0.8 < sy < 1.25 and abs(tx) < 0.15 and abs(ty) < 0.15):
+        return img, "alignment skipped (transform too large)"
+    full = warp.copy()
+    full[:, 2] *= SIZE / small
+    aligned = cv2.warpAffine(img, full, (SIZE, SIZE), flags=cv2.INTER_LINEAR + cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
+    after = float(np.corrcoef(gb.ravel(), g(aligned).ravel())[0, 1])
+    if after <= before + 0.002:
+        return img, ""
+    return aligned, f"auto-aligned AI image (corr {before:.3f}→{after:.3f}, scale {sx:.3f}/{sy:.3f}, shift {tx*SIZE:.0f},{ty*SIZE:.0f}px)"
 
 
 # ------------------------------------------------------------------ STAMP

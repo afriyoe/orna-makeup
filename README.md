@@ -83,6 +83,16 @@ Kepala dipanggil langsung dari katalog lewat `HumanoidDescription` (tidak menyal
 ## Generate AI langsung di dashboard
 Tab **🎨 Generate AI**: isi Gemini API key (aistudio.google.com, disimpan di browser saja) → pilih mode (Paint/Stamp), template, bagian, gaya atau tulis ide → tambah **foto referensi** (maks 3, klik/seret/paste) → **Generate**. Tiap hasil langsung diberi **pratinjau ekstraksi** (hanya makeup, dipotong ke region resmi) → **➕ Pakai di Buat Look** (jadi item Face/Eyes/Lips atau stiker) → Build. Hasil dari Flow/AI lain bisa di-upload ke galeri yang sama.
 
+## Generate lewat ChatGPT (Tampermonkey, seperti Outfit Lab / Poster Bot)
+1. Install `tampermonkey/orna-makeup-autogen.user.js` (Raw → Tampermonkey).
+2. Buka tab **https://chatgpt.com/?orna=makeup** (login, biarkan terbuka).
+3. Dashboard → 🎨 Generate AI → Mesin AI: **ChatGPT** → Generate. Job (prompt + kanvas + foto referensi) dikirim lewat penyimpanan Tampermonkey ke tab itu, tiap gambar dibuat di temporary chat baru, hasil otomatis kembali ke dashboard. Tanpa server.
+Hasil ChatGPT otomatis di-*align* ke kanvas resmi (ECC affine) sebelum diekstrak.
+> Poster Bot perlu 1 baris tambahan supaya tidak ikut jalan di tab makeup — lihat `tampermonkey/PATCH-poster-bot.md`.
+
+## Face mark / tattoo (Left & Right)
+Gaya **Mark** (flame, void scar, smoke eye, cyber tribal, half skull, tribal ink, cybernetic, splatter, garis artistik) + pilihan **Sisi** + **Jual Left+Right**: satu desain otomatis jadi 2 item cermin (`"mirror_pair": true, "side": "left"`). Foto referensi default dipakai sebagai **inspirasi** (desain orisinal) supaya aman dari klaim hak cipta.
+
 ## Face paint lewat AI
 Dashboard → 🤖 AI Studio → Gaya **🎭 Face paint** (kupu-kupu, harimau, kucing, sugar skull, badut, spiderweb, galaxy, tribal, bendera merah putih, pelangi) atau tulis **Ide sendiri** → copy prompt → generate di Google Flow/Gemini/OpenArt dengan kanvas `ai_canvas_<template>.png` → di Buat Look pilih item **Face**, lapisan **Paint**, upload hasilnya.
 

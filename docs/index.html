@@ -131,13 +131,18 @@ img.zoom{cursor:zoom-in}
 <!-- GENERATE -->
 <section id="gen">
   <h2>Generate AI</h2>
-  <p class="lead">Generate makeup / face paint langsung di sini (Google Gemini “Nano Banana”), pakai foto referensi kalau ada, cek pratinjau hasil ekstraksi, lalu kirim ke <b>Buat Look</b> dengan 1 klik.</p>
+  <p class="lead">Generate makeup / face paint langsung di sini (Google Gemini atau ChatGPT lewat Tampermonkey), pakai foto referensi kalau ada, cek pratinjau hasil ekstraksi, lalu kirim ke <b>Buat Look</b> dengan 1 klik.</p>
   <div class="grid g2">
     <div class="card">
       <div class="row">
         <div style="max-width:190px"><label>Mode</label><select id="gMode"><option value="paint">Paint – makeup di wajah (UV)</option><option value="stamp">Stamp – 1 stiker</option></select></div>
         <div style="max-width:170px" class="gPaintOnly"><label>Template</label><select id="gTpl"><option value="blocky">Blocky</option><option value="realistic">Realistic</option></select></div>
         <div class="gPaintOnly"><label>Bagian</label><select id="gRegion"><option value="full">Full look (mata+bibir+pipi)</option><option value="eyes">Mata saja</option><option value="lips">Bibir saja</option><option value="face">Wajah/pipi (face paint)</option></select></div>
+      </div>
+      <div class="row gPaintOnly">
+        <div><label>Sisi desain</label><select id="gSide"><option value="both">Simetris / dua sisi</option><option value="left">Satu sisi – kiri karakter</option><option value="right">Satu sisi – kanan karakter</option></select></div>
+        <div><label>Foto referensi dipakai sebagai</label><select id="gRefMode"><option value="inspire">Inspirasi (desain orisinal – aman IP)</option><option value="copy">Tiru desainnya (hanya foto milikmu)</option></select></div>
+        <div style="max-width:190px"><label>Jual Left+Right</label><select id="gPair"><option value="0">Tidak</option><option value="1">Ya, buat 2 item cermin</option></select></div>
       </div>
       <div class="row">
         <div><label>Gaya siap pakai (opsional — biarkan “tanpa gaya” kalau pakai konsep sendiri)</label><select id="gStyle"></select></div>
@@ -157,7 +162,19 @@ img.zoom{cursor:zoom-in}
       <details style="margin-top:10px"><summary class="mute">Lihat prompt yang dikirim</summary><pre id="gPromptView" style="white-space:pre-wrap;font-size:12px" class="log"></pre></details>
     </div>
     <div class="card">
-      <h3 style="margin-top:0">Pengaturan Gemini</h3>
+      <h3 style="margin-top:0">Mesin AI</h3>
+      <div class="row"><div><label>Generate pakai</label><select id="gProv"><option value="gemini">Google Gemini (API key)</option><option value="chatgpt">ChatGPT (Tampermonkey)</option></select></div></div>
+      <div id="gGptBox" class="note" style="display:none">
+        <div id="gExt">🔌 Mengecek ekstensi Tampermonkey…</div>
+        <ol style="margin:6px 0 0 18px;padding:0">
+          <li>Pasang Tampermonkey, lalu <a href="https://raw.githubusercontent.com/afriyoe/orna-makeup/main/tampermonkey/orna-makeup-autogen.user.js" target="_blank">install script ORNA Makeup</a>.</li>
+          <li><a href="https://chatgpt.com/?orna=makeup&temporary-chat=true" target="_blank">Buka tab ChatGPT khusus makeup</a> (biarkan terbuka, sudah login).</li>
+          <li>Klik Generate di sini → job dikirim ke tab itu → hasil otomatis muncul di bawah.</li>
+        </ol>
+        <div class="row" style="margin-top:6px"><button class="btn small ghost" onclick="extSend({type:'clear'})">Kosongkan antrean</button></div>
+      </div>
+      <div id="gGemBox">
+      <h3>Pengaturan Gemini</h3>
       <label>Gemini API key (gratis di aistudio.google.com → Get API key; disimpan hanya di browser ini)</label>
       <input id="gKey" type="password" placeholder="AIza…">
       <div class="row"><div><label>Model</label><select id="gModel">
@@ -167,6 +184,7 @@ img.zoom{cursor:zoom-in}
         <option value="custom">lainnya (ketik)…</option></select></div>
         <div id="gModelCustomWrap" style="display:none"><label>Nama model</label><input id="gModelCustom" placeholder="gemini-…"></div></div>
       <button class="btn ghost small" style="margin-top:8px" onclick="saveGemini()">Simpan</button>
+      </div>
       <div class="note">Alur: hasil AI → pratinjau ekstraksi (hanya bagian makeup, dipotong ke region resmi) → <b>Pakai di Buat Look</b> → Build. Pratinjau di sini kasar; versi final dibersihkan & divalidasi oleh pipeline.</div>
     </div>
   </div>
@@ -380,7 +398,8 @@ function addItem(region='face'){
   const el=document.createElement('div'); el.className='item'; el.id=id;
   el.innerHTML=`<div class="ph"><b>Item</b><button class="x" title="hapus" onclick="this.closest('.item').remove()">✕</button></div>
    <div class="row"><div><label>Nama produk</label><input class="iName" maxlength="50" placeholder="mis. Strawberry Kawaii Blush"></div>
-   <div style="max-width:210px"><label>Region / tipe aset</label><select class="iRegion">${Object.entries(REGION_LABEL).map(([k,v])=>`<option value="${k}" ${k===region?'selected':''}>${v}</option>`).join('')}</select></div></div>
+   <div style="max-width:210px"><label>Region / tipe aset</label><select class="iRegion">${Object.entries(REGION_LABEL).map(([k,v])=>`<option value="${k}" ${k===region?'selected':''}>${v}</option>`).join('')}</select></div>
+   <div style="max-width:230px"><label>Versi cermin (Face)</label><select class="iPair"><option value="">Tidak</option><option value="left">Ya – desain di kiri karakter</option><option value="right">Ya – desain di kanan karakter</option></select></div></div>
    <div class="parts"></div>
    <button class="btn ghost small" onclick="addPart(this.closest('.item'))">+ lapisan</button>`;
   $('#items').appendChild(el);
@@ -461,6 +480,7 @@ function collectLook(){
       }
       L.parts.push(part);
     });
+    const pair=it.querySelector('.iPair')?.value; if(pair && region==='face'){ L.mirror_pair=true; L.side=pair; }
     if(L.parts.length) look.layers.push(L);
   });
   if(!look.layers.length) throw new Error('Tambah minimal 1 item');
@@ -585,6 +605,15 @@ const STYLES = {
   '🎭 Face paint: galaxy':'galaxy face paint: deep purple-blue nebula band across the eyes area and temples, scattered white stars and sparkles, subtle pink glow',
   '🎭 Face paint: tribal warrior':'warrior face paint: three bold horizontal stripes under each eye, a vertical line down the forehead and chin, matte black and red',
   '🎭 Face paint: bendera merah putih':'Indonesian flag face paint: a small red-and-white flag painted on each cheek with clean edges, plus a tiny heart on the forehead',
+  '🔥 Mark: api anime (flame mark)':'an anime cursed flame mark: stylised flame tongues rising from the jaw up across the cheek and temple to the hairline, crisp graphic shapes, gradient from deep colour at the base to bright tips',
+  '⚡ Mark: void scar / retakan petir':'a glowing void scar: jagged lightning-crack lines branching across the cheek and forehead, thick bright core line with thinner forks, slight soft glow edge',
+  '💨 Mark: smoke eye (asap di sekitar mata)':'smoke eye mark: swirling cloud / smoke wisps wrapping around ONE eye and flowing outward to the temple and cheek, clean stylised curls',
+  '🛰 Mark: cyber tribal ornamen':'cyber tribal ornamental face tattoo: symmetrical sharp blade-like lines and spikes on the forehead centre, cheekbones and chin, thin elegant strokes, a small star gem in the middle of the forehead',
+  '💀 Mark: setengah tengkorak':'half skull face paint on one side of the face: white skull base with black eye socket, black nose cavity, painted teeth over the lips area edge, cracked jagged border to the normal skin',
+  '🩸 Mark: tribal ink':'warlord tribal ink tattoo: bold black tribal curves and blades sweeping over the eye area to the cheek and jaw, with thin red accent stripes',
+  '🤖 Mark: cybernetic glitch':'cybernetic implant face mark: patches of exposed metal plating, wires and circuit traces near the temple and cheekbone, small LED dots, clean sci-fi illustration',
+  '🎨 Mark: splatter cat':'paint splatter face: irregular paint splats and drips scattered across forehead, cheeks and chin',
+  '〰 Mark: garis artistik':'artistic face lines: elegant flowing curls and swirl strokes on the forehead, cheeks and jaw, single bold colour',
   '🎭 Face paint: pelangi & awan':'rainbow face paint: a small rainbow arching over each cheek with fluffy white clouds at the ends, pastel colours',
 };
 const MOTIFS = ['heart','strawberry','star','4-point sparkle','butterfly','cherry blossom flower','crescent moon','tear drop','cherry','bow ribbon','lightning bolt','paw print'];
@@ -632,18 +661,24 @@ function genPrompt(){
 ${nref?`Use the attached reference photo${nref>1?'s':''} ONLY as inspiration for the motif's shape, colours and style. Do not copy people, faces, text or backgrounds from them.\n`:''}Centered, bold clean shapes, smooth edges, 1-3 colours with a small white shine highlight.
 Solid pure white background (#FFFFFF). No shadow, no glow, no text, no frame, nothing else in the image. Square 1:1, 1024x1024.`;
   }
-  const only = {full:'eyes, lips and cheeks', eyes:'ONLY the eye areas (eyelids / around the two eye openings)', lips:'ONLY the lips', face:'ONLY the face skin / cheeks / forehead (face paint allowed), never on the eye openings or lips'}[reg];
+  const only = {full:'eyes, lips and cheeks', eyes:'ONLY the eye areas (eyelids / around the two eye openings)', lips:'ONLY the lips', face:'ONLY the face skin / cheeks / forehead / jaw (face paint allowed), never on the eye openings or lips'}[reg];
+  const side=$('#gSide').value, refMode=$('#gRefMode').value;
+  const sideTxt = side==='both' ? '' : `Put the design ONLY on the character's ${side} side of the face, which is the ${side==='left'?'RIGHT':'LEFT'} half of image 1. Leave the other half completely untouched.\n`;
   return `Image 1 is a flat UV texture map of a Roblox ${tpl} avatar face (unwrapped, seen straight on). EDIT IMAGE 1.
 Paint makeup on ${only}: ${design}.
-${nref?`Images 2${nref>1?'-'+(nref+1):''} are REFERENCE PHOTOS of real makeup / face paint. Copy their design: colours, shapes, placement and finish, and transfer it onto the matching facial positions of image 1 (eyes→eyes, cheeks→cheeks, lips→lips), adapted to this flat layout. Do NOT copy the person, skin tone, hair, lighting or background from the references.\n`:''}STRICT RULES:
+${sideTxt}${nref?(refMode==='copy'
+  ? `Images 2${nref>1?'-'+(nref+1):''} are REFERENCE images of the makeup design. Copy their design: colours, shapes, placement and finish, and transfer it onto the matching facial positions of image 1 (eyes→eyes, cheeks→cheeks, lips→lips), adapted to this flat layout. Do NOT copy the person, skin tone, hair, lighting or background.\n`
+  : `Images 2${nref>1?'-'+(nref+1):''} are INSPIRATION references only. Match their genre, mood, colour palette, line weight and placement, but create a NEW ORIGINAL design (different shapes and composition, not a copy). Do NOT copy the person, skin tone, hair, lighting or background.\n`):''}STRICT RULES:
 - Keep EVERYTHING else in image 1 pixel-identical: same skin colour, same size, same framing, same position of eyes, nose, mouth and ears.
 - Do not add a face, eyes, eyebrows, hair, text, borders, shadows or lighting. Do not crop, rotate, zoom or re-frame.
 - Output ONE square image, same resolution as image 1.`;
 }
 function genPromptPreview(){ $('#gPromptView').textContent=genPrompt() }
 async function genRun(){
+  const prov=$('#gProv').value;
   const key=localStorage.om_gkey||$('#gKey').value.trim();
-  if(!key){ toast('Isi Gemini API key dulu (kanan)'); return $('#gKey').focus() }
+  if(prov==='gemini' && !key){ toast('Isi Gemini API key dulu (kanan) atau pilih ChatGPT'); return $('#gKey').focus() }
+  if(prov==='chatgpt' && !EXT.ok){ toast('Script Tampermonkey belum terdeteksi — ikuti langkah di kanan'); }
   if(!$('#gIdea').value.trim() && !G.refs.length && $('#gStyle').value==='(tanpa gaya – pakai ide saja)'){ return toast('Tulis konsep, tambah foto referensi, atau pilih gaya') }
   const btn=$('#gBtn'); btn.disabled=true;
   const mode=$('#gMode').value, tpl=$('#gTpl').value, n=parseInt($('#gCount').value);
@@ -652,6 +687,14 @@ async function genRun(){
     const parts=[{text:prompt}];
     if(mode==='paint') parts.push({inline_data:{mime_type:'image/png', data:await toB64Jpeg(`assets/ai_canvas_${tpl}.png`)}});
     for(const f of G.refs) parts.push({inline_data:{mime_type:'image/png', data:await toB64Jpeg(f, 1024)}});
+    if(prov==='chatgpt'){
+      const id='job'+Date.now().toString(36);
+      const images=parts.filter(p=>p.inline_data).map(p=>'data:image/png;base64,'+p.inline_data.data);
+      extSend({type:'job', job:{id, mode, count:n, images, prompt:'Generate the image now (use image generation, square output).\n'+prompt,
+        meta:{mode, tpl, region:$('#gRegion').value, side:$('#gSide').value, pair:$('#gPair').value==='1', src:'chatgpt'}}});
+      $('#gLog').textContent=`📨 ${n} gambar diantrekan ke ChatGPT. Hasil akan muncul otomatis di bawah.`;
+      return;
+    }
     for(let i=0;i<n;i++){
       $('#gLog').textContent=`⏳ Generate ${i+1}/${n} dengan ${gemModel()}…`;
       const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${gemModel()}:generateContent`, {method:'POST',
@@ -662,7 +705,7 @@ async function genRun(){
       const img=(j.candidates?.[0]?.content?.parts||[]).find(p=>p.inlineData||p.inline_data);
       if(!img){ const txt=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text).join(' ')||j.candidates?.[0]?.finishReason||'tanpa gambar'; $('#gLog').textContent='⚠️ AI tidak mengirim gambar: '+txt; continue }
       const d=img.inlineData||img.inline_data;
-      await addResult(`data:${d.mimeType||d.mime_type};base64,${d.data}`, {mode, tpl, region:$('#gRegion').value, prompt, src:gemModel()});
+      await addResult(`data:${d.mimeType||d.mime_type};base64,${d.data}`, {mode, tpl, region:$('#gRegion').value, side:$('#gSide').value, pair:$('#gPair').value==='1', prompt, src:gemModel()});
     }
     $('#gLog').textContent='✅ Selesai. Cek pratinjau, lalu klik “Pakai di Buat Look”.';
   }catch(e){ $('#gLog').textContent='❌ '+e.message }
@@ -724,7 +767,8 @@ function useResult(id){
     const regs = sel==='full'?['face','eyes','lips']:[sel];
     // remove empty default items the user hasn't touched
     if(document.querySelectorAll('#items .item').length && ![...document.querySelectorAll('#items .iName')].some(i=>i.value.trim()) && !G.usedOnce){ $('#items').innerHTML='' }
-    for(const reg of regs) mk(reg, {mode:'paint', params:{}, file:r.file, fileName:r.file.name});
+    for(const reg of regs){ mk(reg, {mode:'paint', params:{}, file:r.file, fileName:r.file.name});
+      if(reg==='face' && r.pair && r.side!=='both'){ const it=[...document.querySelectorAll('#items .item')].pop(); it.querySelector('.iPair').value=r.side; } }
   } else {
     if(!G.usedOnce && ![...document.querySelectorAll('#items .iName')].some(i=>i.value.trim())) $('#items').innerHTML='';
     mk('face', {mode:'stamp', params:{anchor:sel, size:0.35, mirror:true}, file:r.file, fileName:r.file.name, finish:'gloss'});
@@ -732,6 +776,21 @@ function useResult(id){
   G.usedOnce=true; toast('Ditambahkan ke Buat Look ✓');
   document.querySelector('[data-t=build]').click();
 }
+
+// ------------------------------------------------------------------ Tampermonkey bridge (ChatGPT)
+const EXT={ok:false, version:null};
+function extSend(m){ window.postMessage({src:'orna-mk-page', ...m}, '*') }
+window.addEventListener('message', async e=>{
+  const m=e.data; if(!m || m.src!=='orna-mk-ext') return;
+  if(m.type==='hello'){ EXT.ok=true; EXT.version=m.version; $('#gExt').innerHTML=`✅ Script Tampermonkey terhubung (v${m.version}) · antre: ${m.queue}`; }
+  if(m.type==='status'){ $('#gLog').textContent='🤖 '+m.text }
+  if(m.type==='result'){
+    if(m.error){ $('#gLog').textContent=`⚠️ ChatGPT gagal (job ${m.jobId} #${m.n}): ${m.error}`; return }
+    await addResult(m.dataUrl, {...(m.meta||{}), prompt:m.prompt});
+    $('#gLog').textContent=`✅ Hasil ChatGPT masuk (job ${m.jobId} #${m.n}).`;
+  }
+});
+setInterval(()=>{ if(!EXT.ok) extSend({type:'ping'}) }, 3000);
 
 // ------------------------------------------------------------------ init
 (async function init(){
@@ -749,6 +808,9 @@ function useResult(id){
   const gm=()=>{$('#gModelCustomWrap').style.display=$('#gModel').value==='custom'?'block':'none'}; $('#gModel').onchange=gm; gm();
   const gmode=()=>{document.querySelectorAll('.gPaintOnly').forEach(e=>e.style.display=$('#gMode').value==='paint'?'':'none'); genPromptPreview()};
   $('#gMode').onchange=gmode; gmode();
+  const gprov=()=>{ localStorage.om_gprov=$('#gProv').value; const g=$('#gProv').value==='chatgpt'; $('#gGptBox').style.display=g?'block':'none'; $('#gGemBox').style.display=g?'none':'block'; if(g) extSend({type:'ping'}) };
+  if(localStorage.om_gprov) $('#gProv').value=localStorage.om_gprov; $('#gProv').onchange=gprov; gprov();
+  ['#gSide','#gRefMode'].forEach(q=>$(q).addEventListener('change',genPromptPreview));
   ['#gStyle','#gRegion','#gTpl','#gIdea'].forEach(q=>$(q).addEventListener('input',genPromptPreview));
   $('#gStyle').addEventListener('change',()=>{ if($('#gStyle').value.startsWith('🎭')) $('#gRegion').value='face'; genPromptPreview() });
   const drop=$('#gDrop'); drop.onclick=()=>$('#gRefFile').click(); $('#gRefFile').onchange=e=>gAddRefs(e.target.files);

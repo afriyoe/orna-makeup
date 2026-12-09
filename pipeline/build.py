@@ -96,7 +96,7 @@ def build_part(t, spec: dict, look_dir: Path):
 
 def build_layer(t, layer: dict, look_dir: Path, seed: int):
     region = layer["region"]
-    parts_spec = layer.get("parts") or [{k: v for k, v in layer.items() if k not in ("name", "region", "description", "tags", "price")}]
+    parts_spec = layer.get("parts") or [{k: v for k, v in layer.items() if k not in ("name", "region", "description", "tags", "price", "side", "mirror_pair", "_flip_of", "id")}]
     rgba = empty_layer()
     rough = np.zeros(rgba.shape[:2], np.float32)
     metal = np.zeros_like(rough)
@@ -123,6 +123,31 @@ def build_layer(t, layer: dict, look_dir: Path, seed: int):
     metal = dilate_values(np.where(wsum > 0, metal / norm, 0.0), a, 0.0)
     nor = height_to_normal(height * (a > 0))
     return clean, rough, metal, nor, stats, notes
+
+
+def _sided(name: str, side: str) -> str:
+    """'Blue Flame Mark' + left -> 'Blue Flame Mark Left' (swaps an existing Left/Right word)."""
+    import re
+    word = side.capitalize()
+    if re.search(r"\b(Left|Right|Kiri|Kanan)\b", name, re.I):
+        return re.sub(r"\b(Left|Right|Kiri|Kanan)\b", word, name, flags=re.I)
+    return f"{name} {word}"
+
+
+def flip_maps(t, clean, rough, metal, nor, stats, notes):
+    """Mirror a face layer around the face centre line (character's left <-> right)."""
+    from .clean import clean_layer
+    cx = t.anchors()["center_x"]
+    shift = int(round(2 * cx - (clean.shape[1] - 1)))  # flip about cx, not the image centre
+
+    def fl(a):
+        f = a[:, ::-1]
+        return np.roll(f, shift, axis=1)
+    c2 = fl(clean).copy()
+    n2 = fl(nor).copy()
+    n2[..., 0] = 1.0 - n2[..., 0]  # tangent-space X flips with the mirror
+    c2, st2 = clean_layer(c2, t, "face")  # re-clip: the face mask is only ~symmetric
+    return c2, fl(rough).copy(), fl(metal).copy(), n2, st2, notes + ["mirrored copy (Left/Right pair)"]
 
 
 def apply_variant(look: dict, variant: dict) -> dict:
@@ -181,12 +206,29 @@ def build(look_path: Path, run_blender: bool = False, render: bool = True, publi
         for ps in (L.get("parts") or [L]):
             if ps.get("mode") == "paint" and "exclude" not in ps and L["region"] == "face":
                 ps["exclude"] = sorted(paint_regions[ps["image"]] - {"face"})
+    built_cache = {}
+    expanded = []
+    for L in layers:  # "mirror_pair": build once, also sell the flipped version (Left/Right SKUs)
+        expanded.append(L)
+        if L.get("mirror_pair") and L["region"] == "face":
+            side = L.get("side", "left")
+            other = "right" if side == "left" else "left"
+            base_name = L.get("name") or f"{look['name']} Face"
+            L["name"] = _sided(base_name, side)
+            M = dict(L, name=_sided(base_name, other), side=other, _flip_of=id(L))
+            M.pop("mirror_pair", None)
+            expanded.append(M)
+    layers = expanded
     for i, L in enumerate(layers[:MAX_DECALS]):
         region = L["region"]
         counters[region] += 1
         idx = counters[region]
         name = item_name(look, L, i)
-        clean, rough, metal, nor, stats, notes = build_layer(t, L, look_dir, seed + i * 17)
+        if L.get("_flip_of") in built_cache:
+            clean, rough, metal, nor, stats, notes = flip_maps(t, *built_cache[L["_flip_of"]])
+        else:
+            clean, rough, metal, nor, stats, notes = build_layer(t, L, look_dir, seed + i * 17)
+            built_cache[id(L)] = (clean, rough, metal, nor, stats, notes)
         base = f"{slugify(look['name']).replace('-', '_')}_{REGION_MESH[region]}{idx:02d}"
         paths = {
             "ALB": out / "textures" / f"{base}_ALB.png",

@@ -20,7 +20,8 @@ from .common import ROOT
 TYPES = {88: "FaceMakeup", 89: "LipMakeup", 90: "EyeMakeup"}
 KEYWORDS = ["makeup", "blush", "eyeshadow", "eyeliner", "lipstick", "lip gloss", "freckles", "face paint",
             "kawaii blush", "gyaru", "emo makeup", "goth makeup", "y2k makeup", "douyin", "fairy makeup",
-            "glitter", "heart blush", "strawberry makeup", "clown makeup", "vampire makeup"]
+            "glitter", "heart blush", "strawberry makeup", "clown makeup", "vampire makeup",
+            "face mark", "face tattoo", "scar", "cyber tribal", "curse mark", "smoke eye", "flame mark", "skull face paint", "splatter"]
 STOP = set("the a and with of de dan yang untuk makeup make up lucu cute v2 v3 - | & / ( ) [ ]".split())
 OUT = ROOT / "docs" / "data" / "market.json"
 
