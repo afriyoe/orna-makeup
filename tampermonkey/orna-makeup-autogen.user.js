@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ORNA Makeup Studio - Generate (ChatGPT)
 // @namespace    ornakuy
-// @version      1.1.0
+// @version      1.2.0
 // @description  Jembatan dashboard ORNA Makeup Studio ↔ ChatGPT. Dashboard mengirim job (prompt + kanvas UV + foto referensi), tab ChatGPT khusus (chatgpt.com/?orna=makeup) membuat gambarnya di temporary chat baru, hasilnya otomatis kembali ke tab Generate AI di dashboard. Bisa lokal (dashboard & ChatGPT di browser yang sama) atau lewat GitHub (dashboard di perangkat/browser mana pun, ChatGPT di VPS).
 // @match        https://chatgpt.com/*
 // @match        https://afriyoe.github.io/orna-makeup/*
@@ -20,14 +20,14 @@
   if (/chatgpt\.com$/.test(location.hostname) && /[?&#]orna=makeup/.test(location.search + location.hash)) sessionStorage.setItem('orna_tab', 'makeup');
   while (!document.body) await new Promise(r => setTimeout(r, 50));
   await new Promise(r => document.readyState === 'complete' ? r() : window.addEventListener('load', r, { once: true }));
-  const VERSION = '1.1.0';
+  const VERSION = '1.2.0';
   const S = { get: (k, d) => GM_getValue('mk_' + k, d), set: (k, v) => GM_setValue('mk_' + k, v) };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
 
   // =====================================================================  DASHBOARD SIDE
   if (location.hostname.endsWith('github.io') || location.hostname === 'localhost') {
     const post = msg => window.postMessage({ src: 'orna-mk-ext', ...msg }, '*');
-    const hello = () => post({ type: 'hello', version: VERSION, queue: (S.get('queue', []) || []).length, status: S.get('status', '') });
+    const hello = () => post({ type: 'hello', version: VERSION, queue: (S.get('queue', []) || []).length, status: S.get('status', ''), botSeen: S.get('botSeen', 0) });
     window.addEventListener('message', e => {
       const m = e.data; if (!m || m.src !== 'orna-mk-page') return;
       if (m.type === 'ping') hello();
@@ -38,6 +38,7 @@
         post({ type: 'status', text: `📨 Job dikirim ke antrean ChatGPT (${q.length} antre). Pastikan tab chatgpt.com/?orna=makeup terbuka.` });
       }
       if (m.type === 'clear') { S.set('queue', []); post({ type: 'status', text: 'Antrean dikosongkan' }); }
+      if (m.type === 'drain') { const q = S.get('queue', []) || []; S.set('queue', []); post({ type: 'drained', jobs: q }); }
     });
     // deliver results that ChatGPT produced (also ones that arrived while the dashboard was closed)
     const flush = () => {
@@ -183,6 +184,7 @@
   }
 
   async function tick(force) {
+    S.set('botSeen', Date.now()); // heartbeat: dashboard di browser ini tahu ada bot ChatGPT lokal yang hidup
     if (!S.get('on', true)) { status('Mati. Centang "aktif".'); return; }
     if (tick.busy) return; tick.busy = true;
     try {
@@ -219,6 +221,6 @@
 
   GM_addValueChangeListener('mk_queue', (k, o, n) => { if ((n || []).length && !st()) tick(); });
   setInterval(() => { const s = st(); if (s && Date.now() - s.t > 15 * 60000) { setSt(null); tick.busy = false; status('⚠ macet >15 menit, lanjut'); tick(); } }, 60000);
-  setInterval(() => { if (!st()) tick(); }, 30000);
+  setInterval(() => { S.set('botSeen', Date.now()); if (!st()) tick(); }, 30000);
   setTimeout(() => tick(), 3000);
 })();

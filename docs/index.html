@@ -685,7 +685,8 @@ async function genRun(){
   if(prov==='gemini' && !key){ toast('Isi Gemini API key dulu (kanan) atau pilih ChatGPT'); return $('#gKey').focus() }
   if(prov==='chatgpt_gh' && !S.token){ toast('Isi token GitHub di ⚙️ Pengaturan dulu'); return document.querySelector('[data-t=settings]').click() }
   if(prov==='chatgpt' && !EXT.ok){ extSend({type:'ping'}); await new Promise(r=>setTimeout(r,1200)); }
-  if(prov==='chatgpt' && !EXT.ok && S.token){ prov='chatgpt_gh'; $('#gLog').textContent='🌐 Script tidak ada di browser ini → otomatis lewat antrean GitHub (bot VPS)…'; }
+  if(prov==='chatgpt'){ extSend({type:'ping'}); await new Promise(r=>setTimeout(r,800)); }
+  if(prov==='chatgpt' && (!EXT.ok || EXT.botAlive===false) && S.token){ prov='chatgpt_gh'; $('#gLog').textContent='🌐 Tidak ada bot ChatGPT di browser ini → otomatis lewat antrean GitHub (bot VPS)…'; }
   if(prov==='chatgpt' && !EXT.ok){ $('#gLog').textContent='⚠️ Script Tampermonkey belum terdeteksi di halaman ini. Tekan Ctrl+F5 (refresh) lalu coba lagi; pastikan "Izinkan skrip pengguna" di chrome://extensions sudah ON.'; return; }
   if(!$('#gIdea').value.trim() && !G.refs.length && $('#gStyle').value==='(tanpa gaya – pakai ide saja)'){ return toast('Tulis konsep, tambah foto referensi, atau pilih gaya') }
   const btn=$('#gBtn'); btn.disabled=true;
@@ -700,9 +701,7 @@ async function genRun(){
       const images=parts.filter(p=>p.inline_data).map(p=>'data:image/png;base64,'+p.inline_data.data);
       const job={id, mode, count:n, images, prompt:GPT_PREFIX+prompt, meta:{mode, tpl, region:$('#gRegion').value, side:$('#gSide').value, pair:$('#gPair').value==='1', src:'chatgpt-vps'}};
       $('#gLog').textContent='📤 Mengirim job ke antrean GitHub…';
-      await ghQueueEnsure();
-      await gh(`/repos/${S.owner}/${S.repo}/contents/jobs/${id}.json`, {method:'PUT', body:JSON.stringify({message:`job ${id}`, branch:'gen-queue', content:b64(JSON.stringify(job))})});
-      const pend=JSON.parse(localStorage.om_ghjobs||'[]'); pend.push({id, count:n, meta:job.meta, prompt:job.prompt, got:[]}); localStorage.om_ghjobs=JSON.stringify(pend);
+      await ghSendJob(job);
       $('#gLog').textContent=`📨 ${n} gambar masuk antrean GitHub (job ${id}). Bot ChatGPT di VPS akan mengambilnya; hasil muncul otomatis.`;
       ghPoll(); return;
     }
@@ -803,6 +802,12 @@ async function ghQueueEnsure(){
   catch(e){ const main=await gh(`/repos/${S.owner}/${S.repo}/git/ref/heads/${S.branch}`);
     await gh(`/repos/${S.owner}/${S.repo}/git/refs`, {method:'POST', body:JSON.stringify({ref:'refs/heads/gen-queue', sha:main.object.sha})}) }
 }
+async function ghSendJob(job){
+  await ghQueueEnsure();
+  await gh(`/repos/${S.owner}/${S.repo}/contents/jobs/${job.id}.json`, {method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify({message:`job ${job.id}`, branch:'gen-queue', content:b64(JSON.stringify(job))})});
+  const pend=JSON.parse(localStorage.om_ghjobs||'[]'); pend.push({id:job.id, count:job.count, meta:job.meta, prompt:job.prompt, got:[]}); localStorage.om_ghjobs=JSON.stringify(pend);
+  ghPoll();
+}
 let ghPolling=false;
 async function ghPoll(){
   if(ghPolling) return; ghPolling=true;
@@ -832,7 +837,10 @@ const EXT={ok:false, version:null};
 function extSend(m){ window.postMessage({src:'orna-mk-page', ...m}, '*') }
 window.addEventListener('message', async e=>{
   const m=e.data; if(!m || m.src!=='orna-mk-ext') return;
-  if(m.type==='hello'){ EXT.ok=true; EXT.version=m.version; $('#gExt').innerHTML=`✅ Script Tampermonkey terhubung (v${m.version}) · antre: ${m.queue}`; }
+  if(m.type==='hello'){ EXT.ok=true; EXT.version=m.version; EXT.botAlive = m.botSeen ? (Date.now()-m.botSeen < 120000) : null;
+    $('#gExt').innerHTML=`✅ Script Tampermonkey terhubung (v${m.version}) · antre lokal: ${m.queue} · bot ChatGPT di browser ini: ${EXT.botAlive===null?'?':EXT.botAlive?'🟢 hidup':'⚪ tidak ada → job lewat GitHub/VPS'}`;
+    if(m.queue>0 && EXT.botAlive===false && S.token) extSend({type:'drain'}); }
+  if(m.type==='drained' && m.jobs?.length){ for(const j of m.jobs){ try{ await ghSendJob(j) }catch(e){} } $('#gLog').textContent=`🌐 ${m.jobs.length} job yang tertahan di browser ini dipindah ke antrean VPS.`; }
   if(m.type==='status'){ $('#gLog').textContent='🤖 '+m.text }
   if(m.type==='result'){
     if(m.error){ $('#gLog').textContent=`⚠️ ChatGPT gagal (job ${m.jobId} #${m.n}): ${m.error}`; return }
