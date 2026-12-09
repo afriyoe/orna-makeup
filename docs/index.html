@@ -136,7 +136,7 @@ img.zoom{cursor:zoom-in}
     <div class="card">
       <div class="row">
         <div style="max-width:190px"><label>Mode</label><select id="gMode"><option value="paint">Paint – makeup di wajah (UV)</option><option value="stamp">Stamp – 1 stiker</option></select></div>
-        <div style="max-width:170px" class="gPaintOnly"><label>Template</label><select id="gTpl"><option value="blocky">Blocky</option><option value="realistic">Realistic</option></select></div>
+        <div style="max-width:170px" class="gPaintOnly"><label>Template</label><select id="gTpl"><option value="realistic" selected>Realistic</option><option value="blocky">Blocky</option></select></div>
         <div class="gPaintOnly"><label>Bagian</label><select id="gRegion"><option value="full">Full look (mata+bibir+pipi)</option><option value="eyes">Mata saja</option><option value="lips">Bibir saja</option><option value="face">Wajah/pipi (face paint)</option></select></div>
       </div>
       <div class="row gPaintOnly">
@@ -146,7 +146,7 @@ img.zoom{cursor:zoom-in}
       </div>
       <div class="row">
         <div><label>Gaya siap pakai (opsional — biarkan “tanpa gaya” kalau pakai konsep sendiri)</label><select id="gStyle"></select></div>
-        <div style="max-width:110px"><label>Jumlah</label><select id="gCount"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+        <div style="max-width:110px"><label>Jumlah</label><select id="gCount"><option selected>1</option><option>2</option><option>3</option><option>4</option></select></div>
       </div>
       <label>Konsep kamu (boleh Bahasa Indonesia)</label>
       <textarea id="gIdea" style="min-height:70px;font-family:inherit;font-size:14px" placeholder="mis. face paint naga merah emas di pipi kanan, gaya imlek, ada glitter emas"></textarea>
@@ -202,7 +202,7 @@ img.zoom{cursor:zoom-in}
       <div class="row">
         <div><label>Nama look</label><input id="lkName" placeholder="mis. Strawberry Kawaii" maxlength="40"></div>
         <div style="max-width:170px"><label>Template kepala</label>
-          <select id="lkTpl"><option value="blocky">Blocky (klasik)</option><option value="realistic">Realistic</option></select></div>
+          <select id="lkTpl"><option value="realistic" selected>Realistic</option><option value="blocky">Blocky (klasik)</option></select></div>
       </div>
       <div class="row">
         <div style="max-width:140px"><label>Harga (Robux)</label><input id="lkPrice" type="number" value="30" min="30"></div>
@@ -445,7 +445,7 @@ function renderPart(p, itemEl){
        <div style="max-width:110px"><label>Cermin</label><select data-k="mirror"><option value="true">ya</option><option value="false">tidak</option></select></div>`;
     if(st.mode==='paint') h+=`<div style="max-width:150px"><label>Sensitivitas (dE)</label><input type="number" data-k="threshold" value="${st.params?.threshold??7}"></div>`;
     h+=`</div><div class="mute" style="font-size:12.5px;margin-top:4px">${st.mode==='paint'?'Upload hasil AI yang mengedit <b>kanvas '+tpl+'</b> (tab AI Studio). Satu gambar bisa dipakai untuk item Eyes, Lips & Face sekaligus.':st.mode==='stamp'?'Satu motif di latar polos (putih). Ukuran & geser dalam satuan lebar mata.':'PNG transparan di layout UV 1024 (pakai outline dari AI Studio).'}</div>`;
-    if(st.fileName) h+=`<div class="pill" style="margin-top:6px">📎 ${esc(st.fileName)}</div>`;
+    if(st.file) h+=`<div class="row" style="margin-top:8px;align-items:center"><img src="${st._url||(st._url=URL.createObjectURL(st.file))}" style="max-width:120px;max-height:120px;border-radius:10px;border:2px solid var(--pink);flex:0 0 auto"><div class="pill st-pass" style="flex:0 0 auto">📎 terpasang: ${esc(st.fileName)}</div></div>`;
   }
   p.innerHTML=h;
   p.querySelector('.pMode').value=st.mode; p.querySelector('.pFinish').value=st.finish||'';
@@ -453,7 +453,9 @@ function renderPart(p, itemEl){
   p.querySelector('.pFinish').onchange=e=>st.finish=e.target.value;
   p.querySelectorAll('.gal button').forEach(b=>b.onclick=()=>{st.preset=b.dataset.p; st.params={}; renderPart(p,itemEl)});
   p.querySelectorAll('[data-k]').forEach(i=>i.oninput=i.onchange=()=>{st.params=st.params||{}; let v=i.value; if(i.type==='number') v=parseFloat(v); if(v==='true')v=true; if(v==='false')v=false; st.params[i.dataset.k]=v});
-  const f=p.querySelector('.pFile'); if(f) f.onchange=()=>{st.file=f.files[0]; st.fileName=f.files[0]?.name};
+  const f=p.querySelector('.pFile');
+  if(f){ if(st.file){ try{ const dt=new DataTransfer(); dt.items.add(st.file); f.files=dt.files }catch(e){} }
+    f.onchange=()=>{ st.file=f.files[0]; st.fileName=f.files[0]?.name; st._url=null; renderPart(p,itemEl) }; }
 }
 function addVariant(){
   const d=document.createElement('div'); d.className='row'; d.style.marginBottom='6px';
@@ -762,7 +764,7 @@ async function addResult(dataUrl, meta){
   renderResults();
 }
 function renderResults(){
-  $('#gResults').innerHTML = G.results.map(r=>`<div class="card"><div class="res"><div><div class="mute" style="font-size:12px">Hasil AI</div><img src="${r.dataUrl}"></div>
+  $('#gResults').innerHTML = G.results.map(r=>`<div class="card"><div class="res"><div><div class="mute" style="font-size:12px">Hasil AI (klik untuk pakai)</div><img src="${r.dataUrl}" style="cursor:pointer" onclick="useResult('${r.id}')"></div>
      <div><div class="mute" style="font-size:12px">${r.mode==='paint'?'Pratinjau yang diambil':'Stiker'}</div><img src="${r.preview||r.dataUrl}"></div></div>
      <div class="mute" style="font-size:12px;margin-top:6px">${r.mode} · ${r.tpl||''} · ${r.region||''} ${r.changed!=null?`· ${Math.round(r.changed/1000)}k px berubah`:''} ${r.changed!=null&&r.changed<1500?'<b style="color:var(--warn)">— hampir tidak ada makeup, coba generate ulang</b>':''}</div>
      <div class="row" style="margin-top:8px">
