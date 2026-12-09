@@ -75,6 +75,14 @@ python -m pipeline.build looks/strawberry-kawaii/look.json --blender
 
 Biaya (Des 2026): upload **80 Robux/item**, publishing advance sesuai kalkulator Creator Hub (makeup rilis: 1.000, kembali dari penjualan), harga pasar **30 Robux**. Butuh verifikasi ID; Roblox Plus/Premium untuk item 3D.
 
+## Tes di banyak kepala (Zeslin & kepala populer)
+`studio/ORNA_HeadTest.server.lua` — import FBX look → ganti nama Model jadi `ORNA_Makeup` → taruh script di ServerScriptService → **Play**.
+Script memunculkan 16 kepala (6 Zeslin cewek, 3 Zeslin cowok, Faceless Makeup Head, Sleek Tired Girl, Chocolate Yum Girl, Chibi Doll Girl, VVinner boy, ROBLOX Girl/Boy) dalam 2 baris: **dengan** vs **tanpa** makeup.
+Kepala dipanggil langsung dari katalog lewat `HumanoidDescription` (tidak menyalin mesh kreator lain) dan makeup ditempel dengan logika yang sama seperti script resmi `MakeupBeta.rbxl` (`AssetService:ComposeDecalAsync`). Ubah daftar `HEADS` di atas script untuk menambah kepala.
+
+## Face paint lewat AI
+Dashboard → 🤖 AI Studio → Gaya **🎭 Face paint** (kupu-kupu, harimau, kucing, sugar skull, badut, spiderweb, galaxy, tribal, bendera merah putih, pelangi) atau tulis **Ide sendiri** → copy prompt → generate di Google Flow/Gemini/OpenArt dengan kanvas `ai_canvas_<template>.png` → di Buat Look pilih item **Face**, lapisan **Paint**, upload hasilnya.
+
 ## Batasan yang perlu diketahui
 - Upload ke Marketplace tetap manual (Roblox tidak menyediakan API upload makeup).
 - Render Blender adalah preview; tampilan akhir di Roblox bisa sedikit beda di kepala dengan cage lama (≈10% kepala).

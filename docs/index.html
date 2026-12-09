@@ -176,7 +176,9 @@ img.zoom{cursor:zoom-in}
   </div>
   <h3>Prompt Mode Paint (upload kanvas + prompt ini ke AI edit gambar)</h3>
   <div class="row"><div><label>Gaya</label><select id="paintStyle"></select></div><div><label>Bagian</label>
-    <select id="paintRegion"><option value="full">Full look (mata+bibir+pipi)</option><option value="eyes">Mata saja</option><option value="lips">Bibir saja</option><option value="face">Pipi/wajah saja</option></select></div></div>
+    <select id="paintRegion"><option value="full">Full look (mata+bibir+pipi)</option><option value="eyes">Mata saja</option><option value="lips">Bibir saja</option><option value="face">Pipi/wajah saja (termasuk face paint)</option></select></div></div>
+  <label>Ide sendiri (opsional — tulis bebas, bisa Bahasa Indonesia; menggantikan gaya di atas)</label>
+  <input id="paintCustom" placeholder="mis. face paint naga merah emas melingkar di pipi kanan, gaya imlek">
   <div class="copy"><pre id="paintPrompt"></pre><button class="btn small" onclick="copyEl('paintPrompt')">Copy</button></div>
   <h3>Prompt Mode Stamp (stiker)</h3>
   <div class="row"><div><label>Motif</label><select id="stampMotif"></select></div></div>
@@ -519,10 +521,22 @@ const STYLES = {
   'Clown / circus':'cute clown makeup: round red cheek circles, blue diamond shapes painted above and below each eye, red heart on the nose tip, bold red lips',
   'Vampire':'vampire makeup: dark red smoky eyeshadow, black wing liner, pale cheeks with soft grey contour, deep blood-red gradient lips',
   'Freckles & sunburn':'sun-kissed makeup: dense natural brown freckles across nose and cheeks, warm red sunburn blush band across nose and cheeks, clear lip gloss',
+  '🎭 Face paint: kupu-kupu':'festival face paint: a symmetrical butterfly painted across the cheeks, nose bridge and around (not on) the eyes, bright pink, purple and teal wings with thin white outlines and tiny glitter dots',
+  '🎭 Face paint: harimau':'tiger face paint: orange base on cheeks and forehead with bold black tiger stripes, white muzzle area around the mouth and chin, black nose tip',
+  '🎭 Face paint: kucing':'cute cat face paint: pink nose tip, three thin black whiskers on each cheek, small black mouth line, soft pink cheek circles',
+  '🎭 Face paint: sugar skull':'sugar skull face paint: white base on the whole face skin, black circles around the eyes with colourful flower petals, black nose, stitched lines across the mouth corners, small coloured dots on the forehead and chin',
+  '🎭 Face paint: badut':'clown face paint: white base, big red smile shape around the mouth, blue diamonds above and below each eye, red nose circle',
+  '🎭 Face paint: spiderweb':'halloween spiderweb face paint: black spider web lines spreading from one eye corner across the cheek and forehead, a tiny black spider on the cheek',
+  '🎭 Face paint: galaxy':'galaxy face paint: deep purple-blue nebula band across the eyes area and temples, scattered white stars and sparkles, subtle pink glow',
+  '🎭 Face paint: tribal warrior':'warrior face paint: three bold horizontal stripes under each eye, a vertical line down the forehead and chin, matte black and red',
+  '🎭 Face paint: bendera merah putih':'Indonesian flag face paint: a small red-and-white flag painted on each cheek with clean edges, plus a tiny heart on the forehead',
+  '🎭 Face paint: pelangi & awan':'rainbow face paint: a small rainbow arching over each cheek with fluffy white clouds at the ends, pastel colours',
 };
 const MOTIFS = ['heart','strawberry','star','4-point sparkle','butterfly','cherry blossom flower','crescent moon','tear drop','cherry','bow ribbon','lightning bolt','paw print'];
 function paintPrompt(){
-  const style=STYLES[$('#paintStyle').value], reg=$('#paintRegion').value, tpl=$('#lkTpl').value||'blocky';
+  if($('#paintStyle').value.startsWith('🎭') && !$('#paintCustom').value.trim() && paintPrompt._last!==$('#paintStyle').value){ $('#paintRegion').value='face'; }
+  paintPrompt._last=$('#paintStyle').value;
+  const custom=$('#paintCustom').value.trim(), style=custom||STYLES[$('#paintStyle').value], reg=$('#paintRegion').value, tpl=$('#lkTpl').value||'blocky';
   const only = {full:'eyes, lips and cheeks', eyes:'ONLY the eye areas (eyelids / around the two eye openings)', lips:'ONLY the lips', face:'ONLY the cheeks / face skin (not the eyes, not the lips)'}[reg];
   $('#paintPrompt').textContent =
 `Edit the attached image. It is a flat UV texture map of a Roblox ${tpl} avatar face (unwrapped, seen straight on).
@@ -549,7 +563,7 @@ Solid pure white background (#FFFFFF). No shadow, no outline glow, no text, no f
   $('#tplGuide').onclick=()=>window.open($('#tplGuide').src);
   $('#paintStyle').innerHTML=Object.keys(STYLES).map(s=>`<option>${s}</option>`).join('');
   $('#stampMotif').innerHTML=MOTIFS.map(s=>`<option>${s}</option>`).join('');
-  $('#paintStyle').onchange=$('#paintRegion').onchange=paintPrompt; $('#stampMotif').onchange=stampPrompt;
+  $('#paintStyle').onchange=$('#paintRegion').onchange=paintPrompt; $('#paintCustom').oninput=paintPrompt; $('#stampMotif').onchange=stampPrompt;
   setGuide(); stampPrompt();
   addItem('face'); addItem('eyes'); addItem('lips');
   loadLooks(true);

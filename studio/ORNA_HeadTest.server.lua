@@ -1,0 +1,189 @@
+--[[
+ORNA Makeup – uji makeup di banyak kepala Roblox sekaligus (Studio)
+
+CARA PAKAI
+1. Buka place kosong / MakeupBeta.rbxl di Roblox Studio.
+2. Home → Import 3D → pilih <slug>.fbx dari paket ORNA. Ganti nama Model hasil import jadi "ORNA_Makeup"
+   dan biarkan di Workspace (script mengambil semua Decal yang punya WrapTextureTransfer).
+3. Taruh script ini di ServerScriptService (Script biasa).
+4. Tekan Play. Baris depan = DENGAN makeup, baris belakang = TANPA makeup (pembanding).
+   Kepala diambil langsung dari katalog Roblox lewat HumanoidDescription (tidak menyalin mesh siapa pun).
+
+Logika menempel makeup = sama dengan script resmi MakeupBeta.rbxl dari Roblox
+(AssetService:ComposeDecalAsync + WrapTextureTransfer di Head).
+]]
+
+local Players = game:GetService("Players")
+local AssetService = game:GetService("AssetService")
+local MarketplaceService = game:GetService("MarketplaceService")
+
+-- ===== Daftar kepala uji (id aset Head/DynamicHead atau id Bundle). Tambah/ubah sesukamu. =====
+local HEADS = {
+	-- Zeslin (grup ZESLINxLUAN) – cewek
+	{ label = "Zeslin blue eyes lenses", asset = 128953057286233 },
+	{ label = "Zeslin big eyes", asset = 96084348207401 },
+	{ label = "Zeslin doll face", asset = 134147336092277 },
+	{ label = "Zeslin moving eyes brown", asset = 131214664438036 },
+	{ label = "Zeslin gothic girl", asset = 81505990915843 },
+	{ label = "Zeslin chibi anime girl", bundle = 230438197254986 },
+	-- Zeslin – cowok
+	{ label = "Zeslin boy face", asset = 81733863546121 },
+	{ label = "Zeslin boy moving eyes", asset = 115262181217385 },
+	{ label = "Zeslin European boy", asset = 130865428522387 },
+	-- Kepala populer lain
+	{ label = "Faceless Makeup Head (vhaega)", bundle = 597797 },
+	{ label = "Sleek Tired Girl (42ider)", bundle = 13407275988460 },
+	{ label = "Chocolate Yum Girl (BAERI)", bundle = 133764745333371 },
+	{ label = "Chibi Doll Girl (EggEggo)", bundle = 6470 },
+	{ label = "VVinner Zeslin boy korean", bundle = 18192133857158 },
+	{ label = "ROBLOX Girl", bundle = 108 },
+	{ label = "ROBLOX Boy", bundle = 109 },
+}
+local SPACING = 5      -- jarak antar karakter (stud)
+local ROW_GAP = 9      -- jarak baris dengan vs tanpa makeup
+local ORIGIN = Vector3.new(0, 3, 0)
+local MAKEUP_MODEL_NAME = "ORNA_Makeup"
+
+local HEAD_TYPES = { [17] = true, [79] = true } -- Head, DynamicHead
+
+local function resolveHeadId(entry)
+	if entry.asset then
+		return entry.asset
+	end
+	local ok, details = pcall(AssetService.GetBundleDetailsAsync, AssetService, entry.bundle)
+	if not ok then
+		warn("[ORNA] bundle gagal dibaca", entry.label, details)
+		return nil
+	end
+	for _, item in details.Items do
+		if item.Type == "Asset" then
+			local okInfo, info = pcall(MarketplaceService.GetProductInfo, MarketplaceService, item.Id)
+			if okInfo and HEAD_TYPES[info.AssetTypeId] then
+				return item.Id
+			end
+		end
+	end
+	warn("[ORNA] tidak ada kepala di bundle", entry.label)
+	return nil
+end
+
+local function makeLabel(model, text, color)
+	local head = model:FindFirstChild("Head")
+	if not head then return end
+	local gui = Instance.new("BillboardGui")
+	gui.Size = UDim2.fromOffset(220, 40)
+	gui.StudsOffset = Vector3.new(0, 2.6, 0)
+	gui.AlwaysOnTop = true
+	local t = Instance.new("TextLabel")
+	t.Size = UDim2.fromScale(1, 1)
+	t.BackgroundTransparency = 1
+	t.TextScaled = true
+	t.Font = Enum.Font.GothamBold
+	t.TextColor3 = color
+	t.TextStrokeTransparency = 0.4
+	t.Text = text
+	t.Parent = gui
+	gui.Parent = head
+end
+
+local function contentIfNonNone(c)
+	if c == Content.none then return nil end
+	return c
+end
+
+-- sama seperti composeMakeupWithMixedBounds di script resmi Roblox
+local function composeMakeup(layers)
+	local transfers, unionMin, unionMax = {}, Vector2.new(math.huge, math.huge), Vector2.new(-math.huge, -math.huge)
+	for i, decal in layers do
+		local wtt = decal:FindFirstChildWhichIsA("WrapTextureTransfer")
+		transfers[i] = wtt
+		unionMin = unionMin:Min(wtt.UVMinBound)
+		unionMax = unionMax:Max(wtt.UVMaxBound)
+	end
+	local extent = unionMax - unionMin
+	local info = {}
+	for i, decal in layers do
+		local lmin, lmax = transfers[i].UVMinBound, transfers[i].UVMaxBound
+		local e = {
+			ColorMap = contentIfNonNone(decal.TextureContent),
+			NormalMap = contentIfNonNone(decal.NormalMapContent),
+			MetalnessMap = contentIfNonNone(decal.MetalnessMapContent),
+			RoughnessMap = contentIfNonNone(decal.RoughnessMapContent),
+		}
+		if lmin ~= unionMin or lmax ~= unionMax then
+			e.UVScale = (lmax - lmin) / extent
+			e.UVOffset = Vector2.new(lmin.X - unionMin.X, unionMax.Y - lmax.Y) / extent
+		end
+		table.insert(info, e)
+	end
+	local out = Instance.new("Decal")
+	out.Name = "MakeupDecal"
+	AssetService:ComposeDecalAsync(out, info)
+	local wt = transfers[1]:Clone()
+	wt.UVMinBound, wt.UVMaxBound = unionMin, unionMax
+	wt.Parent = out
+	return out
+end
+
+local function collectMakeupDecals()
+	local src = workspace:WaitForChild(MAKEUP_MODEL_NAME, 10)
+	if not src then
+		warn("[ORNA] Model '" .. MAKEUP_MODEL_NAME .. "' tidak ada di Workspace. Import FBX dulu & ganti namanya.")
+		return {}
+	end
+	local list = {}
+	for _, d in src:GetDescendants() do
+		if d:IsA("Decal") and d:FindFirstChildWhichIsA("WrapTextureTransfer") then
+			table.insert(list, d)
+		end
+	end
+	table.sort(list, function(a, b)  -- face dulu, lalu eyes, lalu lips (urutan tumpuk)
+		local function rank(n)
+			n = string.lower(n)
+			return (string.find(n, "face") and 0) or (string.find(n, "eye") and 1) or 2
+		end
+		if rank(a.Name) == rank(b.Name) then return a.Name < b.Name end
+		return rank(a.Name) < rank(b.Name)
+	end)
+	print(("[ORNA] %d decal makeup ditemukan"):format(#list))
+	return list
+end
+
+local function spawnCharacter(headId, pos, label, withMakeup, decals)
+	local desc = Instance.new("HumanoidDescription")
+	desc.Head = headId
+	local ok, model = pcall(Players.CreateHumanoidModelFromDescription, Players, desc, Enum.HumanoidRigType.R15)
+	if not ok then
+		warn("[ORNA] gagal membuat karakter", label, model)
+		return
+	end
+	model.Name = label
+	model:PivotTo(CFrame.new(pos) * CFrame.Angles(0, math.pi, 0)) -- menghadap -Z (kamera default)
+	for _, p in model:GetDescendants() do
+		if p:IsA("BasePart") then p.Anchored = true end
+	end
+	model.Parent = workspace
+	makeLabel(model, label, withMakeup and Color3.fromRGB(255, 120, 180) or Color3.fromRGB(220, 220, 220))
+	if withMakeup and #decals > 0 then
+		local clones = {}
+		for _, d in decals do table.insert(clones, d:Clone()) end
+		local okC, composed = pcall(composeMakeup, clones)
+		if okC then
+			composed.Parent = model:WaitForChild("Head")
+		else
+			warn("[ORNA] compose gagal", label, composed)
+		end
+	end
+end
+
+local decals = collectMakeupDecals()
+for i, entry in HEADS do
+	task.spawn(function()
+		local id = resolveHeadId(entry)
+		if not id then return end
+		local x = (i - (#HEADS + 1) / 2) * SPACING
+		spawnCharacter(id, ORIGIN + Vector3.new(x, 0, 0), entry.label, true, decals)
+		spawnCharacter(id, ORIGIN + Vector3.new(x, 0, ROW_GAP), entry.label .. " (tanpa)", false, decals)
+	end)
+end
+print("[ORNA] Head test: " .. #HEADS .. " kepala. Baris depan = dengan makeup.")
