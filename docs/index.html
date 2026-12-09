@@ -78,6 +78,12 @@ th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase}
 .stat{font-size:28px;font-weight:800}
 .mute{color:var(--mute)}
 img.zoom{cursor:zoom-in}
+.refs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.refs div{position:relative}.refs img{width:96px;height:96px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.refs button{position:absolute;top:2px;right:2px;background:#000a;border:0;color:#fff;border-radius:50%;width:22px;height:22px;cursor:pointer}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:8px}.res img{width:100%;border-radius:10px;background:#000;aspect-ratio:1;object-fit:cover}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--mute);cursor:pointer}
+.drop.over{border-color:var(--pink);color:var(--text)}
 @media (max-width:640px){.top{flex-wrap:wrap}}
 </style>
 </head>
@@ -90,6 +96,7 @@ img.zoom{cursor:zoom-in}
   </div>
   <nav id="nav">
     <button data-t="home" class="on">🏠 Ringkasan</button>
+    <button data-t="gen">🎨 Generate AI</button>
     <button data-t="build">✨ Buat Look</button>
     <button data-t="results">📦 Hasil</button>
     <button data-t="ai">🤖 AI Studio</button>
@@ -118,6 +125,53 @@ img.zoom{cursor:zoom-in}
   <div class="grid g4" id="homeStats"></div>
   <h3>Look terbaru</h3>
   <div class="grid g3" id="homeLooks"></div>
+</section>
+
+
+<!-- GENERATE -->
+<section id="gen">
+  <h2>Generate AI</h2>
+  <p class="lead">Generate makeup / face paint langsung di sini (Google Gemini “Nano Banana”), pakai foto referensi kalau ada, cek pratinjau hasil ekstraksi, lalu kirim ke <b>Buat Look</b> dengan 1 klik.</p>
+  <div class="grid g2">
+    <div class="card">
+      <div class="row">
+        <div style="max-width:190px"><label>Mode</label><select id="gMode"><option value="paint">Paint – makeup di wajah (UV)</option><option value="stamp">Stamp – 1 stiker</option></select></div>
+        <div style="max-width:170px" class="gPaintOnly"><label>Template</label><select id="gTpl"><option value="blocky">Blocky</option><option value="realistic">Realistic</option></select></div>
+        <div class="gPaintOnly"><label>Bagian</label><select id="gRegion"><option value="full">Full look (mata+bibir+pipi)</option><option value="eyes">Mata saja</option><option value="lips">Bibir saja</option><option value="face">Wajah/pipi (face paint)</option></select></div>
+      </div>
+      <div class="row">
+        <div><label>Gaya siap pakai</label><select id="gStyle"></select></div>
+        <div style="max-width:110px"><label>Jumlah</label><select id="gCount"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+      </div>
+      <label>Ide / detail tambahan (boleh Bahasa Indonesia)</label>
+      <textarea id="gIdea" style="min-height:70px;font-family:inherit;font-size:14px" placeholder="mis. face paint naga merah emas di pipi kanan, gaya imlek, ada glitter emas"></textarea>
+      <label>Foto referensi (opsional, maks 3) — makeup/face paint yang mau ditiru gayanya</label>
+      <div class="drop" id="gDrop">Klik atau seret foto ke sini · bisa juga paste (Ctrl+V)</div>
+      <input type="file" id="gRefFile" accept="image/*" multiple style="display:none">
+      <div class="refs" id="gRefs"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn" id="gBtn" onclick="genRun()">✨ Generate</button>
+        <label class="btn ghost" style="margin:0;text-transform:none;letter-spacing:0;font-size:14px;color:var(--text)">⬆ Upload hasil dari Flow/lainnya<input type="file" id="gManual" accept="image/*" multiple style="display:none"></label>
+      </div>
+      <div id="gLog" class="mute" style="font-size:13px;margin-top:8px"></div>
+      <details style="margin-top:10px"><summary class="mute">Lihat prompt yang dikirim</summary><pre id="gPromptView" style="white-space:pre-wrap;font-size:12px" class="log"></pre></details>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Pengaturan Gemini</h3>
+      <label>Gemini API key (gratis di aistudio.google.com → Get API key; disimpan hanya di browser ini)</label>
+      <input id="gKey" type="password" placeholder="AIza…">
+      <div class="row"><div><label>Model</label><select id="gModel">
+        <option value="gemini-3.1-flash-image">gemini-3.1-flash-image (Nano Banana 2)</option>
+        <option value="gemini-3-pro-image">gemini-3-pro-image (Nano Banana Pro – paling rapi)</option>
+        <option value="gemini-3.1-flash-lite-image">gemini-3.1-flash-lite-image (hemat)</option>
+        <option value="custom">lainnya (ketik)…</option></select></div>
+        <div id="gModelCustomWrap" style="display:none"><label>Nama model</label><input id="gModelCustom" placeholder="gemini-…"></div></div>
+      <button class="btn ghost small" style="margin-top:8px" onclick="saveGemini()">Simpan</button>
+      <div class="note">Alur: hasil AI → pratinjau ekstraksi (hanya bagian makeup, dipotong ke region resmi) → <b>Pakai di Buat Look</b> → Build. Pratinjau di sini kasar; versi final dibersihkan & divalidasi oleh pipeline.</div>
+    </div>
+  </div>
+  <h3>Hasil</h3>
+  <div class="grid" id="gResults" style="grid-template-columns:repeat(auto-fill,minmax(340px,1fr))"><div class="card mute">Belum ada hasil.</div></div>
 </section>
 
 <!-- BUILD -->
@@ -390,7 +444,7 @@ function collectLook(){
   const name=$('#lkName').value.trim(); if(!name) throw new Error('Isi nama look dulu');
   const slug=slugify(name), look={name, slug, template:$('#lkTpl').value, price:parseInt($('#lkPrice').value)||30,
     tags:$('#lkTags').value.split(',').map(s=>s.trim()).filter(Boolean), layers:[]};
-  const uploads=[]; let n=0;
+  const uploads=[], seen=new Map(); let n=0;
   document.querySelectorAll('#items .item').forEach((it,i)=>{
     const region=it.querySelector('.iRegion').value, L={id:region+(i+1), name:it.querySelector('.iName').value.trim()||undefined, region, parts:[]};
     it.querySelectorAll('.part').forEach(p=>{
@@ -399,8 +453,9 @@ function collectLook(){
       if(st.mode==='preset'){ part.preset=st.preset; Object.assign(part, prm); }
       else{
         if(!st.file) throw new Error(`Item "${L.name||region}": lapisan ${st.mode} butuh gambar`);
-        const ext=(st.file.name.split('.').pop()||'png').toLowerCase(); const fn=`${st.mode}_${++n}.${ext}`;
-        part.image=fn; uploads.push({path:`looks/${slug}/${fn}`, file:st.file});
+        let fn=seen.get(st.file);
+        if(!fn){ const ext=(st.file.name.split('.').pop()||'png').toLowerCase(); fn=`${st.mode}_${++n}.${ext}`; seen.set(st.file, fn); uploads.push({path:`looks/${slug}/${fn}`, file:st.file}); }
+        part.image=fn;
         if(st.mode==='stamp'){ part.offset=[prm.offset_x||0, prm.offset_y||0]; delete prm.offset_x; delete prm.offset_y; }
         Object.assign(part, prm);
       }
@@ -554,6 +609,130 @@ function stampPrompt(){
 Solid pure white background (#FFFFFF). No shadow, no outline glow, no text, no frame, nothing else in the image. Square 1:1, 1024x1024.`;
 }
 
+
+// ------------------------------------------------------------------ GENERATE (Gemini)
+const G = {refs:[], results:[], seq:0};
+function gemModel(){ const v=$('#gModel').value; return v==='custom' ? ($('#gModelCustom').value.trim()||'gemini-3.1-flash-image') : v }
+function saveGemini(){ localStorage.om_gkey=$('#gKey').value.trim(); localStorage.om_gmodel=$('#gModel').value; localStorage.om_gmodelc=$('#gModelCustom').value.trim(); toast('Pengaturan Gemini disimpan') }
+function gAddRefs(files){
+  for(const f of files){ if(!f.type.startsWith('image/')) continue; if(G.refs.length>=3){toast('Maks 3 foto referensi');break} G.refs.push(f) }
+  $('#gRefs').innerHTML=G.refs.map((f,i)=>`<div><img src="${URL.createObjectURL(f)}"><button onclick="G.refs.splice(${i},1);gAddRefs([])">✕</button></div>`).join('');
+  genPromptPreview();
+}
+async function toB64Jpeg(fileOrUrl, max=1024){
+  const img=await new Promise((ok,no)=>{const i=new Image(); i.crossOrigin='anonymous'; i.onload=()=>ok(i); i.onerror=no; i.src= typeof fileOrUrl==='string'?fileOrUrl:URL.createObjectURL(fileOrUrl)});
+  const sc=Math.min(1, max/Math.max(img.width,img.height)), c=document.createElement('canvas'); c.width=Math.round(img.width*sc); c.height=Math.round(img.height*sc);
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height); return c.toDataURL('image/png').split(',')[1];
+}
+function genPrompt(){
+  const mode=$('#gMode').value, idea=$('#gIdea').value.trim(), style=STYLES[$('#gStyle').value], tpl=$('#gTpl').value, reg=$('#gRegion').value, nref=G.refs.length;
+  const design = [style, idea].filter(Boolean).join('. Extra details: ');
+  if(mode==='stamp'){
+    return `Create a single cute motif as a flat vector sticker for avatar face makeup: ${idea||style}.
+${nref?`Use the attached reference photo${nref>1?'s':''} ONLY as inspiration for the motif's shape, colours and style. Do not copy people, faces, text or backgrounds from them.\n`:''}Centered, bold clean shapes, smooth edges, 1-3 colours with a small white shine highlight.
+Solid pure white background (#FFFFFF). No shadow, no glow, no text, no frame, nothing else in the image. Square 1:1, 1024x1024.`;
+  }
+  const only = {full:'eyes, lips and cheeks', eyes:'ONLY the eye areas (eyelids / around the two eye openings)', lips:'ONLY the lips', face:'ONLY the face skin / cheeks / forehead (face paint allowed), never on the eye openings or lips'}[reg];
+  return `Image 1 is a flat UV texture map of a Roblox ${tpl} avatar face (unwrapped, seen straight on). EDIT IMAGE 1.
+Paint makeup on ${only}: ${design}.
+${nref?`Images 2${nref>1?'-'+(nref+1):''} are REFERENCE PHOTOS of real makeup / face paint. Copy their design: colours, shapes, placement and finish, and transfer it onto the matching facial positions of image 1 (eyes→eyes, cheeks→cheeks, lips→lips), adapted to this flat layout. Do NOT copy the person, skin tone, hair, lighting or background from the references.\n`:''}STRICT RULES:
+- Keep EVERYTHING else in image 1 pixel-identical: same skin colour, same size, same framing, same position of eyes, nose, mouth and ears.
+- Do not add a face, eyes, eyebrows, hair, text, borders, shadows or lighting. Do not crop, rotate, zoom or re-frame.
+- Output ONE square image, same resolution as image 1.`;
+}
+function genPromptPreview(){ $('#gPromptView').textContent=genPrompt() }
+async function genRun(){
+  const key=localStorage.om_gkey||$('#gKey').value.trim();
+  if(!key){ toast('Isi Gemini API key dulu (kanan)'); return $('#gKey').focus() }
+  if(!$('#gIdea').value.trim() && $('#gStyle').value==='(tanpa gaya – pakai ide saja)'){ return toast('Tulis ide atau pilih gaya') }
+  const btn=$('#gBtn'); btn.disabled=true;
+  const mode=$('#gMode').value, tpl=$('#gTpl').value, n=parseInt($('#gCount').value);
+  const prompt=genPrompt(); $('#gPromptView').textContent=prompt;
+  try{
+    const parts=[{text:prompt}];
+    if(mode==='paint') parts.push({inline_data:{mime_type:'image/png', data:await toB64Jpeg(`assets/ai_canvas_${tpl}.png`)}});
+    for(const f of G.refs) parts.push({inline_data:{mime_type:'image/png', data:await toB64Jpeg(f, 1024)}});
+    for(let i=0;i<n;i++){
+      $('#gLog').textContent=`⏳ Generate ${i+1}/${n} dengan ${gemModel()}…`;
+      const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${gemModel()}:generateContent`, {method:'POST',
+        headers:{'Content-Type':'application/json','x-goog-api-key':key},
+        body:JSON.stringify({contents:[{role:'user',parts}], generationConfig:{responseModalities:['TEXT','IMAGE']}})});
+      const j=await r.json();
+      if(!r.ok) throw new Error(j.error?.message||r.status);
+      const img=(j.candidates?.[0]?.content?.parts||[]).find(p=>p.inlineData||p.inline_data);
+      if(!img){ const txt=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text).join(' ')||j.candidates?.[0]?.finishReason||'tanpa gambar'; $('#gLog').textContent='⚠️ AI tidak mengirim gambar: '+txt; continue }
+      const d=img.inlineData||img.inline_data;
+      await addResult(`data:${d.mimeType||d.mime_type};base64,${d.data}`, {mode, tpl, region:$('#gRegion').value, prompt, src:gemModel()});
+    }
+    $('#gLog').textContent='✅ Selesai. Cek pratinjau, lalu klik “Pakai di Buat Look”.';
+  }catch(e){ $('#gLog').textContent='❌ '+e.message }
+  finally{ btn.disabled=false }
+}
+// ---- client-side extraction preview (rough version of pipeline/ai_modes.py)
+const IMG_CACHE={};
+function loadImg(src){ return IMG_CACHE[src] ||= new Promise((ok,no)=>{const i=new Image(); i.onload=()=>ok(i); i.onerror=no; i.src=src}) }
+async function px(src){ const i=await loadImg(src), c=document.createElement('canvas'); c.width=c.height=1024; const x=c.getContext('2d'); x.drawImage(i,0,0,1024,1024); return x.getImageData(0,0,1024,1024) }
+const FACEBOX={blocky:[12,134,1011,953], realistic:[58,1,965,940]};
+async function extractPreview(dataUrl, tpl, region){
+  const base=await px(`assets/ai_canvas_${tpl}.png`), ed=await px(dataUrl);
+  const regs = region==='full'?['face','eyes','lips']:[region];
+  const masks=await Promise.all(['face','eyes','lips'].map(r=>px(`assets/mask_${tpl}_${r}.png`)));
+  const M={face:masks[0].data, eyes:masks[1].data, lips:masks[2].data};
+  const B=base.data, E=ed.data, N=1024*1024;
+  // colour drift gain from pixels outside all regions
+  let sb=[0,0,0], se=[0,0,0], cnt=0;
+  for(let i=0;i<N;i+=7){ const k=i*4; if(M.face[k]<128&&M.eyes[k]<128&&M.lips[k]<128){ for(let c=0;c<3;c++){sb[c]+=B[k+c]; se[c]+=E[k+c]} cnt++ } }
+  const gain=[0,1,2].map(c=> cnt? Math.min(1.33,Math.max(.75, sb[c]/Math.max(1,se[c]))) : 1);
+  const out=new ImageData(1024,1024); const O=out.data; let changed=0;
+  for(let i=0;i<N;i++){ const k=i*4;
+    let inR=false; for(const r of regs) if(M[r][k]>127) inR=true;
+    const r=E[k]*gain[0], g=E[k+1]*gain[1], b=E[k+2]*gain[2];
+    const dr=r-B[k], dg=g-B[k+1], db=b-B[k+2];
+    const d=Math.sqrt(2*dr*dr+4*dg*dg+3*db*db)/3;
+    let a = inR ? Math.min(1,Math.max(0,(d-9)/30)) : 0; if(a>0) changed++;
+    O[k]=B[k]*(1-a)+r*a; O[k+1]=B[k+1]*(1-a)+g*a; O[k+2]=B[k+2]*(1-a)+b*a; O[k+3]=255;
+  }
+  const c=document.createElement('canvas'); c.width=c.height=1024; c.getContext('2d').putImageData(out,0,0);
+  const [x0,y0,x1,y1]=FACEBOX[tpl], cc=document.createElement('canvas'); cc.width=cc.height=512;
+  cc.getContext('2d').drawImage(c,x0,y0,x1-x0,y1-y0,0,0,512,512);
+  return {url:cc.toDataURL('image/jpeg',.9), changed};
+}
+async function addResult(dataUrl, meta){
+  const id='g'+(++G.seq), blob=await (await fetch(dataUrl)).blob();
+  const file=new File([blob], `${meta.mode}_${id}.png`, {type:blob.type||'image/png'});
+  const r={id, dataUrl, file, ...meta}; G.results.unshift(r);
+  if(meta.mode==='paint'){ try{ const p=await extractPreview(dataUrl, meta.tpl, meta.region); r.preview=p.url; r.changed=p.changed }catch(e){ r.previewErr=e.message } }
+  renderResults();
+}
+function renderResults(){
+  $('#gResults').innerHTML = G.results.map(r=>`<div class="card"><div class="res"><div><div class="mute" style="font-size:12px">Hasil AI</div><img src="${r.dataUrl}"></div>
+     <div><div class="mute" style="font-size:12px">${r.mode==='paint'?'Pratinjau yang diambil':'Stiker'}</div><img src="${r.preview||r.dataUrl}"></div></div>
+     <div class="mute" style="font-size:12px;margin-top:6px">${r.mode} · ${r.tpl||''} · ${r.region||''} ${r.changed!=null?`· ${Math.round(r.changed/1000)}k px berubah`:''} ${r.changed!=null&&r.changed<1500?'<b style="color:var(--warn)">— hampir tidak ada makeup, coba generate ulang</b>':''}</div>
+     <div class="row" style="margin-top:8px">
+       <select id="use_${r.id}" style="min-width:150px">${r.mode==='paint'
+          ? [['full','→ 3 item (Face+Eyes+Lips)'],['face','→ item Face'],['eyes','→ item Eyes'],['lips','→ item Lips']].map(([v,t])=>`<option value="${v}" ${v===r.region?'selected':''}>${t}</option>`).join('')
+          : `<option value="cheeks">→ Face, di pipi</option><option value="under_eye">→ Face, bawah mata</option><option value="forehead">→ Face, dahi</option><option value="nose">→ Face, hidung</option><option value="chin">→ Face, dagu</option>`}</select>
+       <button class="btn small" onclick="useResult('${r.id}')">➕ Pakai di Buat Look</button>
+       <a class="btn small ghost" href="${r.dataUrl}" download="${r.file.name}">⬇</a></div></div>`).join('') || '<div class="card mute">Belum ada hasil.</div>';
+}
+function useResult(id){
+  const r=G.results.find(x=>x.id===id), sel=$('#use_'+id).value;
+  if(r.tpl) $('#lkTpl').value=r.tpl;
+  const mk=(region, part)=>{ addItem(region); const it=[...document.querySelectorAll('#items .item')].pop(); if(!it) return;
+    const p=it.querySelector('.part'); p._state=part; renderPart(p,it); };
+  if(r.mode==='paint'){
+    const regs = sel==='full'?['face','eyes','lips']:[sel];
+    // remove empty default items the user hasn't touched
+    if(document.querySelectorAll('#items .item').length && ![...document.querySelectorAll('#items .iName')].some(i=>i.value.trim()) && !G.usedOnce){ $('#items').innerHTML='' }
+    for(const reg of regs) mk(reg, {mode:'paint', params:{}, file:r.file, fileName:r.file.name});
+  } else {
+    if(!G.usedOnce && ![...document.querySelectorAll('#items .iName')].some(i=>i.value.trim())) $('#items').innerHTML='';
+    mk('face', {mode:'stamp', params:{anchor:sel, size:0.35, mirror:true}, file:r.file, fileName:r.file.name, finish:'gloss'});
+  }
+  G.usedOnce=true; toast('Ditambahkan ke Buat Look ✓');
+  document.querySelector('[data-t=build]').click();
+}
+
 // ------------------------------------------------------------------ init
 (async function init(){
   loadSettingsUI();
@@ -565,6 +744,18 @@ Solid pure white background (#FFFFFF). No shadow, no outline glow, no text, no f
   $('#stampMotif').innerHTML=MOTIFS.map(s=>`<option>${s}</option>`).join('');
   $('#paintStyle').onchange=$('#paintRegion').onchange=paintPrompt; $('#paintCustom').oninput=paintPrompt; $('#stampMotif').onchange=stampPrompt;
   setGuide(); stampPrompt();
+  $('#gStyle').innerHTML=['(tanpa gaya – pakai ide saja)',...Object.keys(STYLES)].map(x=>`<option>${x}</option>`).join('');
+  $('#gKey').value=localStorage.om_gkey||''; $('#gKey').onchange=()=>{localStorage.om_gkey=$('#gKey').value.trim()}; if(localStorage.om_gmodel) $('#gModel').value=localStorage.om_gmodel; $('#gModelCustom').value=localStorage.om_gmodelc||'';
+  const gm=()=>{$('#gModelCustomWrap').style.display=$('#gModel').value==='custom'?'block':'none'}; $('#gModel').onchange=gm; gm();
+  const gmode=()=>{document.querySelectorAll('.gPaintOnly').forEach(e=>e.style.display=$('#gMode').value==='paint'?'':'none'); genPromptPreview()};
+  $('#gMode').onchange=gmode; gmode();
+  ['#gStyle','#gRegion','#gTpl','#gIdea'].forEach(q=>$(q).addEventListener('input',genPromptPreview));
+  $('#gStyle').addEventListener('change',()=>{ if($('#gStyle').value.startsWith('🎭')) $('#gRegion').value='face'; genPromptPreview() });
+  const drop=$('#gDrop'); drop.onclick=()=>$('#gRefFile').click(); $('#gRefFile').onchange=e=>gAddRefs(e.target.files);
+  drop.ondragover=e=>{e.preventDefault(); drop.classList.add('over')}; drop.ondragleave=()=>drop.classList.remove('over');
+  drop.ondrop=e=>{e.preventDefault(); drop.classList.remove('over'); gAddRefs(e.dataTransfer.files)};
+  document.addEventListener('paste',e=>{ if(!$('#gen').classList.contains('on')) return; const fs=[...e.clipboardData.files]; if(fs.length) gAddRefs(fs) });
+  $('#gManual').onchange=async e=>{ for(const f of e.target.files){ const url=await new Promise(ok=>{const r=new FileReader(); r.onload=()=>ok(r.result); r.readAsDataURL(f)}); await addResult(url,{mode:$('#gMode').value, tpl:$('#gTpl').value, region:$('#gRegion').value, src:'upload'}) } };
   addItem('face'); addItem('eyes'); addItem('lips');
   loadLooks(true);
 })();

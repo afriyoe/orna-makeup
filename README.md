@@ -80,6 +80,9 @@ Biaya (Des 2026): upload **80 Robux/item**, publishing advance sesuai kalkulator
 Script memunculkan 16 kepala (6 Zeslin cewek, 3 Zeslin cowok, Faceless Makeup Head, Sleek Tired Girl, Chocolate Yum Girl, Chibi Doll Girl, VVinner boy, ROBLOX Girl/Boy) dalam 2 baris: **dengan** vs **tanpa** makeup.
 Kepala dipanggil langsung dari katalog lewat `HumanoidDescription` (tidak menyalin mesh kreator lain) dan makeup ditempel dengan logika yang sama seperti script resmi `MakeupBeta.rbxl` (`AssetService:ComposeDecalAsync`). Ubah daftar `HEADS` di atas script untuk menambah kepala.
 
+## Generate AI langsung di dashboard
+Tab **🎨 Generate AI**: isi Gemini API key (aistudio.google.com, disimpan di browser saja) → pilih mode (Paint/Stamp), template, bagian, gaya atau tulis ide → tambah **foto referensi** (maks 3, klik/seret/paste) → **Generate**. Tiap hasil langsung diberi **pratinjau ekstraksi** (hanya makeup, dipotong ke region resmi) → **➕ Pakai di Buat Look** (jadi item Face/Eyes/Lips atau stiker) → Build. Hasil dari Flow/AI lain bisa di-upload ke galeri yang sama.
+
 ## Face paint lewat AI
 Dashboard → 🤖 AI Studio → Gaya **🎭 Face paint** (kupu-kupu, harimau, kucing, sugar skull, badut, spiderweb, galaxy, tribal, bendera merah putih, pelangi) atau tulis **Ide sendiri** → copy prompt → generate di Google Flow/Gemini/OpenArt dengan kanvas `ai_canvas_<template>.png` → di Buat Look pilih item **Face**, lapisan **Paint**, upload hasilnya.
 
