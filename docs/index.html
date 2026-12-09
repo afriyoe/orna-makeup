@@ -678,7 +678,8 @@ async function genRun(){
   const prov=$('#gProv').value;
   const key=localStorage.om_gkey||$('#gKey').value.trim();
   if(prov==='gemini' && !key){ toast('Isi Gemini API key dulu (kanan) atau pilih ChatGPT'); return $('#gKey').focus() }
-  if(prov==='chatgpt' && !EXT.ok){ toast('Script Tampermonkey belum terdeteksi — ikuti langkah di kanan'); }
+  if(prov==='chatgpt' && !EXT.ok){ extSend({type:'ping'}); await new Promise(r=>setTimeout(r,1200)); }
+  if(prov==='chatgpt' && !EXT.ok){ $('#gLog').textContent='⚠️ Script Tampermonkey belum terdeteksi di halaman ini. Tekan Ctrl+F5 (refresh) lalu coba lagi; pastikan "Izinkan skrip pengguna" di chrome://extensions sudah ON.'; return; }
   if(!$('#gIdea').value.trim() && !G.refs.length && $('#gStyle').value==='(tanpa gaya – pakai ide saja)'){ return toast('Tulis konsep, tambah foto referensi, atau pilih gaya') }
   const btn=$('#gBtn'); btn.disabled=true;
   const mode=$('#gMode').value, tpl=$('#gTpl').value, n=parseInt($('#gCount').value);
