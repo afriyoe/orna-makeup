@@ -58,10 +58,13 @@ jobs:
             LOOKS="looks/$SLUG/look.json"
           else
             BEFORE="${{ github.event.before }}"
-            if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then BEFORE="HEAD~1"; fi
-            LOOKS=$(git diff --name-only "$BEFORE" "${{ github.sha }}" -- looks/ | awk -F/ '{print "looks/"$2"/look.json"}' | sort -u | while read f; do [ -f "$f" ] && echo "$f"; done)
+            if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+              LOOKS=$(ls looks/*/look.json 2>/dev/null || true)   # first push / unknown base: build everything
+            else
+              LOOKS=$(git diff --name-only "$BEFORE" "${{ github.sha }}" -- looks/ | awk -F/ 'NF>2{print "looks/"$2"/look.json"}' | sort -u | while read f; do [ -f "$f" ] && echo "$f"; done)
+            fi
           fi
-          LOOKS=$(echo $LOOKS | tr '\n' ' ')
+          LOOKS=$(echo $LOOKS | xargs)
           echo "looks=$LOOKS" >> "$GITHUB_OUTPUT"
           echo "Building: $LOOKS"
 
