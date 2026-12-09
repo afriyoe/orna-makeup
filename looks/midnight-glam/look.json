@@ -1,0 +1,47 @@
+{
+  "name": "Midnight Glam",
+  "template": "realistic",
+  "price": 30,
+  "tags": [
+    "glam",
+    "smokey",
+    "red lips"
+  ],
+  "description": "Midnight Glam by ORNA \u2014 smokey plum eyes, classic red lips & soft blush. Made with the Paint mode demo.",
+  "layers": [
+    {
+      "id": "eyes",
+      "name": "Midnight Glam Smokey Eye",
+      "region": "eyes",
+      "parts": [
+        {
+          "mode": "paint",
+          "image": "ai_paint.jpg"
+        }
+      ]
+    },
+    {
+      "id": "lips",
+      "name": "Midnight Glam Red Lips",
+      "region": "lips",
+      "parts": [
+        {
+          "mode": "paint",
+          "image": "ai_paint.jpg",
+          "finish": "satin"
+        }
+      ]
+    },
+    {
+      "id": "face",
+      "name": "Midnight Glam Blush",
+      "region": "face",
+      "parts": [
+        {
+          "mode": "paint",
+          "image": "ai_paint.jpg"
+        }
+      ]
+    }
+  ]
+}

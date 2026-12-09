@@ -1,0 +1,150 @@
+{
+ "slug": "strawberry-kawaii",
+ "name": "Strawberry Kawaii",
+ "template": "blocky",
+ "built_at": "2026-12-09T15:47:31Z",
+ "look_issues": [],
+ "items": [
+  {
+   "name": "Strawberry Kawaii Blush",
+   "region": "face",
+   "asset_type": "FaceMakeup",
+   "decal": "TransferTexture_Face_01",
+   "textures": {
+    "ALB": "textures/strawberry_kawaii_Face01_ALB.png",
+    "MET": "textures/strawberry_kawaii_Face01_MET.png",
+    "RGH": "textures/strawberry_kawaii_Face01_RGH.png",
+    "NOR": "textures/strawberry_kawaii_Face01_NOR.png"
+   },
+   "thumb": "thumb_strawberry_kawaii_Face01.png",
+   "status": "pass",
+   "issues": [],
+   "info": {
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGBA",
+    "coverage_px": 54063,
+    "coverage_pct_of_region": 8.37,
+    "outside_px": 0,
+    "faint_px": 0,
+    "islands": 2,
+    "min_edge_distance_px": 5.39
+   },
+   "clean": {
+    "outside_px_before": 4849,
+    "faint_px_removed": 29394,
+    "island_px_removed": 0,
+    "outside_px_after": 0,
+    "coverage_px": 54063
+   },
+   "notes": [],
+   "description": "Strawberry Kawaii Blush \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
+   "tags": [
+    "blush",
+    "cute",
+    "kawaii",
+    "face makeup",
+    "strawberry",
+    "kawaii",
+    "pink"
+   ],
+   "price": 30
+  },
+  {
+   "name": "Strawberry Kawaii Eyes",
+   "region": "eyes",
+   "asset_type": "EyeMakeup",
+   "decal": "TransferTexture_Eyes_01",
+   "textures": {
+    "ALB": "textures/strawberry_kawaii_Eyes01_ALB.png",
+    "MET": "textures/strawberry_kawaii_Eyes01_MET.png",
+    "RGH": "textures/strawberry_kawaii_Eyes01_RGH.png",
+    "NOR": "textures/strawberry_kawaii_Eyes01_NOR.png"
+   },
+   "thumb": "thumb_strawberry_kawaii_Eyes01.png",
+   "status": "pass",
+   "issues": [],
+   "info": {
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGBA",
+    "coverage_px": 35702,
+    "coverage_pct_of_region": 37.82,
+    "outside_px": 0,
+    "faint_px": 0,
+    "islands": 2,
+    "min_edge_distance_px": 2.24
+   },
+   "clean": {
+    "outside_px_before": 146,
+    "faint_px_removed": 25532,
+    "island_px_removed": 0,
+    "outside_px_after": 0,
+    "coverage_px": 35702
+   },
+   "notes": [],
+   "description": "Strawberry Kawaii Eyes \u2014 eye makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
+   "tags": [
+    "eyeshadow",
+    "eyeliner",
+    "eye makeup",
+    "strawberry",
+    "kawaii",
+    "pink"
+   ],
+   "price": 30
+  },
+  {
+   "name": "Strawberry Kawaii Gloss",
+   "region": "lips",
+   "asset_type": "LipMakeup",
+   "decal": "TransferTexture_Lips_01",
+   "textures": {
+    "ALB": "textures/strawberry_kawaii_Lips01_ALB.png",
+    "MET": "textures/strawberry_kawaii_Lips01_MET.png",
+    "RGH": "textures/strawberry_kawaii_Lips01_RGH.png",
+    "NOR": "textures/strawberry_kawaii_Lips01_NOR.png"
+   },
+   "thumb": "thumb_strawberry_kawaii_Lips01.png",
+   "status": "pass",
+   "issues": [],
+   "info": {
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGBA",
+    "coverage_px": 16547,
+    "coverage_pct_of_region": 48.73,
+    "outside_px": 0,
+    "faint_px": 0,
+    "islands": 1,
+    "min_edge_distance_px": 22.63
+   },
+   "clean": {
+    "outside_px_before": 0,
+    "faint_px_removed": 2483,
+    "island_px_removed": 0,
+    "outside_px_after": 0,
+    "coverage_px": 16547
+   },
+   "notes": [],
+   "description": "Strawberry Kawaii Gloss \u2014 lip makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
+   "tags": [
+    "lipstick",
+    "lip gloss",
+    "lips",
+    "strawberry",
+    "kawaii",
+    "pink"
+   ],
+   "price": 30
+  }
+ ],
+ "blender": "ok",
+ "status": "pass"
+}

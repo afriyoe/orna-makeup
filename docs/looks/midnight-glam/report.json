@@ -1,0 +1,159 @@
+{
+ "slug": "midnight-glam",
+ "name": "Midnight Glam",
+ "template": "realistic",
+ "built_at": "2026-12-09T15:47:28Z",
+ "look_issues": [],
+ "items": [
+  {
+   "name": "Midnight Glam Smokey Eye",
+   "region": "eyes",
+   "asset_type": "EyeMakeup",
+   "decal": "TransferTexture_Eyes_01",
+   "textures": {
+    "ALB": "textures/midnight_glam_Eyes01_ALB.png",
+    "MET": "textures/midnight_glam_Eyes01_MET.png",
+    "RGH": "textures/midnight_glam_Eyes01_RGH.png",
+    "NOR": "textures/midnight_glam_Eyes01_NOR.png"
+   },
+   "thumb": "thumb_midnight_glam_Eyes01.png",
+   "status": "pass",
+   "issues": [],
+   "info": {
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGBA",
+    "coverage_px": 46761,
+    "coverage_pct_of_region": 35.25,
+    "outside_px": 0,
+    "faint_px": 0,
+    "islands": 4,
+    "min_edge_distance_px": 2.83
+   },
+   "clean": {
+    "outside_px_before": 0,
+    "faint_px_removed": 8491,
+    "island_px_removed": 0,
+    "outside_px_after": 0,
+    "coverage_px": 46761
+   },
+   "notes": [
+    "colour drift corrected (gain [0.9649999737739563, 1.0219999551773071, 1.062999963760376])",
+    "changed area: 107312 px (dE threshold 7.0)"
+   ],
+   "description": "Midnight Glam by ORNA \u2014 smokey plum eyes, classic red lips & soft blush. Made with the Paint mode demo.",
+   "tags": [
+    "eyeshadow",
+    "eyeliner",
+    "eye makeup",
+    "glam",
+    "smokey",
+    "red lips"
+   ],
+   "price": 30
+  },
+  {
+   "name": "Midnight Glam Red Lips",
+   "region": "lips",
+   "asset_type": "LipMakeup",
+   "decal": "TransferTexture_Lips_01",
+   "textures": {
+    "ALB": "textures/midnight_glam_Lips01_ALB.png",
+    "MET": "textures/midnight_glam_Lips01_MET.png",
+    "RGH": "textures/midnight_glam_Lips01_RGH.png",
+    "NOR": "textures/midnight_glam_Lips01_NOR.png"
+   },
+   "thumb": "thumb_midnight_glam_Lips01.png",
+   "status": "pass",
+   "issues": [],
+   "info": {
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGBA",
+    "coverage_px": 14496,
+    "coverage_pct_of_region": 37.12,
+    "outside_px": 0,
+    "faint_px": 0,
+    "islands": 1,
+    "min_edge_distance_px": 28.0
+   },
+   "clean": {
+    "outside_px_before": 0,
+    "faint_px_removed": 3205,
+    "island_px_removed": 0,
+    "outside_px_after": 0,
+    "coverage_px": 14496
+   },
+   "notes": [
+    "colour drift corrected (gain [0.9649999737739563, 1.0219999551773071, 1.062999963760376])",
+    "changed area: 107312 px (dE threshold 7.0)"
+   ],
+   "description": "Midnight Glam by ORNA \u2014 smokey plum eyes, classic red lips & soft blush. Made with the Paint mode demo.",
+   "tags": [
+    "lipstick",
+    "lip gloss",
+    "lips",
+    "glam",
+    "smokey",
+    "red lips"
+   ],
+   "price": 30
+  },
+  {
+   "name": "Midnight Glam Blush",
+   "region": "face",
+   "asset_type": "FaceMakeup",
+   "decal": "TransferTexture_Face_01",
+   "textures": {
+    "ALB": "textures/midnight_glam_Face01_ALB.png",
+    "MET": "textures/midnight_glam_Face01_MET.png",
+    "RGH": "textures/midnight_glam_Face01_RGH.png",
+    "NOR": "textures/midnight_glam_Face01_NOR.png"
+   },
+   "thumb": "thumb_midnight_glam_Face01.png",
+   "status": "pass",
+   "issues": [],
+   "info": {
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGBA",
+    "coverage_px": 28656,
+    "coverage_pct_of_region": 3.91,
+    "outside_px": 0,
+    "faint_px": 0,
+    "islands": 2,
+    "min_edge_distance_px": 87.24
+   },
+   "clean": {
+    "outside_px_before": 0,
+    "faint_px_removed": 4909,
+    "island_px_removed": 3,
+    "outside_px_after": 0,
+    "coverage_px": 28656
+   },
+   "notes": [
+    "colour drift corrected (gain [0.9649999737739563, 1.0219999551773071, 1.062999963760376])",
+    "changed area: 107312 px (dE threshold 7.0)"
+   ],
+   "description": "Midnight Glam by ORNA \u2014 smokey plum eyes, classic red lips & soft blush. Made with the Paint mode demo.",
+   "tags": [
+    "blush",
+    "cute",
+    "kawaii",
+    "face makeup",
+    "glam",
+    "smokey",
+    "red lips"
+   ],
+   "price": 30
+  }
+ ],
+ "blender": "ok",
+ "status": "pass"
+}

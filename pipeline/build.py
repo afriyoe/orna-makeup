@@ -1,0 +1,351 @@
+"""Build a makeup look end-to-end.
+
+    python -m pipeline.build looks/<slug>/look.json [--blender] [--no-render]
+
+Outputs dist/<slug>/:
+  textures/<Item>_ALB|MET|RGH|NOR.png   1024 UV textures per decal (Studio/Blender ready)
+  <slug>.fbx / .glb / .blend             official template head with your textures (with --blender)
+  preview_face.png, preview_tones.png, thumb_<item>.png, render_*.png
+  report.json                            validation results
+  UPLOAD.md                              step-by-step upload sheet with names/descriptions/tags
+  <slug>_package.zip                     everything above in one download
+and publishes previews to docs/looks/<slug>/ + docs/looks/index.json for the dashboard.
+"""
+from __future__ import annotations
+
+import argparse
+import colorsys
+import datetime as dt
+import json
+import shutil
+import subprocess
+import sys
+import zipfile
+from pathlib import Path
+
+import numpy as np
+
+from . import ai_modes, procedural, validate
+from .clean import clean_layer
+from .common import (MAX_DECALS, REGION_ASSET_TYPE, REGION_MESH, ROOT, TEMPLATES, empty_layer, load_template,
+                     over, save_gray, save_rgb, save_rgba, slugify)
+from .pbr import dilate_values, finish_maps, height_to_normal
+from .preview import face_preview, layer_thumb, tone_grid
+
+BLEND = {"realistic": "templates/realistic/ReferenceMesh_Template.blend",
+         "blocky": "templates/blocky/ReferenceMesh_BlockyTemplate.blend"}
+
+
+def hue_shift(rgba, degrees):
+    """Rotate hue in HSV (same direction as any colour wheel: -50 turns pink into lilac)."""
+    if not degrees:
+        return rgba
+    rgb = rgba[..., :3]
+    mx, mn = rgb.max(-1), rgb.min(-1)
+    d = mx - mn
+    h = np.zeros_like(mx)
+    m = d > 1e-6
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    rmax = m & (mx == r)
+    gmax = m & (mx == g) & ~rmax
+    bmax = m & ~rmax & ~gmax
+    h[rmax] = ((g - b)[rmax] / d[rmax]) % 6
+    h[gmax] = (b - r)[gmax] / d[gmax] + 2
+    h[bmax] = (r - g)[bmax] / d[bmax] + 4
+    h = (h / 6 + degrees / 360.0) % 1.0
+    sat = np.where(mx > 1e-6, d / np.maximum(mx, 1e-6), 0)
+    v = mx
+    i = np.floor(h * 6).astype(int) % 6
+    f = h * 6 - np.floor(h * 6)
+    p_, q, t_ = v * (1 - sat), v * (1 - f * sat), v * (1 - (1 - f) * sat)
+    choices_r = [v, q, p_, p_, t_, v]
+    choices_g = [t_, v, v, q, p_, p_]
+    choices_b = [p_, p_, t_, v, v, q]
+    out = rgba.copy()
+    out[..., 0] = np.choose(i, choices_r)
+    out[..., 1] = np.choose(i, choices_g)
+    out[..., 2] = np.choose(i, choices_b)
+    return out
+
+
+def build_part(t, spec: dict, look_dir: Path):
+    mode = spec.get("mode", "preset")
+    params = dict(spec.get("params", {}))
+    for k, v in spec.items():  # allow flattened params
+        if k not in ("mode", "preset", "params", "image", "finish", "hue_shift"):
+            params.setdefault(k, v)
+    if mode == "preset":
+        part = procedural.run_preset(t, spec["preset"], **params)
+    elif mode == "stamp":
+        allowed = {k: params[k] for k in ("anchor", "size", "rotate", "mirror", "offset", "scatter",
+                                         "scatter_spread", "seed", "opacity") if k in params}
+        part = ai_modes.stamp(t, look_dir / spec["image"], **allowed)
+    elif mode == "paint":
+        allowed = {k: params[k] for k in ("threshold", "full", "match_colors", "exclude") if k in params}
+        part = ai_modes.extract_paint(t, look_dir / spec["image"], spec["_region"], **allowed)
+    elif mode == "texture":
+        part = ai_modes.from_texture(look_dir / spec["image"], alpha_from_black=params.get("alpha_from_black", False))
+    else:
+        raise ValueError(f"Unknown part mode '{mode}'")
+    if spec.get("finish"):
+        part.finish = spec["finish"]
+    if spec.get("hue_shift"):
+        part.rgba = hue_shift(part.rgba, spec["hue_shift"])
+    return part
+
+
+def build_layer(t, layer: dict, look_dir: Path, seed: int):
+    region = layer["region"]
+    parts_spec = layer.get("parts") or [{k: v for k, v in layer.items() if k not in ("name", "region", "description", "tags", "price")}]
+    rgba = empty_layer()
+    rough = np.zeros(rgba.shape[:2], np.float32)
+    metal = np.zeros_like(rough)
+    height = np.zeros_like(rough)
+    wsum = np.zeros_like(rough)
+    notes = []
+    for i, ps in enumerate(parts_spec):
+        ps = dict(ps)
+        ps["_region"] = region
+        part = build_part(t, ps, look_dir)
+        notes += part.notes
+        a = part.rgba[..., 3]
+        r, m, h = finish_maps(a, part.finish, part.sparkle, seed=seed + i)
+        # alpha-weighted composite of material values (top part wins where opaque)
+        rough = rough * (1 - a) + r * a
+        metal = metal * (1 - a) + m * a
+        height = np.maximum(height * (1 - a), h * a)
+        wsum = wsum * (1 - a) + a
+        rgba = over(rgba, part.rgba)
+    clean, stats = clean_layer(rgba, t, region, margin=layer.get("margin", 2))
+    a = clean[..., 3]
+    norm = np.maximum(wsum, 1e-4)
+    rough = dilate_values(np.where(wsum > 0, rough / norm, 0.55), a, 0.55)
+    metal = dilate_values(np.where(wsum > 0, metal / norm, 0.0), a, 0.0)
+    nor = height_to_normal(height * (a > 0))
+    return clean, rough, metal, nor, stats, notes
+
+
+def apply_variant(look: dict, variant: dict) -> dict:
+    v = json.loads(json.dumps(look))
+    v["name"] = f"{look['name']} {variant['suffix']}".strip()
+    v["slug"] = slugify(f"{look.get('slug', look['name'])}-{variant['suffix']}")
+    overrides = variant.get("layers", {})
+    if variant.get("hue_shift"):  # quick colourway: rotate the hue of every part
+        for L in v["layers"]:
+            for p in (L.get("parts") or [L]):
+                p["hue_shift"] = variant["hue_shift"]
+    for L in v["layers"]:
+        parts = L.get("parts") or [L]
+        lid = L.get("id", "")
+        for key, ov in overrides.items():
+            if key == lid:  # 'eyes' -> each key goes to the FIRST part that has it
+                for k, val in ov.items():
+                    tgt = next((p for p in parts if k in p or k in p.get("params", {})), parts[0])
+                    tgt[k] = val
+            elif key.startswith(lid + "#"):  # 'eyes#2' -> part index 2 (1-based)
+                n = int(key.split("#")[1]) - 1
+                if 0 <= n < len(parts):
+                    parts[n].update(ov)
+        if "name" in L:
+            L["name"] = f"{L['name']} {variant['suffix']}".strip()
+    v.pop("variants", None)
+    return v
+
+
+def item_name(look, layer, idx):
+    return layer.get("name") or f"{look['name']} {REGION_ASSET_TYPE[layer['region']].replace('Makeup', '')}"
+
+
+def build(look_path: Path, run_blender: bool = False, render: bool = True, publish: bool = True, look_override=None):
+    look_dir = look_path.parent
+    look = look_override or json.loads(look_path.read_text())
+    slug = look.get("slug") or slugify(look["name"])
+    tname = look.get("template", "blocky")
+    t = load_template(tname)
+    out = ROOT / "dist" / slug
+    if out.exists():
+        shutil.rmtree(out)
+    (out / "textures").mkdir(parents=True)
+    layers = look["layers"]
+    report = {"slug": slug, "name": look["name"], "template": tname, "built_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "look_issues": validate.check_look(layers), "items": []}
+    counters = {"face": 0, "eyes": 0, "lips": 0}
+    composite_layers, blender_layers = [], []
+    seed = int(look.get("seed", 1))
+    paint_regions = {}
+    for L in layers:
+        for ps in (L.get("parts") or [L]):
+            if ps.get("mode") == "paint":
+                paint_regions.setdefault(ps["image"], set()).add(L["region"])
+    for L in layers:
+        for ps in (L.get("parts") or [L]):
+            if ps.get("mode") == "paint" and "exclude" not in ps and L["region"] == "face":
+                ps["exclude"] = sorted(paint_regions[ps["image"]] - {"face"})
+    for i, L in enumerate(layers[:MAX_DECALS]):
+        region = L["region"]
+        counters[region] += 1
+        idx = counters[region]
+        name = item_name(look, L, i)
+        clean, rough, metal, nor, stats, notes = build_layer(t, L, look_dir, seed + i * 17)
+        base = f"{slugify(look['name']).replace('-', '_')}_{REGION_MESH[region]}{idx:02d}"
+        paths = {
+            "ALB": out / "textures" / f"{base}_ALB.png",
+            "MET": out / "textures" / f"{base}_MET.png",
+            "RGH": out / "textures" / f"{base}_RGH.png",
+            "NOR": out / "textures" / f"{base}_NOR.png",
+        }
+        save_rgba(clean, paths["ALB"])
+        save_gray(metal, paths["MET"])
+        save_gray(rough, paths["RGH"])
+        save_rgb(nor, paths["NOR"])
+        issues, info, overlay = validate.check_texture(paths["ALB"], region, tname)
+        issues += validate.check_gray(paths["MET"], "Metalness") + validate.check_gray(paths["RGH"], "Roughness")
+        desc = L.get("description") or look.get("description") or default_description(name, region)
+        issues += validate.check_listing(name, desc, L.get("price", look.get("price", 30)))
+        thumb = out / f"thumb_{base}.png"
+        layer_thumb(t, clean).save(thumb)
+        if overlay is not None:
+            from PIL import Image
+            Image.fromarray(overlay).save(out / f"violations_{base}.png")
+        report["items"].append({
+            "name": name, "region": region, "asset_type": REGION_ASSET_TYPE[region],
+            "decal": f"TransferTexture_{REGION_MESH[region]}_{idx:02d}", "textures": {k: str(p.relative_to(out)) for k, p in paths.items()},
+            "thumb": thumb.name, "status": validate.summarize(issues), "issues": issues, "info": info, "clean": stats,
+            "notes": notes, "description": desc, "tags": L.get("tags") or default_tags(region, look),
+            "price": L.get("price", look.get("price", 30)),
+        })
+        composite_layers.append(clean)
+        blender_layers.append({"region": REGION_MESH[region], "index": idx, **{k: str(p) for k, p in paths.items()}})
+    if len(layers) > MAX_DECALS:
+        report["look_issues"].append(("error", f"Only the first {MAX_DECALS} layers were built."))
+    face_preview(t, composite_layers, 900).save(out / "preview_face.png")
+    tone_grid(t, composite_layers).save(out / "preview_tones.png")
+    from PIL import Image
+    uv = t.base.copy()
+    for L in composite_layers:
+        uv = uv * (1 - L[..., 3:4]) + L[..., :3] * L[..., 3:4]
+    Image.fromarray((uv * 255).astype(np.uint8)).save(out / "preview_uv.png")
+
+    job = {"template_blend": BLEND[tname], "out_dir": str(out), "basename": slug, "layers": blender_layers,
+           "keep_brows": look.get("keep_brows", True), "render": render, "export_glb": True}
+    (out / "blender_job.json").write_text(json.dumps(job, indent=1))
+    report["blender"] = "skipped (run with --blender)"
+    if run_blender:
+        report["blender"] = run_blender_job(out / "blender_job.json")
+    statuses = [it["status"] for it in report["items"]]
+    report["status"] = "fail" if "fail" in statuses or any(l == "error" for l, _ in report["look_issues"]) else (
+        "warn" if "warn" in statuses else "pass")
+    (out / "report.json").write_text(json.dumps(report, indent=1))
+    (out / "UPLOAD.md").write_text(upload_sheet(look, report))
+    package(out, slug)
+    if publish:
+        publish_to_docs(out, report)
+    return report
+
+
+def run_blender_job(job_path: Path) -> str:
+    script = ROOT / "pipeline" / "blender_build.py"
+    cmds = []
+    if shutil.which("blender"):
+        cmds.append(["blender", "-b", "--factory-startup", "-P", str(script), "--", "--job", str(job_path)])
+    cmds.append([sys.executable, "-I", str(script), "--", "--job", str(job_path)])
+    for c in cmds:
+        try:
+            r = subprocess.run(c, capture_output=True, text=True, timeout=1800)
+            if r.returncode == 0 and (job_path.parent / "blender_report.json").exists():
+                return "ok"
+            last = (r.stdout[-1500:] + r.stderr[-1500:])
+        except Exception as e:  # pragma: no cover
+            last = str(e)
+    return "failed: " + last[-800:]
+
+
+def default_description(name, region):
+    what = {"face": "face makeup", "eyes": "eye makeup", "lips": "lip makeup"}[region]
+    return (f"{name} — {what} by ORNA. Works on Roblox dynamic heads & blocky heads. "
+            f"Mix & match with other ORNA makeup for a full look! 💄")
+
+
+def default_tags(region, look):
+    base = {"face": ["blush", "cute", "kawaii", "face makeup"], "eyes": ["eyeshadow", "eyeliner", "eye makeup"],
+            "lips": ["lipstick", "lip gloss", "lips"]}[region]
+    return base + list(look.get("tags", []))
+
+
+def upload_sheet(look, report):
+    L = [f"# Upload sheet — {look['name']}", "", f"Template: **{report['template']}** · Status: **{report['status'].upper()}**", "",
+         "## Langkah upload (Roblox Studio)",
+         "1. Buka **MakeupBeta.rbxl** (Reference place resmi Roblox) atau place kamu sendiri di Studio.",
+         f"2. **Home → Import 3D** → pilih `{report['slug']}.fbx` dari paket ini → Import.",
+         "3. Di Explorer, buka Model hasil import: pastikan ada `Decal` per item, masing-masing punya anak `WrapTextureTransfer`.",
+         "4. Tes: **Avatar → Setup** → pilih avatar → + tambahkan decal → pilih tipe (Face/Eyes/Lips) → cek di tab Face › Makeup + Animations.",
+         "5. Upload tiap decal sebagai item Marketplace (Avatar Setup → **Publish/Upload**). Biaya upload **80 Robux per item**; publishing advance sesuai kalkulator harga Creator Hub.",
+         "6. Isi nama, deskripsi, tag dari tabel di bawah. Harga pasar saat ini: **30 Robux** (harga dasar global; di akun Indonesia tampil ±24 karena harga regional).",
+         "", "## Item", ""]
+    for it in report["items"]:
+        L += [f"### {it['name']}  ·  `{it['asset_type']}`  ·  {it['status'].upper()}",
+              f"- Decal di Studio: `{it['decal']}`",
+              f"- Harga: {it['price']} Robux",
+              f"- Deskripsi: {it['description']}",
+              f"- Tag: {', '.join(it['tags'])}",
+              f"- Tekstur: {', '.join(it['textures'].values())}"]
+        for lvl, msg in it["issues"]:
+            L.append(f"  - **{lvl}**: {msg}")
+        L.append("")
+    if report["look_issues"]:
+        L += ["## Catatan look"] + [f"- **{l}**: {m}" for l, m in report["look_issues"]]
+    L += ["", "> Tips: jangan pakai nama brand/artis/karakter (risiko IP takedown). Simpan 2 px jarak dari batas region."]
+    return "\n".join(L)
+
+
+def package(out: Path, slug: str):
+    z = out / f"{slug}_package.zip"
+    with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
+        for p in out.rglob("*"):
+            if p == z or p.is_dir() or "_fbx_textures" in p.parts or p.suffix == ".blend1":
+                continue
+            zf.write(p, p.relative_to(out))
+
+
+def publish_to_docs(out: Path, report: dict):
+    dst = ROOT / "docs" / "looks" / report["slug"]
+    if dst.exists():
+        shutil.rmtree(dst)
+    dst.mkdir(parents=True)
+    for p in out.iterdir():
+        if p.suffix == ".png" or p.name in ("report.json", "UPLOAD.md"):
+            shutil.copy2(p, dst / p.name)
+    idx_path = ROOT / "docs" / "looks" / "index.json"
+    idx = json.loads(idx_path.read_text()) if idx_path.exists() else []
+    idx = [e for e in idx if e["slug"] != report["slug"]]
+    idx.insert(0, {"slug": report["slug"], "name": report["name"], "template": report["template"], "status": report["status"],
+                   "built_at": report["built_at"], "items": [{k: it[k] for k in ("name", "region", "asset_type", "thumb", "status")} for it in report["items"]],
+                   "renders": sorted(p.name for p in dst.glob("render_*.png"))})
+    idx_path.write_text(json.dumps(idx, indent=1))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("look", nargs="+", help="path(s) to look.json")
+    ap.add_argument("--blender", action="store_true", help="also export FBX/GLB + renders via Blender (bpy)")
+    ap.add_argument("--no-render", action="store_true")
+    ap.add_argument("--no-publish", action="store_true")
+    a = ap.parse_args()
+    ok = True
+    for lp in a.look:
+        lp = Path(lp)
+        look = json.loads(lp.read_text())
+        targets = [None] + [apply_variant(look, v) for v in look.get("variants", [])]
+        for ov in targets:
+            rep = build(lp, a.blender, not a.no_render, not a.no_publish, look_override=ov)
+            print(f"[{rep['status'].upper()}] {rep['slug']}: {len(rep['items'])} items · blender={rep['blender']}")
+            for it in rep["items"]:
+                print(f"   - {it['status']:4} {it['asset_type']:10} {it['name']}")
+                for lvl, msg in it["issues"]:
+                    print(f"       {lvl}: {msg}")
+            ok &= rep["status"] != "fail"
+    sys.exit(0 if ok else 1)
+
+
+if __name__ == "__main__":
+    main()

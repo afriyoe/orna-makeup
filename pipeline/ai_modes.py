@@ -1,0 +1,163 @@
+"""Turn AI-generated images into UV-space makeup layers.
+
+Three AI entry points (all end up as a 1024 UV RGBA layer):
+
+1. paint  – AI *edits* the official skin canvas (ai_canvas_<template>.png) and paints makeup on it.
+            We extract only what changed (difference vs. the clean skin), un-blend the colour,
+            and auto-correct global colour drift that image models often introduce.
+2. stamp  – AI draws ONE motif/sticker (heart, star, flower, butterfly...) on a plain background.
+            We key out the background and place the motif at face anchors (mirrored L/R).
+3. texture – You already have a UV texture (Procreate / Photoshop / Substance).
+"""
+from __future__ import annotations
+
+import math
+
+import numpy as np
+from PIL import Image
+from scipy import ndimage as ndi
+
+from .common import SIZE, Template, empty_layer, load_rgb, load_rgba, srgb_to_lab
+from .procedural import Part
+
+
+# ------------------------------------------------------------------ PAINT
+
+def extract_paint(t: Template, edited_path, region: str, threshold: float = 7.0, full: float = 32.0,
+                  match_colors: bool = True, finish: str = "satin", exclude=()) -> Part:
+    base = t.base
+    img = load_rgb(edited_path)
+    notes = []
+    # (a) global colour drift correction using pixels far away from every region
+    if match_colors:
+        anyregion = t.masks["face"] | t.masks["eyes"] | t.masks["lips"]
+        far = ~ndi.binary_dilation(anyregion, iterations=12)
+        if far.sum() > 5000:
+            gain = np.median(base[far], 0) / np.maximum(np.median(img[far], 0), 1e-3)
+            gain = np.clip(gain, 0.75, 1.33)
+            img = np.clip(img * gain, 0, 1)
+            notes.append(f"colour drift corrected (gain {np.round(gain, 3).tolist()})")
+    # (b) alpha from perceptual difference
+    dE = np.linalg.norm(srgb_to_lab(img) - srgb_to_lab(base), axis=-1)
+    dE = ndi.median_filter(dE, 3)  # suppress JPEG / diffusion noise
+    hard = np.clip((dE - threshold) / max(full - threshold, 1e-3), 0, 1)
+    # hysteresis: near confident strokes, accept much softer changes (keeps blush / shadow fades)
+    near = ndi.binary_dilation(hard > 0.25, iterations=28)
+    soft_t = max(2.5, threshold * 0.4)
+    soft = np.clip((dE - soft_t) / max(full - soft_t, 1e-3), 0, 1)
+    alpha = np.where(near, np.maximum(hard, soft), hard)
+    alpha = ndi.gaussian_filter(alpha, 0.8)
+    # (c) un-blend colour: img = base*(1-a) + c*a  ->  c = base + (img-base)/a
+    a3 = np.maximum(alpha[..., None], 0.15)
+    col = np.clip(base + (img - base) / a3, 0, 1)
+    layer = empty_layer()
+    layer[..., :3] = np.where(alpha[..., None] > 0, col, img)
+    keep = t.masks[region].copy()
+    for r in exclude:  # e.g. face layer from a full-face AI paint: leave eyes/lips to their own decals
+        if r != region:
+            keep &= ~(ndi.binary_dilation(t.masks[r], iterations=2) if r != "face" else t.masks[r])
+    layer[..., 3] = alpha * keep
+    notes.append(f"changed area: {int((alpha > 0).sum())} px (dE threshold {threshold})")
+    return Part(layer, finish, notes=notes)
+
+
+# ------------------------------------------------------------------ STAMP
+
+def key_background(path, tolerance: float = 38.0, soft: float = 18.0) -> np.ndarray:
+    """Remove a flat background (white / green / any border colour). Returns RGBA float."""
+    im = Image.open(path).convert("RGBA")
+    arr = np.asarray(im, np.float32) / 255
+    if arr[..., 3].min() < 0.99:  # already transparent PNG
+        rgba = arr
+    else:
+        rgb = arr[..., :3]
+        border = np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]])
+        bg = np.median(border, 0)
+        d = np.linalg.norm(srgb_to_lab(rgb) - srgb_to_lab(bg[None, None, :]), axis=-1)
+        a = np.clip((d - tolerance + soft) / (2 * soft), 0, 1)
+        # keep only regions not connected to the border background
+        filled = ndi.binary_fill_holes(a > 0.5)
+        a = np.where(filled & (a <= 0.5), 1.0, a)  # white highlights inside the motif stay opaque
+        a = np.clip(a, 0, 1)
+        # despill: pull colour away from bg at semi-transparent edges
+        a3 = np.maximum(a[..., None], 0.2)
+        rgb = np.clip((rgb - bg * (1 - a3)) / a3, 0, 1)
+        rgba = np.concatenate([rgb, a[..., None]], -1)
+    # crop to content
+    ys, xs = np.where(rgba[..., 3] > 0.05)
+    if len(xs) == 0:
+        raise ValueError(f"No motif found in {path} — use a plain background with one clear object.")
+    return rgba[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+
+
+def _paste(dst: np.ndarray, motif: np.ndarray, cx: float, cy: float, width_px: float, rot: float, flip: bool):
+    h, w = motif.shape[:2]
+    pm = np.concatenate([motif[..., :3] * motif[..., 3:4], motif[..., 3:4]], -1)
+    im = Image.fromarray((pm * 255).astype(np.uint8), "RGBA")
+    if flip:
+        im = im.transpose(Image.FLIP_LEFT_RIGHT)
+    scale = width_px / w
+    im = im.resize((max(1, int(w * scale)), max(1, int(h * scale))), Image.LANCZOS)
+    if rot:
+        im = im.rotate(rot, resample=Image.BICUBIC, expand=True)
+    a = np.asarray(im, np.float32) / 255
+    hh, ww = a.shape[:2]
+    x0, y0 = int(round(cx - ww / 2)), int(round(cy - hh / 2))
+    sx0, sy0 = max(0, -x0), max(0, -y0)
+    dx0, dy0 = max(0, x0), max(0, y0)
+    dx1, dy1 = min(SIZE, x0 + ww), min(SIZE, y0 + hh)
+    if dx1 <= dx0 or dy1 <= dy0:
+        return
+    src = a[sy0:sy0 + (dy1 - dy0), sx0:sx0 + (dx1 - dx0)]
+    d = dst[dy0:dy1, dx0:dx1]
+    sa = src[..., 3:4]
+    d_pm = d[..., :3] * d[..., 3:4]
+    out_a = sa + d[..., 3:4] * (1 - sa)
+    out_pm = src[..., :3] + d_pm * (1 - sa)
+    d[..., :3] = np.where(out_a > 1e-5, out_pm / np.maximum(out_a, 1e-5), 0)
+    d[..., 3:4] = out_a
+
+
+STAMP_ANCHORS = {
+    "cheeks": ["cheek_L", "cheek_R"], "under_eye": ["under_eye_L", "under_eye_R"],
+    "temples": ["temple_L", "temple_R"], "nose": ["nose"], "nose_bridge": ["nose_bridge"],
+    "forehead": ["forehead"], "chin": ["chin"], "cheek_L": ["cheek_L"], "cheek_R": ["cheek_R"],
+    "eyes": ["eye_L", "eye_R"], "lips": ["lips"],
+}
+
+
+def stamp(t: Template, motif_path, anchor: str = "cheeks", size: float = 0.35, rotate: float = 0.0,
+          mirror: bool = True, offset=(0.0, 0.0), scatter: int = 0, scatter_spread: float = 0.5,
+          seed: int = 5, opacity: float = 1.0, finish: str = "gloss") -> Part:
+    """size = motif width relative to eye width. offset = (dx, dy) in eye widths."""
+    motif = key_background(motif_path)
+    a = t.anchors()
+    ew = a["eye_w"]
+    layer = empty_layer()
+    rng = np.random.default_rng(seed)
+    for key in STAMP_ANCHORS[anchor]:
+        cx, cy = a[key]
+        right_side = cx > a["center_x"]
+        sgn = 1 if right_side else -1
+        flip = mirror and not right_side
+        ox, oy = offset[0] * ew * (sgn if mirror else 1), offset[1] * ew
+        if scatter:
+            for _ in range(scatter):
+                s = size * rng.uniform(0.45, 1.0)
+                _paste(layer, motif, cx + ox + rng.normal(0, scatter_spread * ew * 0.5),
+                       cy + oy + rng.normal(0, scatter_spread * ew * 0.3), s * ew,
+                       rotate * (sgn if mirror else 1) + rng.uniform(-25, 25), flip)
+        else:
+            _paste(layer, motif, cx + ox, cy + oy, size * ew, rotate * (sgn if mirror else 1), flip)
+    layer[..., 3] *= opacity
+    return Part(layer, finish)
+
+
+# ------------------------------------------------------------------ TEXTURE
+
+def from_texture(path, finish: str = "satin", alpha_from_black: bool = False) -> Part:
+    layer = load_rgba(path)
+    if alpha_from_black and layer[..., 3].min() > 0.99:
+        lum = layer[..., :3].max(-1)
+        layer[..., 3] = np.clip(lum * 1.5, 0, 1)
+    return Part(layer, finish)

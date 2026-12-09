@@ -1,0 +1,24 @@
+{
+  "name": "Strawberry Kawaii",
+  "template": "blocky",
+  "price": 30,
+  "tags": ["strawberry", "kawaii", "pink"],
+  "layers": [
+    {"id": "blush", "name": "Strawberry Kawaii Blush", "region": "face",
+     "parts": [
+       {"mode": "preset", "preset": "blush_kawaii", "color": "#ff6f91", "opacity": 0.6},
+       {"mode": "stamp", "image": "ai_heart.png", "anchor": "cheeks", "size": 0.22, "offset": [0.28, 0.12], "rotate": -12, "finish": "gloss"}
+     ]},
+    {"id": "eyes", "name": "Strawberry Kawaii Eyes", "region": "eyes",
+     "parts": [
+       {"mode": "preset", "preset": "eyeshadow", "color": "#ff8fb1", "color2": "#c2185b", "opacity": 0.7},
+       {"mode": "preset", "preset": "eyeliner", "color": "#2b1020", "thickness": 3.5, "wing": 0.3},
+       {"mode": "preset", "preset": "eye_glitter", "color": "#fff1f6", "density": 0.01}
+     ]},
+    {"id": "lips", "name": "Strawberry Kawaii Gloss", "region": "lips",
+     "parts": [{"mode": "preset", "preset": "lip_gloss", "color": "#ff3d77"}]}
+  ],
+  "variants": [
+    {"suffix": "Berry", "layers": {"blush": {"color": "#d36ad6"}, "eyes": {"color": "#c18cff", "color2": "#6a1b9a"}, "lips": {"color": "#8e24aa"}}}
+  ]
+}

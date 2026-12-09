@@ -1,0 +1,153 @@
+{
+ "slug": "emo-heart",
+ "name": "Emo Heart",
+ "template": "blocky",
+ "built_at": "2026-12-09T15:47:25Z",
+ "look_issues": [],
+ "items": [
+  {
+   "name": "Emo Heart Smokey Eyes",
+   "region": "eyes",
+   "asset_type": "EyeMakeup",
+   "decal": "TransferTexture_Eyes_01",
+   "textures": {
+    "ALB": "textures/emo_heart_Eyes01_ALB.png",
+    "MET": "textures/emo_heart_Eyes01_MET.png",
+    "RGH": "textures/emo_heart_Eyes01_RGH.png",
+    "NOR": "textures/emo_heart_Eyes01_NOR.png"
+   },
+   "thumb": "thumb_emo_heart_Eyes01.png",
+   "status": "pass",
+   "issues": [],
+   "info": {
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGBA",
+    "coverage_px": 43964,
+    "coverage_pct_of_region": 46.57,
+    "outside_px": 0,
+    "faint_px": 0,
+    "islands": 2,
+    "min_edge_distance_px": 2.24
+   },
+   "clean": {
+    "outside_px_before": 1089,
+    "faint_px_removed": 26323,
+    "island_px_removed": 0,
+    "outside_px_after": 0,
+    "coverage_px": 43964
+   },
+   "notes": [],
+   "description": "Emo Heart Smokey Eyes \u2014 eye makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
+   "tags": [
+    "eyeshadow",
+    "eyeliner",
+    "eye makeup",
+    "emo",
+    "goth",
+    "black",
+    "heart"
+   ],
+   "price": 30
+  },
+  {
+   "name": "Emo Heart Tear Hearts",
+   "region": "face",
+   "asset_type": "FaceMakeup",
+   "decal": "TransferTexture_Face_01",
+   "textures": {
+    "ALB": "textures/emo_heart_Face01_ALB.png",
+    "MET": "textures/emo_heart_Face01_MET.png",
+    "RGH": "textures/emo_heart_Face01_RGH.png",
+    "NOR": "textures/emo_heart_Face01_NOR.png"
+   },
+   "thumb": "thumb_emo_heart_Face01.png",
+   "status": "pass",
+   "issues": [],
+   "info": {
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGBA",
+    "coverage_px": 20275,
+    "coverage_pct_of_region": 3.14,
+    "outside_px": 0,
+    "faint_px": 0,
+    "islands": 3,
+    "min_edge_distance_px": 3.0
+   },
+   "clean": {
+    "outside_px_before": 4126,
+    "faint_px_removed": 15710,
+    "island_px_removed": 0,
+    "outside_px_after": 0,
+    "coverage_px": 20275
+   },
+   "notes": [],
+   "description": "Emo Heart Tear Hearts \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
+   "tags": [
+    "blush",
+    "cute",
+    "kawaii",
+    "face makeup",
+    "emo",
+    "goth",
+    "black",
+    "heart"
+   ],
+   "price": 30
+  },
+  {
+   "name": "Emo Heart Black Lips",
+   "region": "lips",
+   "asset_type": "LipMakeup",
+   "decal": "TransferTexture_Lips_01",
+   "textures": {
+    "ALB": "textures/emo_heart_Lips01_ALB.png",
+    "MET": "textures/emo_heart_Lips01_MET.png",
+    "RGH": "textures/emo_heart_Lips01_RGH.png",
+    "NOR": "textures/emo_heart_Lips01_NOR.png"
+   },
+   "thumb": "thumb_emo_heart_Lips01.png",
+   "status": "pass",
+   "issues": [],
+   "info": {
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGBA",
+    "coverage_px": 16610,
+    "coverage_pct_of_region": 48.92,
+    "outside_px": 0,
+    "faint_px": 0,
+    "islands": 1,
+    "min_edge_distance_px": 22.63
+   },
+   "clean": {
+    "outside_px_before": 0,
+    "faint_px_removed": 2420,
+    "island_px_removed": 0,
+    "outside_px_after": 0,
+    "coverage_px": 16610
+   },
+   "notes": [],
+   "description": "Emo Heart Black Lips \u2014 lip makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
+   "tags": [
+    "lipstick",
+    "lip gloss",
+    "lips",
+    "emo",
+    "goth",
+    "black",
+    "heart"
+   ],
+   "price": 30
+  }
+ ],
+ "blender": "ok",
+ "status": "pass"
+}

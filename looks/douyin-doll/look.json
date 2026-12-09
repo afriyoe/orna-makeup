@@ -1,0 +1,84 @@
+{
+  "name": "Douyin Doll",
+  "template": "realistic",
+  "price": 30,
+  "tags": [
+    "douyin",
+    "gyaru",
+    "doll",
+    "kawaii"
+  ],
+  "layers": [
+    {
+      "id": "face",
+      "name": "Douyin Doll Blush",
+      "region": "face",
+      "parts": [
+        {
+          "mode": "preset",
+          "preset": "blush_gyaru",
+          "color": "#ff5c7a",
+          "opacity": 0.55
+        },
+        {
+          "mode": "preset",
+          "preset": "stickers",
+          "shape": "sparkle",
+          "color": "#ffffff",
+          "anchor": "under_eye",
+          "size": 0.55,
+          "count": 3,
+          "spread": 0.25,
+          "finish": "glitter"
+        }
+      ]
+    },
+    {
+      "id": "eyes",
+      "name": "Douyin Doll Eyes",
+      "region": "eyes",
+      "parts": [
+        {
+          "mode": "preset",
+          "preset": "eyeshadow",
+          "color": "#ff9e8a",
+          "color2": "#d0567a",
+          "opacity": 0.75
+        },
+        {
+          "mode": "preset",
+          "preset": "eyeliner",
+          "color": "#2a1410",
+          "thickness": 4.5,
+          "wing": 0.45
+        },
+        {
+          "mode": "preset",
+          "preset": "eye_glitter",
+          "color": "#fff3e0",
+          "density": 0.008
+        }
+      ]
+    },
+    {
+      "id": "lips",
+      "name": "Douyin Doll Gradient Lips",
+      "region": "lips",
+      "parts": [
+        {
+          "mode": "preset",
+          "preset": "lip_ombre",
+          "color": "#c2185b",
+          "color2": "#ff9eb5",
+          "finish": "gloss"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "suffix": "Lilac",
+      "hue_shift": -50
+    }
+  ]
+}

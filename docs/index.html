@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORNA Makeup Studio — Roblox Makeup Pipeline</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💄</text></svg>">
+<style>
+:root{
+  --bg:#120d16; --panel:#1b1421; --panel2:#241a2c; --line:#3a2b45; --text:#f4eaf3; --mute:#b8a5bb;
+  --pink:#ff4f93; --pink2:#ff8fbf; --violet:#a66bff; --ok:#3ddc97; --warn:#ffc24b; --bad:#ff5468;
+  --r:14px; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--pink2)}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#120d16 70%,#120d16cc);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.top{display:flex;align-items:center;gap:14px;padding:14px 0 8px}
+.logo{font-weight:800;font-size:20px;letter-spacing:.3px}
+.logo span{background:linear-gradient(90deg,var(--pink),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mute);font-size:13px}
+nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px}
+nav button{background:none;border:1px solid transparent;color:var(--mute);padding:7px 13px;border-radius:999px;cursor:pointer;font-size:14px;white-space:nowrap}
+nav button.on{color:var(--text);background:var(--panel2);border-color:var(--line)}
+main{padding:22px 0 80px}
+section{display:none} section.on{display:block}
+h2{margin:0 0 4px;font-size:24px} h3{margin:18px 0 8px;font-size:17px}
+.lead{color:var(--mute);margin:0 0 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--pink);color:#fff;border:0;border-radius:10px;padding:9px 15px;font-weight:650;cursor:pointer;text-decoration:none;font-size:14px}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.btn.small{padding:5px 10px;font-size:13px;border-radius:8px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+label{display:block;font-size:12px;color:var(--mute);margin:8px 0 4px;text-transform:uppercase;letter-spacing:.4px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:8px 10px;font:inherit}
+input[type=color]{padding:2px;height:36px}
+input[type=range]{padding:0}
+textarea{font-family:var(--mono);font-size:12.5px;min-height:120px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.row>*{flex:1;min-width:120px}
+.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.st-pass{color:var(--ok);border-color:#2c6b52}.st-warn{color:var(--warn);border-color:#6b5a2c}.st-fail{color:var(--bad);border-color:#6b2c36}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;counter-reset:s}
+.flow div{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;position:relative}
+.flow div::before{counter-increment:s;content:counter(s);position:absolute;top:-10px;left:-6px;background:var(--pink);color:#fff;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px}
+.flow b{display:block;margin-bottom:2px}
+.flow small{color:var(--mute)}
+.item{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
+.part{background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:10px;margin:8px 0}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.x{background:none;border:0;color:var(--mute);cursor:pointer;font-size:18px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.thumbs img{width:110px;height:110px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#000}
+.look-card img.hero{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#000}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin-top:6px}
+.gal button{background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:3px;cursor:pointer;color:var(--mute);font-size:10.5px}
+.gal button.on{border-color:var(--pink)}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:7px;display:block}
+.copy{position:relative}
+.copy pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font-family:var(--mono);font-size:12.5px;margin:6px 0}
+.copy .btn{position:absolute;top:8px;right:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase}
+.chips span{display:inline-block;margin:3px;padding:3px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:13px}
+.note{border-left:3px solid var(--pink);background:var(--panel2);padding:10px 12px;border-radius:0 10px 10px 0;color:var(--mute);margin:10px 0}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--line);padding:10px 16px;border-radius:12px;z-index:50;display:none;max-width:90vw}
+.modal{position:fixed;inset:0;background:#000b;display:none;z-index:40;overflow:auto}
+.modal .box{max-width:1100px;margin:40px auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+.kv b{color:var(--mute);font-weight:500}
+.log{font-family:var(--mono);font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;white-space:pre-wrap;max-height:220px;overflow:auto}
+.stat{font-size:28px;font-weight:800}
+.mute{color:var(--mute)}
+img.zoom{cursor:zoom-in}
+@media (max-width:640px){.top{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top">
+    <div><div class="logo">💄 ORNA <span>Makeup Studio</span></div><div class="sub">AI → tekstur UV resmi Roblox → validasi → FBX siap Studio</div></div>
+    <div style="flex:1"></div>
+    <span id="connPill" class="pill">belum terhubung</span>
+  </div>
+  <nav id="nav">
+    <button data-t="home" class="on">🏠 Ringkasan</button>
+    <button data-t="build">✨ Buat Look</button>
+    <button data-t="results">📦 Hasil</button>
+    <button data-t="ai">🤖 AI Studio</button>
+    <button data-t="market">📈 Pasar</button>
+    <button data-t="guide">📘 Panduan Upload</button>
+    <button data-t="settings">⚙️ Pengaturan</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+
+<!-- HOME -->
+<section id="home" class="on">
+  <h2>Alur kerja</h2>
+  <p class="lead">Dari ide → item Makeup Roblox siap upload. Semua proses berat jalan otomatis di GitHub Actions; kamu tinggal desain & upload.</p>
+  <div class="flow">
+    <div><b>Ide & pasar</b><small>Lihat tab Pasar: kategori & kata kunci yang laku.</small></div>
+    <div><b>Desain</b><small>Preset tanpa AI, stiker AI, atau AI melukis di kanvas resmi.</small></div>
+    <div><b>Kirim</b><small>Tombol "Build" commit ke repo → Actions jalan.</small></div>
+    <div><b>Tekstur UV</b><small>ALB/MET/RGH/NOR 1024 di layout UV template resmi.</small></div>
+    <div><b>Auto-clean & validasi</b><small>Potong ke region, buang piksel samar & bintik → anti-reject.</small></div>
+    <div><b>Blender</b><small>Masuk ke template head resmi → FBX + render 3D.</small></div>
+    <div><b>Upload</b><small>Import FBX di Studio → upload tiap decal (80 R$).</small></div>
+  </div>
+  <h3>Statistik</h3>
+  <div class="grid g4" id="homeStats"></div>
+  <h3>Look terbaru</h3>
+  <div class="grid g3" id="homeLooks"></div>
+</section>
+
+<!-- BUILD -->
+<section id="build">
+  <h2>Buat Look</h2>
+  <p class="lead">1 look = maks. 6 item (decal). Tiap item = 1 produk Marketplace (FaceMakeup / EyeMakeup / LipMakeup). Satu item bisa gabungan beberapa lapisan.</p>
+  <div class="grid g2">
+    <div class="card">
+      <div class="row">
+        <div><label>Nama look</label><input id="lkName" placeholder="mis. Strawberry Kawaii" maxlength="40"></div>
+        <div style="max-width:170px"><label>Template kepala</label>
+          <select id="lkTpl"><option value="blocky">Blocky (klasik)</option><option value="realistic">Realistic</option></select></div>
+      </div>
+      <div class="row">
+        <div style="max-width:140px"><label>Harga (Robux)</label><input id="lkPrice" type="number" value="30" min="30"></div>
+        <div><label>Tag (pisah koma)</label><input id="lkTags" placeholder="kawaii, pink, strawberry"></div>
+      </div>
+      <label>Varian warna otomatis (opsional)</label>
+      <div id="variants"></div>
+      <button class="btn ghost small" onclick="addVariant()">+ varian (geser hue)</button>
+    </div>
+    <div class="card">
+      <label>Peta region template</label>
+      <img id="tplGuide" class="zoom" style="width:100%;border-radius:10px" alt="guide">
+      <div class="mute" style="font-size:13px;margin-top:6px">Biru = Face, kuning = Eyes, merah = Lips. Garis putih = zona inti. Titik = anchor stiker.</div>
+    </div>
+  </div>
+
+  <div id="items"></div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn ghost" onclick="addItem()">+ Tambah item</button>
+    <div style="flex:3"></div>
+    <button class="btn ghost" onclick="downloadLook()">⬇ look.json</button>
+    <button class="btn" id="btnBuild" onclick="submitLook()">🚀 Build di GitHub</button>
+  </div>
+  <div id="buildLog" class="log" style="margin-top:12px;display:none"></div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="ph"><div><h2>Hasil build</h2><p class="lead">Klik look untuk detail, laporan validasi, dan download paket (FBX + tekstur + sheet upload).</p></div>
+  <button class="btn ghost small" onclick="loadLooks(true)">↻ Muat ulang</button></div>
+  <div class="grid g3" id="lookList"></div>
+</section>
+
+<!-- AI -->
+<section id="ai">
+  <h2>AI Studio</h2>
+  <p class="lead">Tiga cara pakai AI (Google Flow / Gemini, OpenArt, ChatGPT, dll). Semua hasil otomatis dibersihkan & dipaskan ke region resmi.</p>
+  <div class="grid g3">
+    <div class="card"><h3 style="margin-top:0">🎨 Mode Paint</h3><p class="mute">AI <b>mengedit</b> kanvas kulit resmi dan melukis makeup di atasnya. Sistem mengambil hanya bagian yang berubah. Paling bebas & artistik.</p>
+      <div class="row"><a class="btn small" href="assets/ai_canvas_blocky.png" download>Kanvas Blocky</a><a class="btn small" href="assets/ai_canvas_realistic.png" download>Kanvas Realistic</a></div></div>
+    <div class="card"><h3 style="margin-top:0">⭐ Mode Stamp</h3><p class="mute">AI membuat <b>1 stiker</b> (hati, stroberi, bintang, kupu-kupu...) di latar polos. Sistem menghapus latar & menempel simetris di pipi/bawah mata/dahi. Paling aman & cepat.</p></div>
+    <div class="card"><h3 style="margin-top:0">🖌 Mode Texture</h3><p class="mute">Kamu lukis sendiri (Procreate/Photoshop) di atas outline region, ekspor PNG transparan 1024. Sistem tetap membersihkan & memvalidasi.</p>
+      <div class="row"><a class="btn small ghost" href="assets/paint_outlines_blocky.png" download>Outline Blocky</a><a class="btn small ghost" href="assets/paint_outlines_realistic.png" download>Outline Realistic</a></div></div>
+  </div>
+  <h3>Prompt Mode Paint (upload kanvas + prompt ini ke AI edit gambar)</h3>
+  <div class="row"><div><label>Gaya</label><select id="paintStyle"></select></div><div><label>Bagian</label>
+    <select id="paintRegion"><option value="full">Full look (mata+bibir+pipi)</option><option value="eyes">Mata saja</option><option value="lips">Bibir saja</option><option value="face">Pipi/wajah saja</option></select></div></div>
+  <div class="copy"><pre id="paintPrompt"></pre><button class="btn small" onclick="copyEl('paintPrompt')">Copy</button></div>
+  <h3>Prompt Mode Stamp (stiker)</h3>
+  <div class="row"><div><label>Motif</label><select id="stampMotif"></select></div></div>
+  <div class="copy"><pre id="stampPrompt"></pre><button class="btn small" onclick="copyEl('stampPrompt')">Copy</button></div>
+  <div class="note">Tips: minta resolusi ≥1024, latar <b>putih polos</b> untuk stiker, dan untuk Mode Paint tekankan “jangan ubah apa pun selain makeup”. Jika AI menggeser warna kulit, sistem otomatis mengoreksinya.</div>
+</section>
+
+<!-- MARKET -->
+<section id="market">
+  <h2>Analisa pasar Makeup Roblox</h2>
+  <p class="lead" id="mktMeta">Memuat…</p>
+  <div class="grid g3" id="mktTypes"></div>
+  <h3>Kata kunci terlaris (bobot = jumlah favorit)</h3>
+  <div class="chips" id="mktWords"></div>
+  <h3>Top item per kategori</h3>
+  <div class="grid g3" id="mktTop"></div>
+  <h3>Kreator teratas</h3>
+  <div class="chips" id="mktCreators"></div>
+</section>
+
+<!-- GUIDE -->
+<section id="guide">
+  <h2>Panduan upload ke Roblox</h2>
+  <p class="lead">Upload ke Roblox tetap manual (aturan Roblox), tapi semua file sudah siap.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="margin-top:0">Langkah</h3>
+      <ol>
+        <li>Download <b>paket ZIP</b> look dari tab Hasil (berisi <code>.fbx</code>, tekstur, <code>UPLOAD.md</code>).</li>
+        <li>Download place resmi <a href="https://github.com/Roblox/avatar/tree/main/Makeup" target="_blank">MakeupBeta.rbxl</a> (sekali saja) dan buka di Studio.</li>
+        <li><b>Home → Import 3D</b> → pilih file <code>.fbx</code> → Import. Studio otomatis membuat <code>Decal</code> + <code>WrapTextureTransfer</code> per item.</li>
+        <li>Tes: <b>Avatar → Setup</b> → pilih avatar → <b>+</b> decal → pilih tipe Face/Eyes/Lips → cek tab Face › Makeup & Animations.</li>
+        <li>Publish tiap decal ke Marketplace. Isi nama/deskripsi/tag dari <code>UPLOAD.md</code>.</li>
+        <li>Jual sendiri-sendiri (30 R$) atau gabungkan ≥3 item jadi Look.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Biaya & syarat (Des 2026)</h3>
+      <div class="kv">
+        <b>Upload</b><span>80 Robux per item (tidak kembali kalau ditolak)</span>
+        <b>Publishing advance</b><span>sesuai kalkulator harga Creator Hub (makeup saat rilis: 1.000 R$, kembali dari penjualan)</span>
+        <b>Harga pasar</b><span>30 Robux (tampil ±24 di akun Indonesia karena harga regional)</span>
+        <b>Akun</b><span>Verifikasi ID; Roblox Plus/Premium untuk item 3D</span>
+        <b>Tekstur</b><span>maks 1K untuk Marketplace, maks 6 decal per avatar</span>
+      </div>
+      <h3>Penyebab ditolak (sudah dicegah otomatis)</h3>
+      <ul>
+        <li>Piksel di luar region / zona terlarang</li>
+        <li>Piksel samar alpha rendah (brush glitter, noise AI)</li>
+        <li>Nama brand / artis / karakter (IP) — dicek saat build</li>
+        <li>Efek glow/emissive belum didukung</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings">
+  <h2>Pengaturan</h2>
+  <p class="lead">Token disimpan hanya di browser ini (localStorage). Dipakai untuk commit look ke repo & membaca status Actions.</p>
+  <div class="card" style="max-width:640px">
+    <div class="row"><div><label>Owner</label><input id="setOwner"></div><div><label>Repo</label><input id="setRepo"></div><div style="max-width:120px"><label>Branch</label><input id="setBranch" value="main"></div></div>
+    <label>GitHub token (fine-grained: repo ini, Contents = Read & write, Actions = Read)</label>
+    <input id="setToken" type="password" placeholder="github_pat_…">
+    <div class="row" style="margin-top:12px"><button class="btn" onclick="saveSettings()">Simpan & tes</button><button class="btn ghost" onclick="clearToken()">Hapus token</button></div>
+    <div id="setMsg" class="mute" style="margin-top:8px"></div>
+  </div>
+</section>
+</main>
+
+<div class="modal" id="modal" onclick="if(event.target===this)this.style.display='none'"><div class="box" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ------------------------------------------------------------------ state
+const $ = s => document.querySelector(s);
+const S = {
+  get owner(){return localStorage.om_owner || (location.hostname.endsWith('github.io') ? location.hostname.split('.')[0] : 'afriyoe')},
+  get repo(){return localStorage.om_repo || (location.hostname.endsWith('github.io') ? (location.pathname.split('/')[1]||'orna-makeup') : 'orna-makeup')},
+  get branch(){return localStorage.om_branch || 'main'},
+  get token(){return localStorage.om_token || ''},
+};
+let PRESETS = null, LOOKS = [];
+const REGION_LABEL = {face:'Face (pipi/wajah)', eyes:'Eyes (mata)', lips:'Lips (bibir)'};
+const FINISHES = ['', 'matte','satin','velvet','gloss','shimmer','glitter','metallic','chrome'];
+const ANCHORS = ['cheeks','under_eye','temples','nose','nose_bridge','forehead','chin','cheek_L','cheek_R'];
+
+function toast(m, ms=3200){const t=$('#toast'); t.textContent=m; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none',ms)}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function slugify(s){return (s||'look').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'look'}
+function copyEl(id){navigator.clipboard.writeText($('#'+id).textContent); toast('Disalin ✓')}
+
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));
+  if(b.dataset.t==='results') loadLooks();
+  if(b.dataset.t==='market') loadMarket();
+  scrollTo(0,0);
+});
+
+// ------------------------------------------------------------------ GitHub API
+async function gh(path, opt={}){
+  const r = await fetch('https://api.github.com'+path, {...opt, headers:{'Accept':'application/vnd.github+json', ...(S.token?{'Authorization':'Bearer '+S.token}:{}), ...(opt.headers||{})}});
+  if(!r.ok){ const t = await r.text(); throw new Error(r.status+' '+t.slice(0,300)); }
+  return r.status===204 ? null : r.json();
+}
+async function commitFiles(files, message){
+  // files: [{path, content(base64)}] -> one commit (one Actions run)
+  const {owner, repo, branch} = S;
+  const ref = await gh(`/repos/${owner}/${repo}/git/ref/heads/${branch}`);
+  const baseCommit = await gh(`/repos/${owner}/${repo}/git/commits/${ref.object.sha}`);
+  const tree = [];
+  for(const f of files){
+    const blob = await gh(`/repos/${owner}/${repo}/git/blobs`, {method:'POST', body:JSON.stringify({content:f.content, encoding:'base64'})});
+    tree.push({path:f.path, mode:'100644', type:'blob', sha:blob.sha});
+  }
+  const newTree = await gh(`/repos/${owner}/${repo}/git/trees`, {method:'POST', body:JSON.stringify({base_tree:baseCommit.tree.sha, tree})});
+  const commit = await gh(`/repos/${owner}/${repo}/git/commits`, {method:'POST', body:JSON.stringify({message, tree:newTree.sha, parents:[ref.object.sha]})});
+  await gh(`/repos/${owner}/${repo}/git/refs/heads/${branch}`, {method:'PATCH', body:JSON.stringify({sha:commit.sha})});
+  return commit.sha;
+}
+const b64 = s => btoa(unescape(encodeURIComponent(s)));
+const fileB64 = f => new Promise((ok,no)=>{const r=new FileReader(); r.onload=()=>ok(r.result.split(',')[1]); r.onerror=no; r.readAsDataURL(f)});
+
+// ------------------------------------------------------------------ settings
+function loadSettingsUI(){ $('#setOwner').value=S.owner; $('#setRepo').value=S.repo; $('#setBranch').value=S.branch; $('#setToken').value=S.token; updatePill(); }
+function updatePill(){ const p=$('#connPill'); p.textContent = S.token ? `🔗 ${S.owner}/${S.repo}` : 'belum terhubung (lihat Pengaturan)'; p.className='pill '+(S.token?'st-pass':''); }
+async function saveSettings(){
+  localStorage.om_owner=$('#setOwner').value.trim(); localStorage.om_repo=$('#setRepo').value.trim();
+  localStorage.om_branch=$('#setBranch').value.trim()||'main'; localStorage.om_token=$('#setToken').value.trim();
+  updatePill();
+  try{ const r=await gh(`/repos/${S.owner}/${S.repo}`); $('#setMsg').innerHTML=`✅ Terhubung ke <b>${esc(r.full_name)}</b> (push: ${r.permissions?.push?'ya':'tidak'})`; }
+  catch(e){ $('#setMsg').textContent='❌ '+e.message; }
+}
+function clearToken(){ localStorage.removeItem('om_token'); loadSettingsUI(); toast('Token dihapus'); }
+
+// ------------------------------------------------------------------ builder
+let itemSeq = 0;
+function defaultPartFor(region){
+  return {face:{mode:'preset',preset:'blush_round'}, eyes:{mode:'preset',preset:'eyeshadow'}, lips:{mode:'preset',preset:'lipstick'}}[region];
+}
+function addItem(region='face'){
+  if(document.querySelectorAll('#items .item').length>=6){toast('Maksimal 6 item per look (batas Roblox)');return}
+  const id='it'+(++itemSeq);
+  const el=document.createElement('div'); el.className='item'; el.id=id;
+  el.innerHTML=`<div class="ph"><b>Item</b><button class="x" title="hapus" onclick="this.closest('.item').remove()">✕</button></div>
+   <div class="row"><div><label>Nama produk</label><input class="iName" maxlength="50" placeholder="mis. Strawberry Kawaii Blush"></div>
+   <div style="max-width:210px"><label>Region / tipe aset</label><select class="iRegion">${Object.entries(REGION_LABEL).map(([k,v])=>`<option value="${k}" ${k===region?'selected':''}>${v}</option>`).join('')}</select></div></div>
+   <div class="parts"></div>
+   <button class="btn ghost small" onclick="addPart(this.closest('.item'))">+ lapisan</button>`;
+  $('#items').appendChild(el);
+  el.querySelector('.iRegion').onchange=()=>{el.querySelectorAll('.part').forEach(p=>renderPart(p, el))};
+  addPart(el, defaultPartFor(region));
+}
+function addPart(itemEl, init){
+  const region=itemEl.querySelector('.iRegion').value;
+  const p=document.createElement('div'); p.className='part';
+  p._state = init ? JSON.parse(JSON.stringify(init)) : defaultPartFor(region);
+  itemEl.querySelector('.parts').appendChild(p); renderPart(p, itemEl);
+}
+function presetsFor(region){ return Object.entries(PRESETS?.presets||{}).filter(([k,v])=>v.region===region).map(([k])=>k) }
+function renderPart(p, itemEl){
+  const region=itemEl.querySelector('.iRegion').value, st=p._state, tpl=$('#lkTpl').value;
+  if(st.mode==='preset' && PRESETS && PRESETS.presets[st.preset]?.region!==region) st.preset=presetsFor(region)[0];
+  let h=`<div class="ph"><div class="row" style="flex:1"><div style="max-width:200px"><label>Cara</label><select class="pMode">
+     <option value="preset">Preset (tanpa AI)</option><option value="stamp">Stamp – stiker AI</option><option value="paint">Paint – AI edit kanvas</option><option value="texture">Texture – UV sendiri</option></select></div>
+     <div style="max-width:170px"><label>Finish</label><select class="pFinish">${FINISHES.map(f=>`<option value="${f}">${f||'(otomatis)'}</option>`).join('')}</select></div></div>
+     <button class="x" onclick="this.closest('.part').remove()">✕</button></div>`;
+  if(st.mode==='preset'){
+    const list=presetsFor(region);
+    h+=`<div class="gal">${list.map(k=>`<button data-p="${k}" class="${k===st.preset?'on':''}"><img loading="lazy" src="assets/${PRESETS.templates[tpl].gallery[k]}">${k}</button>`).join('')}</div>`;
+    const prm=PRESETS.presets[st.preset]?.params||{}; st.params=st.params||{};
+    h+=`<div class="mute" style="font-size:13px;margin:6px 0">${esc(PRESETS.presets[st.preset]?.doc||'')}</div><div class="row">`;
+    for(const [k,def] of Object.entries(prm)){
+      const v = st.params[k] ?? def;
+      if(k.includes('color')) h+=`<div style="max-width:120px"><label>${k}</label><input type="color" data-k="${k}" value="${v||'#000000'}" ${v===null?'data-null="1"':''}></div>`;
+      else if(typeof def==='number') h+=`<div style="max-width:120px"><label>${k}</label><input type="number" step="any" data-k="${k}" value="${v}"></div>`;
+      else if(typeof def==='boolean') h+=`<div style="max-width:120px"><label>${k}</label><select data-k="${k}"><option value="true" ${v?'selected':''}>ya</option><option value="false" ${!v?'selected':''}>tidak</option></select></div>`;
+      else h+=`<div style="max-width:140px"><label>${k}</label><input data-k="${k}" value="${esc(v)}"></div>`;
+    }
+    h+=`</div>`;
+  } else {
+    h+=`<div class="row"><div><label>Gambar dari AI / file kamu</label><input type="file" class="pFile" accept="image/png,image/jpeg,image/webp"></div>`;
+    if(st.mode==='stamp') h+=`<div style="max-width:150px"><label>Posisi</label><select data-k="anchor">${ANCHORS.map(a=>`<option ${a===(st.params?.anchor||'cheeks')?'selected':''}>${a}</option>`).join('')}</select></div>
+       <div style="max-width:100px"><label>Ukuran</label><input type="number" step="0.02" data-k="size" value="${st.params?.size??0.35}"></div>
+       <div style="max-width:100px"><label>Geser X</label><input type="number" step="0.05" data-k="offset_x" value="${st.params?.offset_x??0}"></div>
+       <div style="max-width:100px"><label>Geser Y</label><input type="number" step="0.05" data-k="offset_y" value="${st.params?.offset_y??0}"></div>
+       <div style="max-width:100px"><label>Rotasi°</label><input type="number" data-k="rotate" value="${st.params?.rotate??0}"></div>
+       <div style="max-width:100px"><label>Sebar (n)</label><input type="number" data-k="scatter" value="${st.params?.scatter??0}"></div>
+       <div style="max-width:110px"><label>Cermin</label><select data-k="mirror"><option value="true">ya</option><option value="false">tidak</option></select></div>`;
+    if(st.mode==='paint') h+=`<div style="max-width:150px"><label>Sensitivitas (dE)</label><input type="number" data-k="threshold" value="${st.params?.threshold??7}"></div>`;
+    h+=`</div><div class="mute" style="font-size:12.5px;margin-top:4px">${st.mode==='paint'?'Upload hasil AI yang mengedit <b>kanvas '+tpl+'</b> (tab AI Studio). Satu gambar bisa dipakai untuk item Eyes, Lips & Face sekaligus.':st.mode==='stamp'?'Satu motif di latar polos (putih). Ukuran & geser dalam satuan lebar mata.':'PNG transparan di layout UV 1024 (pakai outline dari AI Studio).'}</div>`;
+    if(st.fileName) h+=`<div class="pill" style="margin-top:6px">📎 ${esc(st.fileName)}</div>`;
+  }
+  p.innerHTML=h;
+  p.querySelector('.pMode').value=st.mode; p.querySelector('.pFinish').value=st.finish||'';
+  p.querySelector('.pMode').onchange=e=>{st.mode=e.target.value; st.params={}; if(st.mode==='preset') st.preset=presetsFor(region)[0]; renderPart(p,itemEl)};
+  p.querySelector('.pFinish').onchange=e=>st.finish=e.target.value;
+  p.querySelectorAll('.gal button').forEach(b=>b.onclick=()=>{st.preset=b.dataset.p; st.params={}; renderPart(p,itemEl)});
+  p.querySelectorAll('[data-k]').forEach(i=>i.oninput=i.onchange=()=>{st.params=st.params||{}; let v=i.value; if(i.type==='number') v=parseFloat(v); if(v==='true')v=true; if(v==='false')v=false; st.params[i.dataset.k]=v});
+  const f=p.querySelector('.pFile'); if(f) f.onchange=()=>{st.file=f.files[0]; st.fileName=f.files[0]?.name};
+}
+function addVariant(){
+  const d=document.createElement('div'); d.className='row'; d.style.marginBottom='6px';
+  d.innerHTML=`<div><input class="vSuf" placeholder="nama varian, mis. Berry"></div><div style="max-width:150px"><input class="vHue" type="number" value="60" title="geser hue (derajat)"></div><button class="x" onclick="this.parentElement.remove()">✕</button>`;
+  $('#variants').appendChild(d);
+}
+function collectLook(){
+  const name=$('#lkName').value.trim(); if(!name) throw new Error('Isi nama look dulu');
+  const slug=slugify(name), look={name, slug, template:$('#lkTpl').value, price:parseInt($('#lkPrice').value)||30,
+    tags:$('#lkTags').value.split(',').map(s=>s.trim()).filter(Boolean), layers:[]};
+  const uploads=[]; let n=0;
+  document.querySelectorAll('#items .item').forEach((it,i)=>{
+    const region=it.querySelector('.iRegion').value, L={id:region+(i+1), name:it.querySelector('.iName').value.trim()||undefined, region, parts:[]};
+    it.querySelectorAll('.part').forEach(p=>{
+      const st=p._state, part={mode:st.mode}; if(st.finish) part.finish=st.finish;
+      const prm={...(st.params||{})};
+      if(st.mode==='preset'){ part.preset=st.preset; Object.assign(part, prm); }
+      else{
+        if(!st.file) throw new Error(`Item "${L.name||region}": lapisan ${st.mode} butuh gambar`);
+        const ext=(st.file.name.split('.').pop()||'png').toLowerCase(); const fn=`${st.mode}_${++n}.${ext}`;
+        part.image=fn; uploads.push({path:`looks/${slug}/${fn}`, file:st.file});
+        if(st.mode==='stamp'){ part.offset=[prm.offset_x||0, prm.offset_y||0]; delete prm.offset_x; delete prm.offset_y; }
+        Object.assign(part, prm);
+      }
+      L.parts.push(part);
+    });
+    if(L.parts.length) look.layers.push(L);
+  });
+  if(!look.layers.length) throw new Error('Tambah minimal 1 item');
+  const vars=[...document.querySelectorAll('#variants .row')].map(r=>({suffix:r.querySelector('.vSuf').value.trim(), hue_shift:parseFloat(r.querySelector('.vHue').value)||0})).filter(v=>v.suffix);
+  if(vars.length) look.variants=vars;
+  return {look, uploads};
+}
+function downloadLook(){
+  try{ const {look}=collectLook(); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(look,null,2)],{type:'application/json'})); a.download='look.json'; a.click(); }
+  catch(e){ toast(e.message) }
+}
+function blog(m){const l=$('#buildLog'); l.style.display='block'; l.textContent+=m+'\n'; l.scrollTop=1e9}
+async function submitLook(){
+  let data; try{ data=collectLook() }catch(e){ return toast(e.message) }
+  if(!S.token){ toast('Isi token di Pengaturan dulu'); return document.querySelector('[data-t=settings]').click() }
+  const btn=$('#btnBuild'); btn.disabled=true; $('#buildLog').textContent='';
+  try{
+    blog(`📦 Menyiapkan ${data.uploads.length} gambar + look.json…`);
+    const files=[]; for(const u of data.uploads){ files.push({path:u.path, content:await fileB64(u.file)}) }
+    files.push({path:`looks/${data.look.slug}/look.json`, content:b64(JSON.stringify(data.look,null,2))});
+    const sha=await commitFiles(files, `look: ${data.look.name}`);
+    blog(`✅ Commit ${sha.slice(0,7)} — menunggu GitHub Actions…`);
+    pollRun(sha, data.look.slug);
+  }catch(e){ blog('❌ '+e.message); }
+  finally{ btn.disabled=false }
+}
+async function pollRun(sha, slug, tries=0){
+  try{
+    const r=await gh(`/repos/${S.owner}/${S.repo}/actions/runs?head_sha=${sha}`);
+    const run=r.workflow_runs?.[0];
+    if(!run){ if(tries<30) return setTimeout(()=>pollRun(sha,slug,tries+1),5000); return blog('⚠️ Run belum muncul. Cek tab Actions di GitHub.') }
+    blog(`⏳ ${run.name}: ${run.status}${run.conclusion?' → '+run.conclusion:''}  (${run.html_url})`);
+    if(run.status!=='completed') return setTimeout(()=>pollRun(sha,slug,tries+1),15000);
+    blog(run.conclusion==='success' ? '🎉 Selesai! Buka tab Hasil (GitHub Pages butuh ±1 menit untuk update).' : '⚠️ Selesai dengan error/warning validasi — cek detail di tab Hasil.');
+    setTimeout(()=>loadLooks(true), 60000);
+  }catch(e){ blog('⚠️ '+e.message) }
+}
+
+// ------------------------------------------------------------------ results
+async function loadLooks(force){
+  if(LOOKS.length && !force) return renderLooks();
+  try{ LOOKS = await (await fetch('looks/index.json?'+Date.now())).json() }catch{ LOOKS=[] }
+  renderLooks(); renderHome();
+}
+const relUrl = (slug,f) => `https://github.com/${S.owner}/${S.repo}/releases/download/look-${slug}/${f}`;
+function lookCard(L){
+  const hero = L.renders?.length ? `looks/${L.slug}/render_front.png` : `looks/${L.slug}/preview_face.png`;
+  return `<div class="card look-card"><img class="hero" loading="lazy" src="${hero}" onclick="openLook('${L.slug}')" style="cursor:pointer">
+   <div class="ph" style="margin-top:8px"><b>${esc(L.name)}</b><span class="pill st-${L.status}">${L.status.toUpperCase()}</span></div>
+   <div class="mute" style="font-size:13px">${L.template} · ${L.items.length} item · ${new Date(L.built_at).toLocaleString('id-ID')}</div>
+   <div class="row" style="margin-top:10px"><button class="btn small" onclick="openLook('${L.slug}')">Detail</button>
+   <a class="btn small ghost" href="${relUrl(L.slug, L.slug+'_package.zip')}">⬇ ZIP</a></div></div>`;
+}
+function renderLooks(){
+  $('#lookList').innerHTML = LOOKS.length ? LOOKS.map(lookCard).join('') : '<div class="card mute">Belum ada look. Buat di tab ✨ Buat Look.</div>';
+}
+async function openLook(slug){
+  const L=LOOKS.find(x=>x.slug===slug); let rep={};
+  try{ rep=await (await fetch(`looks/${slug}/report.json?`+Date.now())).json() }catch{}
+  const renders=(L.renders||[]).map(r=>`<img src="looks/${slug}/${r}" style="width:32%;border-radius:10px">`).join(' ');
+  const items=(rep.items||[]).map(it=>`<div class="item"><div class="ph"><b>${esc(it.name)}</b><span class="pill st-${it.status}">${it.status.toUpperCase()}</span></div>
+     <div class="row" style="align-items:flex-start"><img src="looks/${slug}/${it.thumb}" style="max-width:220px;border-radius:10px">
+     <div style="flex:3"><div class="kv"><b>Tipe</b><span>${it.asset_type} · decal <code>${it.decal}</code></span><b>Harga</b><span>${it.price} R$</span>
+     <b>Coverage</b><span>${it.info?.coverage_px||0} px (${it.info?.coverage_pct_of_region||0}% region)</span>
+     <b>Auto-clean</b><span>${it.clean?.faint_px_removed||0} piksel samar & ${it.clean?.island_px_removed||0} bintik dibuang · di luar region: ${it.clean?.outside_px_after}</span>
+     <b>Deskripsi</b><span>${esc(it.description)}</span><b>Tag</b><span>${esc((it.tags||[]).join(', '))}</span></div>
+     ${(it.issues||[]).map(([l,m])=>`<div class="pill st-${l==='error'?'fail':l==='warn'?'warn':'pass'}" style="margin-top:6px">${l}: ${esc(m)}</div>`).join(' ')}</div></div></div>`).join('');
+  $('#modalBox').innerHTML=`<div class="ph"><h2>${esc(L.name)}</h2><button class="x" onclick="$('#modal').style.display='none'">✕</button></div>
+    <div class="row" style="margin:8px 0 14px"><a class="btn" href="${relUrl(slug, slug+'_package.zip')}">⬇ Paket ZIP</a><a class="btn ghost" href="${relUrl(slug, slug+'.fbx')}">⬇ FBX</a>
+    <a class="btn ghost" href="looks/${slug}/UPLOAD.md" target="_blank">📄 Sheet upload</a><a class="btn ghost" target="_blank" href="https://github.com/${S.owner}/${S.repo}/tree/${S.branch}/looks/${slug}">✏️ Sumber</a></div>
+    ${renders?`<div>${renders}</div>`:''}
+    <h3>Skin tone test</h3><img src="looks/${slug}/preview_tones.png" style="width:100%;border-radius:10px">
+    <h3>Item (${(rep.items||[]).length})</h3>${items}
+    ${(rep.look_issues||[]).map(([l,m])=>`<div class="note">${l}: ${esc(m)}</div>`).join('')}`;
+  $('#modal').style.display='block';
+}
+
+// ------------------------------------------------------------------ home
+function renderHome(){
+  const items=LOOKS.reduce((a,l)=>a+l.items.length,0), pass=LOOKS.filter(l=>l.status==='pass').length;
+  $('#homeStats').innerHTML=[['Look',LOOKS.length],['Item siap upload',items],['Look lolos validasi',pass],['Biaya upload semua item',(items*80)+' R$']]
+    .map(([k,v])=>`<div class="card"><div class="mute">${k}</div><div class="stat">${v}</div></div>`).join('');
+  $('#homeLooks').innerHTML=LOOKS.slice(0,3).map(lookCard).join('') || '<div class="card mute">Belum ada look.</div>';
+}
+
+// ------------------------------------------------------------------ market
+let MKT=null;
+async function loadMarket(){
+  if(MKT) return;
+  try{ MKT=await (await fetch('data/market.json?'+Date.now())).json() }catch{ $('#mktMeta').textContent='Data pasar belum ada. Jalankan workflow "Market scan".'; return }
+  $('#mktMeta').textContent=`${MKT.total} item makeup dipindai · ${new Date(MKT.generated_at).toLocaleString('id-ID')} · update otomatis tiap Senin`;
+  const T=MKT.types, lab={FaceMakeup:'Face (blush, freckles, stiker)',LipMakeup:'Lips',EyeMakeup:'Eyes'};
+  const maxF=Math.max(...Object.values(T).map(v=>v.favorites_per_item));
+  $('#mktTypes').innerHTML=Object.entries(T).sort((a,b)=>b[1].favorites_per_item-a[1].favorites_per_item).map(([k,v],i)=>`<div class="card">
+    <div class="ph"><b>${lab[k]||k}</b>${i===0?'<span class="pill st-pass">PELUANG TERBESAR</span>':''}</div>
+    <div class="kv" style="margin-top:6px"><b>Jumlah item</b><span>${v.count}</span><b>Total favorit</b><span>${v.favorites_total.toLocaleString('id-ID')}</span><b>Favorit / item</b><span><b>${v.favorites_per_item.toLocaleString('id-ID')}</b></span></div>
+    <div style="height:8px;background:var(--bg);border-radius:9px;margin-top:10px"><div style="height:8px;width:${100*v.favorites_per_item/maxF}%;background:linear-gradient(90deg,var(--pink),var(--violet));border-radius:9px"></div></div>
+    <div class="mute" style="font-size:12.5px;margin-top:6px">Sedikit item + banyak favorit = permintaan tinggi, saingan sedikit.</div></div>`).join('');
+  $('#mktWords').innerHTML=MKT.hot_words.map(([w,c])=>`<span>${esc(w)} <span class="mute">${(c/1000).toFixed(1)}k</span></span>`).join('');
+  $('#mktTop').innerHTML=Object.entries(T).map(([k,v])=>`<div class="card"><b>${lab[k]||k}</b><table>${v.top.slice(0,8).map(x=>`<tr><td><a target="_blank" href="https://www.roblox.com/catalog/${x.id}">${esc(x.name)}</a><div class="mute" style="font-size:12px">${esc(x.creator)}</div></td><td style="text-align:right">❤ ${x.favorites.toLocaleString('id-ID')}</td></tr>`).join('')}</table></div>`).join('');
+  $('#mktCreators').innerHTML=MKT.top_creators.map(([c,f])=>`<span>${esc(c)} <span class="mute">❤ ${(f/1000).toFixed(1)}k</span></span>`).join('');
+}
+
+// ------------------------------------------------------------------ AI prompts
+const STYLES = {
+  'Kawaii strawberry (pink, hati, glossy)':'soft pink kawaii makeup: rosy round blush with tiny white heart highlights on the cheeks, glossy strawberry-pink lips, pink shimmer eyeshadow with a short black winged eyeliner',
+  'Gyaru / Douyin (blush lebar, mata besar)':'Douyin / gyaru makeup: wide pink-red blush across both cheeks and the nose bridge, peach shimmer eyeshadow, dark brown eyeliner with long wings, small white highlight dots under the eyes, gradient coral lips',
+  'Emo / goth':'emo goth makeup: smudged black eyeshadow all around the eyes, sharp black winged eyeliner, dark plum lipstick, very subtle grey under-eye shadow',
+  'Y2K glitter':'Y2K makeup: icy baby-blue shimmer eyeshadow with silver glitter specks, thin lilac eyeliner, glossy pink lips, tiny silver star stickers near the outer eyes',
+  'Natural soft glam':'natural soft glam makeup: warm brown matte eyeshadow, thin brown eyeliner, soft peach blush, nude-rose satin lipstick, light freckles on the nose and cheeks',
+  'Baddie red lips':'baddie makeup: bold overlined glossy red lips, sharp black winged eyeliner, bronze shimmer eyeshadow, soft contour blush',
+  'Fairy / peri':'fairy makeup: pastel lavender-to-mint gradient eyeshadow with fine gold glitter, tiny white sparkles on the cheekbones, soft pink blush, sheer pink lips',
+  'Clown / circus':'cute clown makeup: round red cheek circles, blue diamond shapes painted above and below each eye, red heart on the nose tip, bold red lips',
+  'Vampire':'vampire makeup: dark red smoky eyeshadow, black wing liner, pale cheeks with soft grey contour, deep blood-red gradient lips',
+  'Freckles & sunburn':'sun-kissed makeup: dense natural brown freckles across nose and cheeks, warm red sunburn blush band across nose and cheeks, clear lip gloss',
+};
+const MOTIFS = ['heart','strawberry','star','4-point sparkle','butterfly','cherry blossom flower','crescent moon','tear drop','cherry','bow ribbon','lightning bolt','paw print'];
+function paintPrompt(){
+  const style=STYLES[$('#paintStyle').value], reg=$('#paintRegion').value, tpl=$('#lkTpl').value||'blocky';
+  const only = {full:'eyes, lips and cheeks', eyes:'ONLY the eye areas (eyelids / around the two eye openings)', lips:'ONLY the lips', face:'ONLY the cheeks / face skin (not the eyes, not the lips)'}[reg];
+  $('#paintPrompt').textContent =
+`Edit the attached image. It is a flat UV texture map of a Roblox ${tpl} avatar face (unwrapped, seen straight on).
+Paint makeup on ${only}: ${style}.
+STRICT RULES:
+- Keep EVERYTHING else pixel-identical: same skin colour, same size, same framing, same position of eyes, nose, mouth and ears.
+- Do not add a face, eyes, eyebrows, hair, text, borders, shadows or lighting. Do not crop, rotate, zoom or re-frame.
+- Makeup must sit exactly on the existing features of this texture; soft edges are fine.
+- Output: square image, same resolution as the input (≥1024 px).`;
+}
+function stampPrompt(){
+  const m=$('#stampMotif').value;
+  $('#stampPrompt').textContent =
+`A single cute ${m}, flat vector sticker style for avatar face makeup, centered, bold clean shapes, smooth edges, 1-3 colours with a small white shine highlight.
+Solid pure white background (#FFFFFF). No shadow, no outline glow, no text, no frame, nothing else in the image. Square 1:1, 1024x1024.`;
+}
+
+// ------------------------------------------------------------------ init
+(async function init(){
+  loadSettingsUI();
+  try{ PRESETS = await (await fetch('assets/presets.json')).json() }catch{ PRESETS={presets:{},templates:{blocky:{gallery:{}},realistic:{gallery:{}}}} }
+  const setGuide=()=>{$('#tplGuide').src=`assets/guide_${$('#lkTpl').value}.png`; document.querySelectorAll('#items .item').forEach(it=>it.querySelectorAll('.part').forEach(p=>renderPart(p,it))); paintPrompt()};
+  $('#lkTpl').onchange=setGuide;
+  $('#tplGuide').onclick=()=>window.open($('#tplGuide').src);
+  $('#paintStyle').innerHTML=Object.keys(STYLES).map(s=>`<option>${s}</option>`).join('');
+  $('#stampMotif').innerHTML=MOTIFS.map(s=>`<option>${s}</option>`).join('');
+  $('#paintStyle').onchange=$('#paintRegion').onchange=paintPrompt; $('#stampMotif').onchange=stampPrompt;
+  setGuide(); stampPrompt();
+  addItem('face'); addItem('eyes'); addItem('lips');
+  loadLooks(true);
+})();
+</script>
+</body>
+</html>

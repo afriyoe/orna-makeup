@@ -1,0 +1,212 @@
+[
+ {
+  "slug": "strawberry-kawaii-berry",
+  "name": "Strawberry Kawaii Berry",
+  "template": "blocky",
+  "status": "pass",
+  "built_at": "2026-12-09T15:47:35Z",
+  "items": [
+   {
+    "name": "Strawberry Kawaii Blush Berry",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_strawberry_kawaii_berry_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Strawberry Kawaii Eyes Berry",
+    "region": "eyes",
+    "asset_type": "EyeMakeup",
+    "thumb": "thumb_strawberry_kawaii_berry_Eyes01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Strawberry Kawaii Gloss Berry",
+    "region": "lips",
+    "asset_type": "LipMakeup",
+    "thumb": "thumb_strawberry_kawaii_berry_Lips01.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ]
+ },
+ {
+  "slug": "strawberry-kawaii",
+  "name": "Strawberry Kawaii",
+  "template": "blocky",
+  "status": "pass",
+  "built_at": "2026-12-09T15:47:31Z",
+  "items": [
+   {
+    "name": "Strawberry Kawaii Blush",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_strawberry_kawaii_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Strawberry Kawaii Eyes",
+    "region": "eyes",
+    "asset_type": "EyeMakeup",
+    "thumb": "thumb_strawberry_kawaii_Eyes01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Strawberry Kawaii Gloss",
+    "region": "lips",
+    "asset_type": "LipMakeup",
+    "thumb": "thumb_strawberry_kawaii_Lips01.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ]
+ },
+ {
+  "slug": "midnight-glam",
+  "name": "Midnight Glam",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-09T15:47:28Z",
+  "items": [
+   {
+    "name": "Midnight Glam Smokey Eye",
+    "region": "eyes",
+    "asset_type": "EyeMakeup",
+    "thumb": "thumb_midnight_glam_Eyes01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Midnight Glam Red Lips",
+    "region": "lips",
+    "asset_type": "LipMakeup",
+    "thumb": "thumb_midnight_glam_Lips01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Midnight Glam Blush",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_midnight_glam_Face01.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ]
+ },
+ {
+  "slug": "emo-heart",
+  "name": "Emo Heart",
+  "template": "blocky",
+  "status": "pass",
+  "built_at": "2026-12-09T15:47:25Z",
+  "items": [
+   {
+    "name": "Emo Heart Smokey Eyes",
+    "region": "eyes",
+    "asset_type": "EyeMakeup",
+    "thumb": "thumb_emo_heart_Eyes01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Emo Heart Tear Hearts",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_emo_heart_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Emo Heart Black Lips",
+    "region": "lips",
+    "asset_type": "LipMakeup",
+    "thumb": "thumb_emo_heart_Lips01.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ]
+ },
+ {
+  "slug": "douyin-doll-lilac",
+  "name": "Douyin Doll Lilac",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-09T16:03:48Z",
+  "items": [
+   {
+    "name": "Douyin Doll Blush Lilac",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_douyin_doll_lilac_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Douyin Doll Eyes Lilac",
+    "region": "eyes",
+    "asset_type": "EyeMakeup",
+    "thumb": "thumb_douyin_doll_lilac_Eyes01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Douyin Doll Gradient Lips Lilac",
+    "region": "lips",
+    "asset_type": "LipMakeup",
+    "thumb": "thumb_douyin_doll_lilac_Lips01.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ]
+ },
+ {
+  "slug": "douyin-doll",
+  "name": "Douyin Doll",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-09T16:03:45Z",
+  "items": [
+   {
+    "name": "Douyin Doll Blush",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_douyin_doll_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Douyin Doll Eyes",
+    "region": "eyes",
+    "asset_type": "EyeMakeup",
+    "thumb": "thumb_douyin_doll_Eyes01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Douyin Doll Gradient Lips",
+    "region": "lips",
+    "asset_type": "LipMakeup",
+    "thumb": "thumb_douyin_doll_Lips01.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ]
+ }
+]

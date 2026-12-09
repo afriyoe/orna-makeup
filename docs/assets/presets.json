@@ -1,0 +1,366 @@
+{
+ "presets": {
+  "blush_round": {
+   "region": "face",
+   "params": {
+    "color": "#ff7a9a",
+    "opacity": 0.55,
+    "size": 1.0,
+    "height": 0.0,
+    "spread_x": 1.25
+   },
+   "doc": ""
+  },
+  "blush_gyaru": {
+   "region": "face",
+   "params": {
+    "color": "#ff5c7a",
+    "opacity": 0.6,
+    "size": 1.0
+   },
+   "doc": "Wide band across cheeks + nose (Japanese gyaru / 'drunk' blush)."
+  },
+  "blush_kawaii": {
+   "region": "face",
+   "params": {
+    "color": "#ff6f91",
+    "opacity": 0.6,
+    "line_color": "#ffffff",
+    "lines": 3,
+    "size": 1.0
+   },
+   "doc": "Anime blush: soft oval + short diagonal shine strokes."
+  },
+  "nose_blush": {
+   "region": "face",
+   "params": {
+    "color": "#ff7a8a",
+    "opacity": 0.5,
+    "size": 1.0
+   },
+   "doc": ""
+  },
+  "under_eye": {
+   "region": "face",
+   "params": {
+    "color": "#5b3a55",
+    "opacity": 0.45,
+    "size": 1.0
+   },
+   "doc": "Soft tired / emo under-eye shadow."
+  },
+  "freckles": {
+   "region": "face",
+   "params": {
+    "color": "#8a4b2f",
+    "opacity": 0.75,
+    "count": 70,
+    "size": 1.0,
+    "seed": 7,
+    "area": "cheeks_nose"
+   },
+   "doc": ""
+  },
+  "stickers": {
+   "region": "face",
+   "params": {
+    "shape": "heart",
+    "color": "#ff4d88",
+    "opacity": 0.95,
+    "anchor": "cheeks",
+    "size": 1.0,
+    "count": 1,
+    "rotate": 0,
+    "spread": 0.0,
+    "seed": 3,
+    "finish": "gloss"
+   },
+   "doc": "Procedural stickers (heart / star / sparkle / moon / diamond / dot) at anchors."
+  },
+  "face_paint_stripes": {
+   "region": "face",
+   "params": {
+    "color": "#1b1b1b",
+    "opacity": 0.9,
+    "stripes": 2,
+    "size": 1.0
+   },
+   "doc": "Warpaint stripes across the cheeks."
+  },
+  "beauty_mark": {
+   "region": "face",
+   "params": {
+    "color": "#3a2219",
+    "opacity": 0.9,
+    "side": "R",
+    "size": 1.0
+   },
+   "doc": ""
+  },
+  "eyeshadow": {
+   "region": "eyes",
+   "params": {
+    "color": "#c86b98",
+    "color2": null,
+    "opacity": 0.75,
+    "spread": 26,
+    "lift": 0.35,
+    "lower": 0.25
+   },
+   "doc": "Gradient eyeshadow on the lid (above the eye opening), fading up to the brow bone."
+  },
+  "smokey_eye": {
+   "region": "eyes",
+   "params": {
+    "color": "#2b2230",
+    "color2": "#6d4b6e",
+    "opacity": 0.85,
+    "spread": 34
+   },
+   "doc": ""
+  },
+  "eyeliner": {
+   "region": "eyes",
+   "params": {
+    "color": "#111111",
+    "opacity": 1.0,
+    "thickness": 5.0,
+    "wing": 0.35,
+    "wing_angle": 22,
+    "drop": 0.12
+   },
+   "doc": "Upper lash-line liner with an optional flick (wing=0 disables). Thicker towards the outer corner."
+  },
+  "lower_liner": {
+   "region": "eyes",
+   "params": {
+    "color": "#3b2a2a",
+    "opacity": 0.6,
+    "thickness": 2.5
+   },
+   "doc": "Soft smudge along the lower lash line."
+  },
+  "eye_glitter": {
+   "region": "eyes",
+   "params": {
+    "color": "#fff4c2",
+    "opacity": 0.9,
+    "density": 0.012,
+    "seed": 11
+   },
+   "doc": ""
+  },
+  "lipstick": {
+   "region": "lips",
+   "params": {
+    "color": "#c2185b",
+    "opacity": 0.92,
+    "overline": 0,
+    "shade": 0.25,
+    "feather": 1.6
+   },
+   "doc": ""
+  },
+  "lip_gloss": {
+   "region": "lips",
+   "params": {
+    "color": "#ff5c8a",
+    "opacity": 0.85,
+    "highlight": 0.55
+   },
+   "doc": ""
+  },
+  "lip_ombre": {
+   "region": "lips",
+   "params": {
+    "color": "#7b1030",
+    "color2": "#ff6f91",
+    "opacity": 0.92
+   },
+   "doc": "Korean gradient lips: deep centre fading to a light edge (or vice versa)."
+  },
+  "lip_liner": {
+   "region": "lips",
+   "params": {
+    "color": "#5a1e2c",
+    "opacity": 0.9,
+    "thickness": 2.0
+   },
+   "doc": ""
+  }
+ },
+ "templates": {
+  "blocky": {
+   "anchors": {
+    "center_x": 511.6999038057991,
+    "eye_w": 169.0,
+    "cheek_L": [
+     350.4,
+     610.4
+    ],
+    "cheek_R": [
+     673.0,
+     610.4
+    ],
+    "under_eye_L": [
+     370.6,
+     550.8
+    ],
+    "under_eye_R": [
+     652.8,
+     550.8
+    ],
+    "nose": [
+     511.7,
+     585.0
+    ],
+    "nose_bridge": [
+     511.7,
+     540.4
+    ],
+    "forehead": [
+     511.7,
+     305.6
+    ],
+    "chin": [
+     511.7,
+     836.4
+    ],
+    "temple_L": [
+     277.1,
+     456.6
+    ],
+    "temple_R": [
+     745.9,
+     456.6
+    ],
+    "lips": [
+     511.6,
+     704.6
+    ],
+    "eye_L": [
+     370.6,
+     487.9
+    ],
+    "eye_R": [
+     652.8,
+     487.9
+    ],
+    "lip_corner_L": [
+     390,
+     704.6
+    ],
+    "lip_corner_R": [
+     634,
+     704.6
+    ]
+   },
+   "gallery": {
+    "blush_round": "preset_blocky_blush_round.jpg",
+    "blush_gyaru": "preset_blocky_blush_gyaru.jpg",
+    "blush_kawaii": "preset_blocky_blush_kawaii.jpg",
+    "nose_blush": "preset_blocky_nose_blush.jpg",
+    "under_eye": "preset_blocky_under_eye.jpg",
+    "freckles": "preset_blocky_freckles.jpg",
+    "stickers": "preset_blocky_stickers.jpg",
+    "face_paint_stripes": "preset_blocky_face_paint_stripes.jpg",
+    "beauty_mark": "preset_blocky_beauty_mark.jpg",
+    "eyeshadow": "preset_blocky_eyeshadow.jpg",
+    "smokey_eye": "preset_blocky_smokey_eye.jpg",
+    "eyeliner": "preset_blocky_eyeliner.jpg",
+    "lower_liner": "preset_blocky_lower_liner.jpg",
+    "eye_glitter": "preset_blocky_eye_glitter.jpg",
+    "lipstick": "preset_blocky_lipstick.jpg",
+    "lip_gloss": "preset_blocky_lip_gloss.jpg",
+    "lip_ombre": "preset_blocky_lip_ombre.jpg",
+    "lip_liner": "preset_blocky_lip_liner.jpg"
+   }
+  },
+  "realistic": {
+   "anchors": {
+    "center_x": 511.49391110989336,
+    "eye_w": 179.0,
+    "cheek_L": [
+     324.4,
+     530.6
+    ],
+    "cheek_R": [
+     698.6,
+     530.6
+    ],
+    "under_eye_L": [
+     345.9,
+     431.2
+    ],
+    "under_eye_R": [
+     677.1,
+     431.2
+    ],
+    "nose": [
+     511.5,
+     488.3
+    ],
+    "nose_bridge": [
+     511.5,
+     413.8
+    ],
+    "forehead": [
+     511.5,
+     171.8
+    ],
+    "chin": [
+     511.5,
+     811.9
+    ],
+    "temple_L": [
+     240.1,
+     317.1
+    ],
+    "temple_R": [
+     782.9,
+     317.1
+    ],
+    "lips": [
+     512.7,
+     667.8
+    ],
+    "eye_L": [
+     345.9,
+     343.2
+    ],
+    "eye_R": [
+     677.1,
+     343.1
+    ],
+    "lip_corner_L": [
+     406,
+     667.8
+    ],
+    "lip_corner_R": [
+     619,
+     667.8
+    ]
+   },
+   "gallery": {
+    "blush_round": "preset_realistic_blush_round.jpg",
+    "blush_gyaru": "preset_realistic_blush_gyaru.jpg",
+    "blush_kawaii": "preset_realistic_blush_kawaii.jpg",
+    "nose_blush": "preset_realistic_nose_blush.jpg",
+    "under_eye": "preset_realistic_under_eye.jpg",
+    "freckles": "preset_realistic_freckles.jpg",
+    "stickers": "preset_realistic_stickers.jpg",
+    "face_paint_stripes": "preset_realistic_face_paint_stripes.jpg",
+    "beauty_mark": "preset_realistic_beauty_mark.jpg",
+    "eyeshadow": "preset_realistic_eyeshadow.jpg",
+    "smokey_eye": "preset_realistic_smokey_eye.jpg",
+    "eyeliner": "preset_realistic_eyeliner.jpg",
+    "lower_liner": "preset_realistic_lower_liner.jpg",
+    "eye_glitter": "preset_realistic_eye_glitter.jpg",
+    "lipstick": "preset_realistic_lipstick.jpg",
+    "lip_gloss": "preset_realistic_lip_gloss.jpg",
+    "lip_ombre": "preset_realistic_lip_ombre.jpg",
+    "lip_liner": "preset_realistic_lip_liner.jpg"
+   }
+  }
+ }
+}

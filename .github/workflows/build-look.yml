@@ -1,0 +1,118 @@
+name: Build makeup look
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "looks/**"
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Folder di looks/ yang mau dibuild (kosongkan = semua yang berubah, 'all' = semua)"
+        required: false
+        default: ""
+      render:
+        description: "Render preview 3D (Cycles)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-look
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-blender.txt
+
+      - name: System libs for headless Blender (bpy)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 >/dev/null
+
+      - name: Install
+        run: pip install -r requirements.txt -r requirements-blender.txt
+
+      - name: Pick looks to build
+        id: pick
+        run: |
+          SLUG="${{ github.event.inputs.slug }}"
+          if [ "$SLUG" = "all" ]; then
+            LOOKS=$(ls looks/*/look.json | grep -v '/_' || true)
+          elif [ -n "$SLUG" ]; then
+            LOOKS="looks/$SLUG/look.json"
+          else
+            BEFORE="${{ github.event.before }}"
+            if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then BEFORE="HEAD~1"; fi
+            LOOKS=$(git diff --name-only "$BEFORE" "${{ github.sha }}" -- looks/ | awk -F/ '{print "looks/"$2"/look.json"}' | sort -u | while read f; do [ -f "$f" ] && echo "$f"; done)
+          fi
+          LOOKS=$(echo $LOOKS | tr '\n' ' ')
+          echo "looks=$LOOKS" >> "$GITHUB_OUTPUT"
+          echo "Building: $LOOKS"
+
+      - name: Build (textures → validate → Blender FBX → previews)
+        if: steps.pick.outputs.looks != ''
+        run: |
+          EXTRA=""
+          if [ "${{ github.event.inputs.render }}" = "false" ]; then EXTRA="--no-render"; fi
+          python -m pipeline.build ${{ steps.pick.outputs.looks }} --blender $EXTRA || echo "BUILD_HAS_ERRORS=1" >> "$GITHUB_ENV"
+
+      - name: Publish downloads as GitHub Releases
+        if: steps.pick.outputs.looks != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for d in dist/*/; do
+            slug=$(basename "$d")
+            [ -f "$d/report.json" ] || continue
+            files="$d/${slug}_package.zip"
+            [ -f "$d/${slug}.fbx" ] && files="$files $d/${slug}.fbx"
+            status=$(python -c "import json;print(json.load(open('$d/report.json'))['status'].upper())")
+            if gh release view "look-$slug" >/dev/null 2>&1; then
+              gh release upload "look-$slug" $files --clobber
+              gh release edit "look-$slug" --notes-file "$d/UPLOAD.md" --title "💄 $slug [$status]"
+            else
+              gh release create "look-$slug" $files --title "💄 $slug [$status]" --notes-file "$d/UPLOAD.md" --latest=false
+            fi
+          done
+
+      - name: Commit dashboard data
+        if: steps.pick.outputs.looks != ''
+        run: |
+          git config user.name "orna-makeup-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/looks
+          git commit -m "dashboard: update looks [skip ci]" || echo "nothing to commit"
+          git pull --rebase -X theirs origin main || true
+          git push
+
+      - name: Upload build folder (backup, 14 days)
+        if: steps.pick.outputs.looks != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: makeup-dist
+          path: |
+            dist/**
+            !dist/**/_fbx_textures/**
+          retention-days: 14
+
+      - name: Fail if validation found errors
+        if: env.BUILD_HAS_ERRORS == '1'
+        run: |
+          echo "::error::Ada item yang GAGAL validasi — cek report di dashboard (tab Hasil)."
+          exit 1

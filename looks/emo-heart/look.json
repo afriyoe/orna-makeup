@@ -1,0 +1,74 @@
+{
+  "name": "Emo Heart",
+  "template": "blocky",
+  "price": 30,
+  "tags": [
+    "emo",
+    "goth",
+    "black",
+    "heart"
+  ],
+  "layers": [
+    {
+      "id": "eyes",
+      "name": "Emo Heart Smokey Eyes",
+      "region": "eyes",
+      "parts": [
+        {
+          "mode": "preset",
+          "preset": "smokey_eye",
+          "color": "#18121c",
+          "color2": "#4a2a4f",
+          "opacity": 0.85
+        },
+        {
+          "mode": "preset",
+          "preset": "eyeliner",
+          "color": "#000000",
+          "thickness": 5,
+          "wing": 0.4
+        }
+      ]
+    },
+    {
+      "id": "face",
+      "name": "Emo Heart Tear Hearts",
+      "region": "face",
+      "parts": [
+        {
+          "mode": "preset",
+          "preset": "under_eye",
+          "color": "#3b2340",
+          "opacity": 0.35
+        },
+        {
+          "mode": "preset",
+          "preset": "stickers",
+          "shape": "heart",
+          "color": "#111111",
+          "anchor": "cheek_R",
+          "size": 0.9,
+          "finish": "gloss"
+        }
+      ]
+    },
+    {
+      "id": "lips",
+      "name": "Emo Heart Black Lips",
+      "region": "lips",
+      "parts": [
+        {
+          "mode": "preset",
+          "preset": "lipstick",
+          "color": "#1c1420",
+          "finish": "satin"
+        },
+        {
+          "mode": "preset",
+          "preset": "lip_liner",
+          "color": "#000000"
+        }
+      ]
+    }
+  ]
+}
