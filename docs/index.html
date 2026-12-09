@@ -140,10 +140,10 @@ img.zoom{cursor:zoom-in}
         <div class="gPaintOnly"><label>Bagian</label><select id="gRegion"><option value="full">Full look (mata+bibir+pipi)</option><option value="eyes">Mata saja</option><option value="lips">Bibir saja</option><option value="face">Wajah/pipi (face paint)</option></select></div>
       </div>
       <div class="row">
-        <div><label>Gaya siap pakai</label><select id="gStyle"></select></div>
+        <div><label>Gaya siap pakai (opsional — biarkan “tanpa gaya” kalau pakai konsep sendiri)</label><select id="gStyle"></select></div>
         <div style="max-width:110px"><label>Jumlah</label><select id="gCount"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
       </div>
-      <label>Ide / detail tambahan (boleh Bahasa Indonesia)</label>
+      <label>Konsep kamu (boleh Bahasa Indonesia)</label>
       <textarea id="gIdea" style="min-height:70px;font-family:inherit;font-size:14px" placeholder="mis. face paint naga merah emas di pipi kanan, gaya imlek, ada glitter emas"></textarea>
       <label>Foto referensi (opsional, maks 3) — makeup/face paint yang mau ditiru gayanya</label>
       <div class="drop" id="gDrop">Klik atau seret foto ke sini · bisa juga paste (Ctrl+V)</div>
@@ -626,7 +626,7 @@ async function toB64Jpeg(fileOrUrl, max=1024){
 }
 function genPrompt(){
   const mode=$('#gMode').value, idea=$('#gIdea').value.trim(), style=STYLES[$('#gStyle').value], tpl=$('#gTpl').value, reg=$('#gRegion').value, nref=G.refs.length;
-  const design = [style, idea].filter(Boolean).join('. Extra details: ');
+  const design = [style, idea].filter(Boolean).join('. Extra details: ') || 'the exact makeup design shown in the reference photos';
   if(mode==='stamp'){
     return `Create a single cute motif as a flat vector sticker for avatar face makeup: ${idea||style}.
 ${nref?`Use the attached reference photo${nref>1?'s':''} ONLY as inspiration for the motif's shape, colours and style. Do not copy people, faces, text or backgrounds from them.\n`:''}Centered, bold clean shapes, smooth edges, 1-3 colours with a small white shine highlight.
@@ -644,7 +644,7 @@ function genPromptPreview(){ $('#gPromptView').textContent=genPrompt() }
 async function genRun(){
   const key=localStorage.om_gkey||$('#gKey').value.trim();
   if(!key){ toast('Isi Gemini API key dulu (kanan)'); return $('#gKey').focus() }
-  if(!$('#gIdea').value.trim() && $('#gStyle').value==='(tanpa gaya – pakai ide saja)'){ return toast('Tulis ide atau pilih gaya') }
+  if(!$('#gIdea').value.trim() && !G.refs.length && $('#gStyle').value==='(tanpa gaya – pakai ide saja)'){ return toast('Tulis konsep, tambah foto referensi, atau pilih gaya') }
   const btn=$('#gBtn'); btn.disabled=true;
   const mode=$('#gMode').value, tpl=$('#gTpl').value, n=parseInt($('#gCount').value);
   const prompt=genPrompt(); $('#gPromptView').textContent=prompt;
