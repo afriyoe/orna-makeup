@@ -226,7 +226,7 @@ img.zoom{cursor:zoom-in}
     <button class="btn ghost" onclick="downloadLook()">⬇ look.json</button>
     <button class="btn" id="btnBuild" onclick="submitLook()">🚀 Build di GitHub</button>
   </div>
-  <div id="buildLog" class="log" style="margin-top:12px;display:none"></div>
+  <div id="buildLog" class="log" style="margin-top:12px;display:none;border-color:var(--pink);font-size:13.5px"></div>
 </section>
 
 <!-- RESULTS -->
@@ -499,7 +499,8 @@ function blog(m){const l=$('#buildLog'); l.style.display='block'; l.textContent+
 async function submitLook(){
   let data; try{ data=collectLook() }catch(e){ return toast(e.message) }
   if(!S.token){ toast('Isi token di Pengaturan dulu'); return document.querySelector('[data-t=settings]').click() }
-  const btn=$('#btnBuild'); btn.disabled=true; $('#buildLog').textContent='';
+  const btn=$('#btnBuild'); if(btn.disabled) return; btn.disabled=true; btn.textContent='⏳ Mengirim ke GitHub…'; $('#buildLog').textContent='';
+  toast('🚀 Build dikirim — progres tampil di kotak bawah tombol'); setTimeout(()=>$('#buildLog').scrollIntoView({behavior:'smooth',block:'center'}),100);
   try{
     blog(`📦 Menyiapkan ${data.uploads.length} gambar + look.json…`);
     const files=[]; for(const u of data.uploads){ files.push({path:u.path, content:await fileB64(u.file)}) }
@@ -508,7 +509,7 @@ async function submitLook(){
     blog(`✅ Commit ${sha.slice(0,7)} — menunggu GitHub Actions…`);
     pollRun(sha, data.look.slug);
   }catch(e){ blog('❌ '+e.message); }
-  finally{ btn.disabled=false }
+  finally{ setTimeout(()=>{ btn.disabled=false; btn.textContent='🚀 Build di GitHub' }, 8000) }
 }
 async function pollRun(sha, slug, tries=0){
   try{
@@ -517,7 +518,8 @@ async function pollRun(sha, slug, tries=0){
     if(!run){ if(tries<30) return setTimeout(()=>pollRun(sha,slug,tries+1),5000); return blog('⚠️ Run belum muncul. Cek tab Actions di GitHub.') }
     blog(`⏳ ${run.name}: ${run.status}${run.conclusion?' → '+run.conclusion:''}  (${run.html_url})`);
     if(run.status!=='completed') return setTimeout(()=>pollRun(sha,slug,tries+1),15000);
-    blog(run.conclusion==='success' ? '🎉 Selesai! Buka tab Hasil (GitHub Pages butuh ±1 menit untuk update).' : '⚠️ Selesai dengan error/warning validasi — cek detail di tab Hasil.');
+    blog(run.conclusion==='success' ? '🎉 Selesai! Hasil muncul di tab 📦 Hasil dalam ±1 menit (menunggu GitHub Pages).' : '⚠️ Selesai dengan error/warning validasi — cek detail di tab Hasil.');
+    toast(run.conclusion==='success' ? '🎉 Build selesai! Cek tab 📦 Hasil sebentar lagi' : '⚠️ Build selesai dengan catatan — cek tab Hasil', 8000);
     setTimeout(()=>loadLooks(true), 60000);
   }catch(e){ blog('⚠️ '+e.message) }
 }
