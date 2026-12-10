@@ -1,5 +1,26 @@
 [
  {
+  "slug": "face-painting-water-pinky",
+  "name": "face painting water pinky",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-10T05:54:30Z",
+  "items": [
+   {
+    "name": "face painting water pinky",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_face_painting_water_pinky_Face01.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ]
+ },
+ {
   "slug": "silver-fire",
   "name": "silver fire",
   "template": "realistic",
