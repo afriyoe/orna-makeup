@@ -2,7 +2,7 @@
  "slug": "face-painting-water-pinky",
  "name": "face painting water pinky",
  "template": "realistic",
- "built_at": "2026-12-10T05:54:30Z",
+ "built_at": "2026-12-10T06:01:21Z",
  "look_issues": [
   [
    "info",
@@ -30,23 +30,23 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 110163,
-    "coverage_pct_of_region": 15.01,
+    "coverage_px": 68211,
+    "coverage_pct_of_region": 9.3,
     "outside_px": 0,
     "faint_px": 0,
-    "islands": 10,
-    "min_edge_distance_px": 5.0
+    "islands": 20,
+    "min_edge_distance_px": 18.68
    },
    "clean": {
     "outside_px_before": 0,
-    "faint_px_removed": 33257,
-    "island_px_removed": 52,
+    "faint_px_removed": 11300,
+    "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 110163
+    "coverage_px": 68211
    },
    "notes": [
     "colour drift corrected (gain [0.9950000047683716, 0.9789999723434448, 0.953000009059906])",
-    "changed area: 145066 px (dE threshold 7.0)"
+    "crisp edges: 62625 px solid paint (skin re-shading ignored)"
    ],
    "description": "face painting water pinky \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
    "tags": [
