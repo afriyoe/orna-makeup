@@ -2,7 +2,7 @@
  "slug": "face-painting-water-pinky",
  "name": "face painting water pinky",
  "template": "realistic",
- "built_at": "2026-12-10T06:20:49Z",
+ "built_at": "2026-12-10T09:44:55Z",
  "look_issues": [
   [
    "info",
@@ -11,7 +11,7 @@
  ],
  "items": [
   {
-   "name": "face painting water pinky",
+   "name": "face painting water blue",
    "region": "face",
    "asset_type": "FaceMakeup",
    "decal": "TransferTexture_Face_01",
@@ -22,53 +22,6 @@
     "NOR": "textures/face_painting_water_pinky_Face01_NOR.png"
    },
    "thumb": "thumb_face_painting_water_pinky_Face01.png",
-   "status": "pass",
-   "issues": [],
-   "info": {
-    "size": [
-     1024,
-     1024
-    ],
-    "mode": "RGBA",
-    "coverage_px": 68211,
-    "coverage_pct_of_region": 9.3,
-    "outside_px": 0,
-    "faint_px": 0,
-    "islands": 20,
-    "min_edge_distance_px": 18.68
-   },
-   "clean": {
-    "outside_px_before": 0,
-    "faint_px_removed": 11300,
-    "island_px_removed": 0,
-    "outside_px_after": 0,
-    "coverage_px": 68211
-   },
-   "notes": [
-    "colour drift corrected (gain [0.9950000047683716, 0.9789999723434448, 0.953000009059906])",
-    "crisp edges: 62625 px solid paint (skin re-shading ignored)"
-   ],
-   "description": "face painting water pinky \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
-   "tags": [
-    "blush",
-    "cute",
-    "kawaii",
-    "face makeup"
-   ],
-   "price": 30
-  },
-  {
-   "name": "face painting water blue",
-   "region": "face",
-   "asset_type": "FaceMakeup",
-   "decal": "TransferTexture_Face_02",
-   "textures": {
-    "ALB": "textures/face_painting_water_pinky_Face02_ALB.png",
-    "MET": "textures/face_painting_water_pinky_Face02_MET.png",
-    "RGH": "textures/face_painting_water_pinky_Face02_RGH.png",
-    "NOR": "textures/face_painting_water_pinky_Face02_NOR.png"
-   },
-   "thumb": "thumb_face_painting_water_pinky_Face02.png",
    "status": "pass",
    "issues": [],
    "info": {

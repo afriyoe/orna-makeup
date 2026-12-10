@@ -4,20 +4,13 @@
   "name": "face painting water pinky",
   "template": "realistic",
   "status": "pass",
-  "built_at": "2026-12-10T06:20:49Z",
+  "built_at": "2026-12-10T09:44:55Z",
   "items": [
-   {
-    "name": "face painting water pinky",
-    "region": "face",
-    "asset_type": "FaceMakeup",
-    "thumb": "thumb_face_painting_water_pinky_Face01.png",
-    "status": "pass"
-   },
    {
     "name": "face painting water blue",
     "region": "face",
     "asset_type": "FaceMakeup",
-    "thumb": "thumb_face_painting_water_pinky_Face02.png",
+    "thumb": "thumb_face_painting_water_pinky_Face01.png",
     "status": "pass"
    }
   ],
