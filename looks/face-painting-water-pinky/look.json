@@ -1,0 +1,20 @@
+{
+  "name": "face painting water pinky",
+  "slug": "face-painting-water-pinky",
+  "template": "realistic",
+  "price": 30,
+  "tags": [],
+  "layers": [
+    {
+      "id": "face1",
+      "name": "face painting water pinky",
+      "region": "face",
+      "parts": [
+        {
+          "mode": "paint",
+          "image": "paint_1.png"
+        }
+      ]
+    }
+  ]
+}
