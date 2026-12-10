@@ -56,8 +56,13 @@ def classify_tex_nodes(mat):
     return found
 
 
+JOB_LAYERS = []
+
+
 def main():
+    global JOB_LAYERS
     job, job_dir = args()
+    JOB_LAYERS = job["layers"]
     root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
     blend = job["template_blend"] if os.path.isabs(job["template_blend"]) else os.path.join(root, job["template_blend"])
     bpy.ops.wm.open_mainfile(filepath=blend)
@@ -183,7 +188,12 @@ def render_previews(out_dir, base, report):
     # but a ray tracer only sees one of several coincident surfaces -> inflate each shell a hair
     # (preview only; the FBX was already exported untouched). Order: face < eyes < lips.
     order = {"Face": 0, "Eyes": 1, "Lips": 2}
-    shells = sorted([o for o in bpy.data.objects if o.name.startswith("TransferTexture_")],
+    hidden = {f"TransferTexture_{L['region']}_{int(L['index']):02d}" for L in JOB_LAYERS if L.get("preview") is False}
+    for n in hidden:
+        o = bpy.data.objects.get(n)
+        if o:
+            o.hide_render = True
+    shells = sorted([o for o in bpy.data.objects if o.name.startswith("TransferTexture_") and o.name not in hidden],
                     key=lambda o: (order.get(o.name.split("_")[1], 3), o.name))
     for i, o in enumerate(shells):
         if o.active_material:

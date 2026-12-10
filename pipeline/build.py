@@ -259,8 +259,11 @@ def build(look_path: Path, run_blender: bool = False, render: bool = True, publi
             "notes": notes, "description": desc, "tags": L.get("tags") or default_tags(region, look),
             "price": L.get("price", look.get("price", 30)),
         })
-        composite_layers.append(clean)
-        blender_layers.append({"region": REGION_MESH[region], "index": idx, **{k: str(p) for k, p in paths.items()}})
+        is_mirror = "_flip_of" in L  # Left/Right twin: exported in the FBX, but previews show one side only
+        if not is_mirror:
+            composite_layers.append(clean)
+        blender_layers.append({"region": REGION_MESH[region], "index": idx, "preview": not is_mirror,
+                               **{k: str(p) for k, p in paths.items()}})
     if len(layers) > MAX_DECALS:
         report["look_issues"].append(("error", f"Only the first {MAX_DECALS} layers were built."))
     face_preview(t, composite_layers, 900).save(out / "preview_face.png")
