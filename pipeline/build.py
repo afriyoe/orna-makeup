@@ -84,7 +84,7 @@ def build_part(t, spec: dict, look_dir: Path):
         allowed = {k: params[k] for k in ("threshold", "full", "match_colors", "exclude", "edge") if k in params}
         part = ai_modes.extract_paint(t, look_dir / spec["image"], spec["_region"], **allowed)
     elif mode == "place":
-        allowed = {k: params[k] for k in ("x", "y", "width", "rotate", "flip", "key", "opacity", "clear_eyes") if k in params}
+        allowed = {k: params[k] for k in ("x", "y", "width", "rotate", "flip", "key", "opacity", "clear_eyes", "at", "side") if k in params}
         part = ai_modes.place(t, look_dir / spec["image"], **allowed)
     elif mode == "texture":
         part = ai_modes.from_texture(look_dir / spec["image"], alpha_from_black=params.get("alpha_from_black", False))
@@ -275,6 +275,7 @@ def build(look_path: Path, run_blender: bool = False, render: bool = True, publi
     Image.fromarray((uv * 255).astype(np.uint8)).save(out / "preview_uv.png")
 
     job = {"template_blend": BLEND[tname], "out_dir": str(out), "basename": slug, "layers": blender_layers,
+           "preview_uv": str(out / "preview_uv.png"),
            "keep_brows": look.get("keep_brows", True), "render": render, "export_glb": True}
     (out / "blender_job.json").write_text(json.dumps(job, indent=1))
     report["blender"] = "skipped (run with --blender)"
@@ -361,14 +362,14 @@ def publish_to_docs(out: Path, report: dict):
         shutil.rmtree(dst)
     dst.mkdir(parents=True)
     for p in out.iterdir():
-        if p.suffix == ".png" or p.name in ("report.json", "UPLOAD.md"):
+        if p.suffix == ".png" or p.name in ("report.json", "UPLOAD.md", "preview.glb"):
             shutil.copy2(p, dst / p.name)
     idx_path = ROOT / "docs" / "looks" / "index.json"
     idx = json.loads(idx_path.read_text()) if idx_path.exists() else []
     idx = [e for e in idx if e["slug"] != report["slug"]]
     idx.insert(0, {"slug": report["slug"], "name": report["name"], "template": report["template"], "status": report["status"],
                    "built_at": report["built_at"], "items": [{k: it[k] for k in ("name", "region", "asset_type", "thumb", "status")} for it in report["items"]],
-                   "renders": sorted(p.name for p in dst.glob("render_*.png"))})
+                   "renders": sorted(p.name for p in dst.glob("render_*.png")), "glb": (dst / "preview.glb").exists()})
     idx_path.write_text(json.dumps(idx, indent=1))
 
 

@@ -25,7 +25,8 @@
    "render_front.png",
    "render_side.png",
    "render_three_quarter.png"
-  ]
+  ],
+  "glb": true
  },
  {
   "slug": "face-painting-water-pinky",
@@ -46,7 +47,8 @@
    "render_front.png",
    "render_side.png",
    "render_three_quarter.png"
-  ]
+  ],
+  "glb": false
  },
  {
   "slug": "silver-fire",
@@ -67,7 +69,8 @@
    "render_front.png",
    "render_side.png",
    "render_three_quarter.png"
-  ]
+  ],
+  "glb": false
  },
  {
   "slug": "strawberry-kawaii-berry",
@@ -102,7 +105,8 @@
    "render_front.png",
    "render_side.png",
    "render_three_quarter.png"
-  ]
+  ],
+  "glb": false
  },
  {
   "slug": "strawberry-kawaii",
@@ -137,7 +141,8 @@
    "render_front.png",
    "render_side.png",
    "render_three_quarter.png"
-  ]
+  ],
+  "glb": false
  },
  {
   "slug": "midnight-glam",
@@ -172,7 +177,8 @@
    "render_front.png",
    "render_side.png",
    "render_three_quarter.png"
-  ]
+  ],
+  "glb": false
  },
  {
   "slug": "emo-heart",
@@ -207,7 +213,8 @@
    "render_front.png",
    "render_side.png",
    "render_three_quarter.png"
-  ]
+  ],
+  "glb": false
  },
  {
   "slug": "douyin-doll-lilac",
@@ -242,7 +249,8 @@
    "render_front.png",
    "render_side.png",
    "render_three_quarter.png"
-  ]
+  ],
+  "glb": false
  },
  {
   "slug": "douyin-doll",
@@ -277,6 +285,7 @@
    "render_front.png",
    "render_side.png",
    "render_three_quarter.png"
-  ]
+  ],
+  "glb": false
  }
 ]

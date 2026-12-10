@@ -167,8 +167,43 @@ def main():
 
     if job.get("render", True):
         render_previews(out_dir, base, report)
+    if job.get("preview_uv"):
+        try:
+            export_preview_glb(out_dir, job["preview_uv"], report)
+        except Exception as e:  # never fail the build because of the web preview
+            report.append(f"preview.glb skipped: {e}")
     json.dump({"report": report}, open(os.path.join(out_dir, "blender_report.json"), "w"), indent=1)
     print("\n".join(report))
+
+
+def export_preview_glb(out_dir, preview_uv, report):
+    """Web preview for the dashboard: head + eyes + hair, with the makeup already composited into the
+    head's colour map (same UV layout), so there are no coincident transparent shells to z-fight."""
+    keep = {"TransferTarget_FullHead", "FullHead_Eyes", "FullHead_Hair"}
+    for o in list(bpy.data.objects):
+        o.select_set(False)
+    head = bpy.data.objects.get("TransferTarget_FullHead")
+    if head is None:
+        raise RuntimeError("no head")
+    img = bpy.data.images.load(preview_uv, check_existing=False)
+    mat = head.active_material.copy()
+    head.active_material = mat
+    for n in mat.node_tree.nodes:
+        if n.type == "TEX_IMAGE" and n.image and "_ALB" in n.image.name:
+            n.image = img
+    sel = []
+    for name in keep:
+        o = bpy.data.objects.get(name)
+        if o:
+            o.hide_set(False)
+            o.select_set(True)
+            sel.append(o)
+    bpy.context.view_layer.objects.active = head
+    path = os.path.join(out_dir, "preview.glb")
+    bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True, export_skins=False,
+                              export_animations=False, export_apply=True, export_image_format="JPEG",
+                              export_jpeg_quality=88)
+    report.append(f"preview.glb ({os.path.getsize(path) // 1024} KB)")
 
 
 def render_previews(out_dir, base, report):

@@ -278,11 +278,42 @@ def eye_clear_mask(t: Template, margin: float = 14.0, feather: float = 5.0) -> n
     return np.clip((d - margin) / max(feather, 1e-3), 0, 1).astype(np.float32)
 
 
-def place(t: Template, image_path, x: float = 300, y: float = 450, width: float = 420, rotate: float = 0.0,
-          flip: bool = False, key: str = "auto", opacity: float = 1.0, finish: str = "satin",
-          clear_eyes: float = 14.0) -> Part:
+# Placement presets, relative to the template anchors so they fit blocky AND realistic heads.
+# dx: horizontal offset from the face centre in eye-widths (+ = character's LEFT = image right),
+# ty: 0 = forehead anchor .. 1 = chin anchor, w: artwork width in eye-widths.
+# 'side_full' was tuned against 3D renders to match the classic "flame from temple to jaw" look.
+PLACE_PRESETS = {
+    "side_full":  {"dx": 1.00, "ty": 0.49, "w": 2.90, "clear_eyes": 10},   # dahi samping -> pipi -> rahang
+    "cheek":      {"dx": 1.02, "ty": 0.57, "w": 1.60, "clear_eyes": 10},   # pipi
+    "under_eye":  {"dx": 0.93, "ty": 0.42, "w": 1.30, "clear_eyes": 8},    # bawah mata
+    "around_eye": {"dx": 0.93, "ty": 0.27, "w": 1.70, "clear_eyes": 0},    # mengelilingi mata
+    "temple":     {"dx": 1.35, "ty": 0.22, "w": 1.20, "clear_eyes": 10},   # pelipis
+    "forehead":   {"dx": 0.00, "ty": 0.10, "w": 2.40, "clear_eyes": 10},   # dahi tengah
+    "nose":       {"dx": 0.00, "ty": 0.55, "w": 1.10, "clear_eyes": 10},   # hidung
+    "chin":       {"dx": 0.00, "ty": 0.98, "w": 1.60, "clear_eyes": 0},    # dagu
+}
+
+
+def place_preset(t: Template, name: str, side: str = "left"):
+    pr = PLACE_PRESETS[name]
+    a = t.anchors()
+    sgn = 1 if side == "left" else -1
+    x = a["center_x"] + sgn * pr["dx"] * a["eye_w"]
+    y = a["forehead"][1] + pr["ty"] * (a["chin"][1] - a["forehead"][1])
+    return {"x": x, "y": y, "width": pr["w"] * a["eye_w"], "clear_eyes": pr["clear_eyes"], "flip": side == "right"}
+
+
+def place(t: Template, image_path, x: float = None, y: float = None, width: float = None, rotate: float = 0.0,
+          flip: bool = None, key: str = "auto", opacity: float = 1.0, finish: str = "satin",
+          clear_eyes: float = None, at: str = None, side: str = "left") -> Part:
     """Paste YOUR artwork exactly as drawn. x/y = centre in the 1024 UV canvas, width = px, rotate = degrees.
     clear_eyes = px of clean skin kept around the eyes (0 = paint may touch the lids)."""
+    pre = place_preset(t, at or "side_full", side)
+    x = pre["x"] if x is None else x
+    y = pre["y"] if y is None else y
+    width = pre["width"] if width is None else width
+    clear_eyes = pre["clear_eyes"] if clear_eyes is None else clear_eyes
+    flip = pre["flip"] if flip is None else flip
     art = key_artwork(image_path, key)
     ys, xs = np.where(art[..., 3] > 0.02)
     if len(xs):
