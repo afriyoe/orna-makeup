@@ -244,6 +244,45 @@ def stamp(t: Template, motif_path, anchor: str = "cheeks", size: float = 0.35, r
     return Part(layer, finish)
 
 
+# ------------------------------------------------------------------ PLACE (your own finished artwork)
+
+def key_artwork(path, key: str = "auto") -> np.ndarray:
+    """Cut out a finished artwork. key: auto | black (glow art on black, keeps soft glow) | white | none."""
+    im = Image.open(path).convert("RGBA")
+    arr = np.asarray(im, np.float32) / 255
+    if key == "none" or arr[..., 3].min() < 0.99:
+        return arr
+    rgb = arr[..., :3]
+    border = np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]])
+    bg = np.median(border, 0)
+    if key == "auto":
+        key = "black" if bg.max() < 0.12 else ("white" if bg.min() > 0.88 else "flat")
+    if key == "black":   # un-screen: alpha = brightness, colour = rgb / alpha (keeps glow edges clean)
+        a = np.clip((rgb.max(-1) - 0.06) / 0.94, 0, 1)
+        a = np.where(a < 0.08, 0, a)
+        col = np.clip(rgb / np.maximum(a[..., None], 1e-3), 0, 1)
+        return np.concatenate([col, a[..., None]], -1)
+    if key == "white":
+        a = np.clip((1 - rgb.min(-1) - 0.06) / 0.94, 0, 1)
+        a = np.where(a < 0.08, 0, a)
+        col = np.clip(1 - (1 - rgb) / np.maximum(a[..., None], 1e-3), 0, 1)
+        return np.concatenate([col, a[..., None]], -1)
+    return key_background(path)
+
+
+def place(t: Template, image_path, x: float = 300, y: float = 450, width: float = 420, rotate: float = 0.0,
+          flip: bool = False, key: str = "auto", opacity: float = 1.0, finish: str = "satin") -> Part:
+    """Paste YOUR artwork exactly as drawn. x/y = centre in the 1024 UV canvas, width = px, rotate = degrees."""
+    art = key_artwork(image_path, key)
+    ys, xs = np.where(art[..., 3] > 0.02)
+    if len(xs):
+        art = art[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    layer = empty_layer()
+    _paste(layer, art, x, y, width, -rotate, flip)
+    layer[..., 3] *= opacity
+    return Part(layer, finish, notes=[f"placed artwork at ({x:.0f},{y:.0f}) w={width:.0f}px rot={rotate:.0f}° key={key}"])
+
+
 # ------------------------------------------------------------------ TEXTURE
 
 def from_texture(path, finish: str = "satin", alpha_from_black: bool = False) -> Part:

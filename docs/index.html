@@ -418,7 +418,7 @@ function renderPart(p, itemEl){
   const region=itemEl.querySelector('.iRegion').value, st=p._state, tpl=$('#lkTpl').value;
   if(st.mode==='preset' && PRESETS && PRESETS.presets[st.preset]?.region!==region) st.preset=presetsFor(region)[0];
   let h=`<div class="ph"><div class="row" style="flex:1"><div style="max-width:200px"><label>Cara</label><select class="pMode">
-     <option value="preset">Preset (tanpa AI)</option><option value="stamp">Stamp – stiker AI</option><option value="paint">Paint – AI edit kanvas</option><option value="texture">Texture – UV sendiri</option></select></div>
+     <option value="preset">Preset (tanpa AI)</option><option value="place">Tempel gambar sendiri (persis, posisi bebas)</option><option value="stamp">Stamp – stiker AI</option><option value="paint">Paint – AI edit kanvas</option><option value="texture">Texture – UV sendiri</option></select></div>
      <div style="max-width:170px"><label>Finish</label><select class="pFinish">${FINISHES.map(f=>`<option value="${f}">${f||'(otomatis)'}</option>`).join('')}</select></div></div>
      <button class="x" onclick="this.closest('.part').remove()">✕</button></div>`;
   if(st.mode==='preset'){
@@ -444,7 +444,14 @@ function renderPart(p, itemEl){
        <div style="max-width:100px"><label>Sebar (n)</label><input type="number" data-k="scatter" value="${st.params?.scatter??0}"></div>
        <div style="max-width:110px"><label>Cermin</label><select data-k="mirror"><option value="true">ya</option><option value="false">tidak</option></select></div>`;
     if(st.mode==='paint') h+=`<div style="max-width:150px"><label>Sensitivitas (dE)</label><input type="number" data-k="threshold" value="${st.params?.threshold??7}"></div>`;
-    h+=`</div><div class="mute" style="font-size:12.5px;margin-top:4px">${st.mode==='paint'?'Upload hasil AI yang mengedit <b>kanvas '+tpl+'</b> (tab AI Studio). Satu gambar bisa dipakai untuk item Eyes, Lips & Face sekaligus.':st.mode==='stamp'?'Satu motif di latar polos (putih). Ukuran & geser dalam satuan lebar mata.':'PNG transparan di layout UV 1024 (pakai outline dari AI Studio).'}</div>`;
+    if(st.mode==='place'){ st.params=Object.assign({x:690,y:470,width:430,rotate:0,flip:false,key:'auto'}, st.params||{});
+      h+=`<div style="max-width:170px"><label>Latar gambar</label><select data-k="key"><option value="auto">otomatis</option><option value="black">hitam (glow)</option><option value="white">putih</option><option value="none">PNG transparan</option></select></div>`; }
+    if(st.mode==='place') h+=`</div><div class="placeEd" style="margin-top:8px"><canvas width="512" height="512" style="width:100%;max-width:512px;border-radius:10px;cursor:move;background:#000;touch-action:none"></canvas>
+      <div class="row"><div><label>Ukuran (lebar px)</label><input type="range" min="60" max="1000" data-pk="width" value="${st.params.width}"></div>
+      <div><label>Rotasi°</label><input type="range" min="-180" max="180" data-pk="rotate" value="${st.params.rotate}"></div>
+      <div style="max-width:120px"><label>Cermin</label><select data-pk="flip"><option value="false">tidak</option><option value="true" ${st.params.flip?'selected':''}>ya</option></select></div></div>
+      <div class="mute" style="font-size:12.5px">Seret gambar untuk memindah · scroll = ubah ukuran · garis biru = batas area Face. Gambar ditempel <b>persis</b> (tanpa AI). Untuk jual kiri+kanan, pilih "Versi cermin" di atas.</div><div>`;
+    h+=`</div><div class="mute" style="font-size:12.5px;margin-top:4px">${st.mode==='place'?'Upload desain jadi (PNG/JPG; latar hitam/putih otomatis dihapus).':st.mode==='paint'?'Upload hasil AI yang mengedit <b>kanvas '+tpl+'</b> (tab AI Studio). Satu gambar bisa dipakai untuk item Eyes, Lips & Face sekaligus.':st.mode==='stamp'?'Satu motif di latar polos (putih). Ukuran & geser dalam satuan lebar mata.':'PNG transparan di layout UV 1024 (pakai outline dari AI Studio).'}</div>`;
     if(st.file) h+=`<div class="row" style="margin-top:8px;align-items:center"><img src="${st._url||(st._url=URL.createObjectURL(st.file))}" style="max-width:120px;max-height:120px;border-radius:10px;border:2px solid var(--pink);flex:0 0 auto"><div class="pill st-pass" style="flex:0 0 auto">📎 terpasang: ${esc(st.fileName)}</div></div>`;
   }
   p.innerHTML=h;
@@ -453,6 +460,7 @@ function renderPart(p, itemEl){
   p.querySelector('.pFinish').onchange=e=>st.finish=e.target.value;
   p.querySelectorAll('.gal button').forEach(b=>b.onclick=()=>{st.preset=b.dataset.p; st.params={}; renderPart(p,itemEl)});
   p.querySelectorAll('[data-k]').forEach(i=>i.oninput=i.onchange=()=>{st.params=st.params||{}; let v=i.value; if(i.type==='number') v=parseFloat(v); if(v==='true')v=true; if(v==='false')v=false; st.params[i.dataset.k]=v});
+  if(st.mode==='place'){ const sel=p.querySelector('[data-k=key]'); if(sel) sel.value=st.params.key||'auto'; setupPlaceEditor(p, st, $('#lkTpl').value); }
   const f=p.querySelector('.pFile');
   if(f){ if(st.file){ try{ const dt=new DataTransfer(); dt.items.add(st.file); f.files=dt.files }catch(e){} }
     f.onchange=()=>{ st.file=f.files[0]; st.fileName=f.files[0]?.name; st._url=null; renderPart(p,itemEl) }; }
@@ -793,6 +801,48 @@ function useResult(id){
   }
   G.usedOnce=true; toast('Ditambahkan ke Buat Look ✓');
   document.querySelector('[data-t=build]').click();
+}
+
+// ------------------------------------------------------------------ Place editor (exact artwork, free transform)
+const KEYED=new WeakMap();
+async function keyArt(file, mode){
+  const cacheKey=mode; const c=KEYED.get(file)||{}; if(c[cacheKey]) return c[cacheKey];
+  const img=await loadImg(URL.createObjectURL(file)); const cv=document.createElement('canvas'); cv.width=img.width; cv.height=img.height;
+  const x=cv.getContext('2d'); x.drawImage(img,0,0); const d=x.getImageData(0,0,cv.width,cv.height), A=d.data;
+  let m=mode; if(m==='auto'){ let sum=0,n=0; for(let i=0;i<cv.width;i+=4){ const k=i*4; sum+=Math.max(A[k],A[k+1],A[k+2]); n++ } const avg=sum/n; m= avg<30?'black':avg>225?'white':'none'; }
+  for(let i=0;i<A.length;i+=4){ if(A[i+3]<250 || m==='none') continue;
+    if(m==='black'){ let a=Math.max(0,(Math.max(A[i],A[i+1],A[i+2])/255-0.06)/0.94); if(a<0.08)a=0; for(let c=0;c<3;c++) A[i+c]=Math.min(255,A[i+c]/Math.max(a,1e-3)); A[i+3]=a*255; }
+    else if(m==='white'){ let a=Math.max(0,(1-Math.min(A[i],A[i+1],A[i+2])/255-0.06)/0.94); if(a<0.08)a=0; for(let c=0;c<3;c++) A[i+c]=255-Math.min(255,(255-A[i+c])/Math.max(a,1e-3)); A[i+3]=a*255; } }
+  x.putImageData(d,0,0);
+  // crop to content
+  let x0=cv.width,y0=cv.height,x1=0,y1=0; for(let yy=0;yy<cv.height;yy++) for(let xx=0;xx<cv.width;xx++){ if(A[(yy*cv.width+xx)*4+3]>5){ if(xx<x0)x0=xx; if(xx>x1)x1=xx; if(yy<y0)y0=yy; if(yy>y1)y1=yy } }
+  const out=document.createElement('canvas'); out.width=Math.max(1,x1-x0+1); out.height=Math.max(1,y1-y0+1); out.getContext('2d').drawImage(cv,-x0,-y0);
+  c[cacheKey]=out; KEYED.set(file,c); return out;
+}
+async function setupPlaceEditor(p, st, tpl){
+  const cv=p.querySelector('.placeEd canvas'); if(!cv) return; const ctx=cv.getContext('2d'); const S=512/1024;
+  const base=await loadImg(`assets/ai_canvas_${tpl}.png`), mask=await loadImg(`assets/mask_${tpl}_face.png`);
+  // mask outline
+  const mo=document.createElement('canvas'); mo.width=mo.height=512; const mx=mo.getContext('2d'); mx.drawImage(mask,0,0,512,512);
+  const md=mx.getImageData(0,0,512,512), M=md.data, O=mx.createImageData(512,512);
+  for(let y=1;y<511;y++) for(let x=1;x<511;x++){ const k=(y*512+x)*4, on=M[k]>127; if(on && (M[k-4]<128||M[k+4]<128||M[k-2048]<128||M[k+2048]<128)){ O.data[k]=60;O.data[k+1]=160;O.data[k+2]=255;O.data[k+3]=255 } else if(!on){ O.data[k+3]=110 } }
+  mx.putImageData(O,0,0);
+  const draw=async()=>{
+    ctx.drawImage(base,0,0,512,512);
+    if(st.file){ const art=await keyArt(st.file, st.params.key||'auto'); const w=st.params.width*S, h=w*art.height/art.width;
+      ctx.save(); ctx.translate(st.params.x*S, st.params.y*S); ctx.rotate((st.params.rotate||0)*Math.PI/180); if(st.params.flip) ctx.scale(-1,1);
+      ctx.drawImage(art,-w/2,-h/2,w,h); ctx.restore(); }
+    else { ctx.fillStyle='#fff'; ctx.font='16px system-ui'; ctx.fillText('Upload gambar dulu ↑', 180, 256); }
+    ctx.drawImage(mo,0,0);
+  };
+  let drag=null;
+  cv.onpointerdown=e=>{ const r=cv.getBoundingClientRect(); drag={x:e.clientX,y:e.clientY,ox:st.params.x,oy:st.params.y,k:1024/r.width}; cv.setPointerCapture(e.pointerId) };
+  cv.onpointermove=e=>{ if(!drag) return; st.params.x=Math.round(drag.ox+(e.clientX-drag.x)*drag.k); st.params.y=Math.round(drag.oy+(e.clientY-drag.y)*drag.k); draw() };
+  cv.onpointerup=()=>drag=null;
+  cv.onwheel=e=>{ e.preventDefault(); st.params.width=Math.max(60,Math.min(1000,Math.round(st.params.width*(e.deltaY<0?1.06:0.94)))); p.querySelector('[data-pk=width]').value=st.params.width; draw() };
+  p.querySelectorAll('[data-pk]').forEach(i=>i.oninput=i.onchange=()=>{ let v=i.value; v= v==='true'?true: v==='false'?false: parseFloat(v); st.params[i.dataset.pk]=v; draw() });
+  const ks=p.querySelector('[data-k=key]'); if(ks) ks.addEventListener('change',()=>draw());
+  draw();
 }
 
 // ------------------------------------------------------------------ GitHub queue (ChatGPT on a VPS / other browser)

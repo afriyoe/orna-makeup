@@ -83,6 +83,9 @@ def build_part(t, spec: dict, look_dir: Path):
     elif mode == "paint":
         allowed = {k: params[k] for k in ("threshold", "full", "match_colors", "exclude", "edge") if k in params}
         part = ai_modes.extract_paint(t, look_dir / spec["image"], spec["_region"], **allowed)
+    elif mode == "place":
+        allowed = {k: params[k] for k in ("x", "y", "width", "rotate", "flip", "key", "opacity") if k in params}
+        part = ai_modes.place(t, look_dir / spec["image"], **allowed)
     elif mode == "texture":
         part = ai_modes.from_texture(look_dir / spec["image"], alpha_from_black=params.get("alpha_from_black", False))
     else:
