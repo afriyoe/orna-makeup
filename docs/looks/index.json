@@ -1,5 +1,33 @@
 [
  {
+  "slug": "pink-flame-mark",
+  "name": "Pink Flame Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-10T16:12:42Z",
+  "items": [
+   {
+    "name": "Pink Flame Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_pink_flame_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Pink Flame Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_pink_flame_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ]
+ },
+ {
   "slug": "face-painting-water-pinky",
   "name": "face painting water pinky",
   "template": "realistic",
