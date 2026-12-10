@@ -687,7 +687,7 @@ async function genRun(){
   if(prov==='chatgpt' && !EXT.ok){ extSend({type:'ping'}); await new Promise(r=>setTimeout(r,1200)); }
   if(prov==='chatgpt'){ extSend({type:'ping'}); await new Promise(r=>setTimeout(r,800)); }
   if(prov==='chatgpt' && (!EXT.ok || EXT.botAlive===false) && S.token){ prov='chatgpt_gh'; $('#gLog').textContent='🌐 Tidak ada bot ChatGPT di browser ini → otomatis lewat antrean GitHub (bot VPS)…'; }
-  if(prov==='chatgpt' && !EXT.ok){ $('#gLog').textContent='⚠️ Script Tampermonkey belum terdeteksi di halaman ini. Tekan Ctrl+F5 (refresh) lalu coba lagi; pastikan "Izinkan skrip pengguna" di chrome://extensions sudah ON.'; return; }
+  if(prov==='chatgpt' && !EXT.ok){ $('#gLog').innerHTML='⚠️ Browser ini tidak punya script Tampermonkey <b>dan belum ada token GitHub</b>, jadi job tidak bisa dikirim ke bot VPS. Isi token di <a href="#" onclick="document.querySelector(\'[data-t=settings]\').click();return false">⚙️ Pengaturan</a> (token disimpan per browser), lalu Generate lagi.'; return; }
   if(!$('#gIdea').value.trim() && !G.refs.length && $('#gStyle').value==='(tanpa gaya – pakai ide saja)'){ return toast('Tulis konsep, tambah foto referensi, atau pilih gaya') }
   const btn=$('#gBtn'); btn.disabled=true;
   const mode=$('#gMode').value, tpl=$('#gTpl').value, n=parseInt($('#gCount').value);
@@ -849,6 +849,7 @@ window.addEventListener('message', async e=>{
   }
 });
 setInterval(()=>{ if(!EXT.ok) extSend({type:'ping'}) }, 3000);
+setTimeout(()=>{ if(!EXT.ok && !localStorage.om_gprov && $('#gProv')){ $('#gProv').value='chatgpt_gh'; $('#gProv').dispatchEvent(new Event('change')) } }, 4000);
 
 // ------------------------------------------------------------------ init
 (async function init(){
