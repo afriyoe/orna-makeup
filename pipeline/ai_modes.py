@@ -23,8 +23,36 @@ from .procedural import Part
 
 # ------------------------------------------------------------------ PAINT
 
+def _crisp_mask(img, base, dE, keep):
+    """Opaque, clean-edged mask for graphic face paint / marks.
+
+    Rejects 'skin-like' changes (AI re-shading the skin: brightness shifts with the same hue),
+    removes specks, fills pin-holes and gives a 1px anti-aliased edge -> no halo / leaking outline."""
+    lab_i, lab_b = srgb_to_lab(img), srgb_to_lab(base)
+    dL = lab_i[..., 0] - lab_b[..., 0]
+    dab = np.hypot(lab_i[..., 1] - lab_b[..., 1], lab_i[..., 2] - lab_b[..., 2])
+    dab = ndi.median_filter(dab, 3)
+    dL = ndi.median_filter(dL, 3)
+    m = (dE > 9) & ((dab > 7) | (np.abs(dL) > 22)) & keep
+    m = ndi.binary_opening(m, iterations=1)
+    lab, n = ndi.label(m)
+    if n:
+        sizes = ndi.sum(np.ones_like(dE), lab, index=np.arange(1, n + 1))
+        m = np.isin(lab, np.where(sizes >= 15)[0] + 1)
+    holes = ndi.binary_fill_holes(m) & ~m
+    hl, hn = ndi.label(holes)
+    if hn:
+        hs = ndi.sum(np.ones_like(dE), hl, index=np.arange(1, hn + 1))
+        m |= np.isin(hl, np.where(hs < 80)[0] + 1)
+    m = ndi.binary_closing(m, iterations=1)
+    m = (ndi.gaussian_filter(m.astype(np.float32), 1.6) > 0.5) & keep  # round off jagged contours
+    return m
+
+
 def extract_paint(t: Template, edited_path, region: str, threshold: float = 7.0, full: float = 32.0,
-                  match_colors: bool = True, finish: str = "satin", exclude=()) -> Part:
+                  match_colors: bool = True, finish: str = "satin", exclude=(), edge: str = "auto") -> Part:
+    """edge: 'crisp' (graphic face paint / marks: opaque, clean outline), 'soft' (blush, eyeshadow fades),
+    'auto' = crisp for the face region, soft for eyes/lips."""
     base = t.base
     img = load_rgb_square(edited_path)
     notes = []
@@ -59,6 +87,25 @@ def extract_paint(t: Template, edited_path, region: str, threshold: float = 7.0,
     for r in exclude:  # e.g. face layer from a full-face AI paint: leave eyes/lips to their own decals
         if r != region:
             keep &= ~(ndi.binary_dilation(t.masks[r], iterations=2) if r != "face" else t.masks[r])
+    mode = edge if edge != "auto" else ("crisp" if region == "face" else "soft")
+    if mode == "crisp":
+        m = _crisp_mask(img, base, dE, keep)
+        # edge pixels in the AI image are paint+skin blends (= the brownish 'leaking outline');
+        # give them the colour of the nearest solid interior pixel instead
+        interior = ndi.binary_erosion(m, iterations=2)
+        if interior.any():
+            idx = ndi.distance_transform_edt(~interior, return_distances=False, return_indices=True)
+            col_fixed = img[tuple(idx)]
+            ring = m & ~interior
+            img2 = img.copy()
+            img2[ring] = col_fixed[ring]
+        else:
+            img2 = img
+        a = np.clip(ndi.gaussian_filter(m.astype(np.float32), 0.7) * 1.15, 0, 1) * keep
+        layer[..., :3] = img2
+        layer[..., 3] = a
+        notes.append(f"crisp edges: {int(m.sum())} px solid paint (skin re-shading ignored)")
+        return Part(layer, finish, notes=notes)
     layer[..., 3] = alpha * keep
     notes.append(f"changed area: {int((alpha > 0).sum())} px (dE threshold {threshold})")
     return Part(layer, finish, notes=notes)

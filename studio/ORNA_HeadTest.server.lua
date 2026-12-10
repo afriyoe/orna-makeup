@@ -38,6 +38,12 @@ local HEADS = {
 	{ label = "VVinner Zeslin boy korean", bundle = 18192133857158 },
 	{ label = "ROBLOX Girl", bundle = 108 },
 	{ label = "ROBLOX Boy", bundle = 109 },
+	-- Permintaan Des 2026
+	{ label = "Realistic Zeslin boy (VVinner)", bundle = 270725561525593 },
+	{ label = "Faceless Baddie Makeup Doll", bundle = 121593389387479 },
+	-- Aksesori wajah (tipe Hat) dipasang di atas kepala dasar
+	{ label = "Zeslin BOY face MAKEUP (aksesori)", accessory = 90890980630324, base = { bundle = 270725561525593 } },
+	{ label = "zeslin makeup (aksesori)", accessory = 117224491980509, base = { bundle = 121593389387479 } },
 }
 local SPACING = 5      -- jarak antar karakter (stud)
 local ROW_GAP = 9      -- jarak baris dengan vs tanpa makeup
@@ -47,6 +53,9 @@ local MAKEUP_MODEL_NAME = "ORNA_Makeup"
 local HEAD_TYPES = { [17] = true, [79] = true } -- Head, DynamicHead
 
 local function resolveHeadId(entry)
+	if entry.accessory then
+		return entry.base and resolveHeadId(entry.base) or 0
+	end
 	if entry.asset then
 		return entry.asset
 	end
@@ -149,9 +158,10 @@ local function collectMakeupDecals()
 	return list
 end
 
-local function spawnCharacter(headId, pos, label, withMakeup, decals)
+local function spawnCharacter(headId, pos, label, withMakeup, decals, accessory)
 	local desc = Instance.new("HumanoidDescription")
-	desc.Head = headId
+	if headId and headId ~= 0 then desc.Head = headId end
+	if accessory then desc.HatAccessory = tostring(accessory) end
 	local ok, model = pcall(Players.CreateHumanoidModelFromDescription, Players, desc, Enum.HumanoidRigType.R15)
 	if not ok then
 		warn("[ORNA] gagal membuat karakter", label, model)
@@ -180,10 +190,10 @@ local decals = collectMakeupDecals()
 for i, entry in HEADS do
 	task.spawn(function()
 		local id = resolveHeadId(entry)
-		if not id then return end
+		if id == nil then return end
 		local x = (i - (#HEADS + 1) / 2) * SPACING
-		spawnCharacter(id, ORIGIN + Vector3.new(x, 0, 0), entry.label, true, decals)
-		spawnCharacter(id, ORIGIN + Vector3.new(x, 0, ROW_GAP), entry.label .. " (tanpa)", false, decals)
+		spawnCharacter(id, ORIGIN + Vector3.new(x, 0, 0), entry.label, true, decals, entry.accessory)
+		spawnCharacter(id, ORIGIN + Vector3.new(x, 0, ROW_GAP), entry.label .. " (tanpa)", false, decals, entry.accessory)
 	end)
 end
 print("[ORNA] Head test: " .. #HEADS .. " kepala. Baris depan = dengan makeup.")

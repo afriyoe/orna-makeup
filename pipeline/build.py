@@ -81,7 +81,7 @@ def build_part(t, spec: dict, look_dir: Path):
                                          "scatter_spread", "seed", "opacity") if k in params}
         part = ai_modes.stamp(t, look_dir / spec["image"], **allowed)
     elif mode == "paint":
-        allowed = {k: params[k] for k in ("threshold", "full", "match_colors", "exclude") if k in params}
+        allowed = {k: params[k] for k in ("threshold", "full", "match_colors", "exclude", "edge") if k in params}
         part = ai_modes.extract_paint(t, look_dir / spec["image"], spec["_region"], **allowed)
     elif mode == "texture":
         part = ai_modes.from_texture(look_dir / spec["image"], alpha_from_black=params.get("alpha_from_black", False))

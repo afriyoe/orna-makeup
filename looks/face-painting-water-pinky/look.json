@@ -12,7 +12,8 @@
       "parts": [
         {
           "mode": "paint",
-          "image": "paint_1.png"
+          "image": "paint_1.png",
+          "edge": "crisp"
         }
       ]
     }
