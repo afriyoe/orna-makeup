@@ -270,16 +270,26 @@ def key_artwork(path, key: str = "auto") -> np.ndarray:
     return key_background(path)
 
 
+def eye_clear_mask(t: Template, margin: float = 14.0, feather: float = 5.0) -> np.ndarray:
+    """1 everywhere except a clean zone around both eyes (eyelids + margin), soft edge."""
+    if margin <= 0:
+        return np.ones_like(t.base[..., 0])
+    d = ndi.distance_transform_edt(~t.cores["eyes"])
+    return np.clip((d - margin) / max(feather, 1e-3), 0, 1).astype(np.float32)
+
+
 def place(t: Template, image_path, x: float = 300, y: float = 450, width: float = 420, rotate: float = 0.0,
-          flip: bool = False, key: str = "auto", opacity: float = 1.0, finish: str = "satin") -> Part:
-    """Paste YOUR artwork exactly as drawn. x/y = centre in the 1024 UV canvas, width = px, rotate = degrees."""
+          flip: bool = False, key: str = "auto", opacity: float = 1.0, finish: str = "satin",
+          clear_eyes: float = 14.0) -> Part:
+    """Paste YOUR artwork exactly as drawn. x/y = centre in the 1024 UV canvas, width = px, rotate = degrees.
+    clear_eyes = px of clean skin kept around the eyes (0 = paint may touch the lids)."""
     art = key_artwork(image_path, key)
     ys, xs = np.where(art[..., 3] > 0.02)
     if len(xs):
         art = art[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
     layer = empty_layer()
     _paste(layer, art, x, y, width, -rotate, flip)
-    layer[..., 3] *= opacity
+    layer[..., 3] *= opacity * eye_clear_mask(t, clear_eyes)
     return Part(layer, finish, notes=[f"placed artwork at ({x:.0f},{y:.0f}) w={width:.0f}px rot={rotate:.0f}° key={key}"])
 
 

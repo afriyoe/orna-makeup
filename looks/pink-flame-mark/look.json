@@ -19,12 +19,13 @@
         {
           "mode": "place",
           "image": "flame.png",
-          "x": 745,
-          "y": 500,
-          "width": 400,
+          "x": 690,
+          "y": 485,
+          "width": 520,
           "rotate": 0,
           "key": "black",
-          "finish": "satin"
+          "finish": "satin",
+          "clear_eyes": 10
         }
       ]
     }
