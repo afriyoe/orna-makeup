@@ -1,83 +1,10 @@
 [
  {
-  "slug": "pink-flame-mark",
-  "name": "Pink Flame Mark",
-  "template": "realistic",
-  "status": "pass",
-  "built_at": "2026-12-10T16:42:01Z",
-  "items": [
-   {
-    "name": "Pink Flame Mark Left",
-    "region": "face",
-    "asset_type": "FaceMakeup",
-    "thumb": "thumb_pink_flame_mark_Face01.png",
-    "status": "pass"
-   },
-   {
-    "name": "Pink Flame Mark Right",
-    "region": "face",
-    "asset_type": "FaceMakeup",
-    "thumb": "thumb_pink_flame_mark_Face02.png",
-    "status": "pass"
-   }
-  ],
-  "renders": [
-   "render_front.png",
-   "render_side.png",
-   "render_three_quarter.png"
-  ],
-  "glb": true
- },
- {
-  "slug": "face-painting-water-pinky",
-  "name": "face painting water pinky",
-  "template": "realistic",
-  "status": "pass",
-  "built_at": "2026-12-10T09:44:55Z",
-  "items": [
-   {
-    "name": "face painting water blue",
-    "region": "face",
-    "asset_type": "FaceMakeup",
-    "thumb": "thumb_face_painting_water_pinky_Face01.png",
-    "status": "pass"
-   }
-  ],
-  "renders": [
-   "render_front.png",
-   "render_side.png",
-   "render_three_quarter.png"
-  ],
-  "glb": false
- },
- {
-  "slug": "silver-fire",
-  "name": "silver fire",
-  "template": "realistic",
-  "status": "pass",
-  "built_at": "2026-12-09T19:42:52Z",
-  "items": [
-   {
-    "name": "silver fire",
-    "region": "face",
-    "asset_type": "FaceMakeup",
-    "thumb": "thumb_silver_fire_Face01.png",
-    "status": "pass"
-   }
-  ],
-  "renders": [
-   "render_front.png",
-   "render_side.png",
-   "render_three_quarter.png"
-  ],
-  "glb": false
- },
- {
   "slug": "strawberry-kawaii-berry",
   "name": "Strawberry Kawaii Berry",
   "template": "blocky",
   "status": "pass",
-  "built_at": "2026-12-09T16:26:17Z",
+  "built_at": "2026-12-10T18:25:34Z",
   "items": [
    {
     "name": "Strawberry Kawaii Blush Berry",
@@ -106,14 +33,14 @@
    "render_side.png",
    "render_three_quarter.png"
   ],
-  "glb": false
+  "glb": true
  },
  {
   "slug": "strawberry-kawaii",
   "name": "Strawberry Kawaii",
   "template": "blocky",
   "status": "pass",
-  "built_at": "2026-12-09T16:24:18Z",
+  "built_at": "2026-12-10T18:21:49Z",
   "items": [
    {
     "name": "Strawberry Kawaii Blush",
@@ -142,14 +69,65 @@
    "render_side.png",
    "render_three_quarter.png"
   ],
-  "glb": false
+  "glb": true
+ },
+ {
+  "slug": "silver-fire",
+  "name": "silver fire",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-10T18:19:21Z",
+  "items": [
+   {
+    "name": "silver fire",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_silver_fire_Face01.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "pink-flame-mark",
+  "name": "Pink Flame Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-10T18:16:54Z",
+  "items": [
+   {
+    "name": "Pink Flame Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_pink_flame_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Pink Flame Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_pink_flame_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
  },
  {
   "slug": "midnight-glam",
   "name": "Midnight Glam",
   "template": "realistic",
   "status": "pass",
-  "built_at": "2026-12-09T16:22:25Z",
+  "built_at": "2026-12-10T18:13:21Z",
   "items": [
    {
     "name": "Midnight Glam Smokey Eye",
@@ -178,14 +156,36 @@
    "render_side.png",
    "render_three_quarter.png"
   ],
-  "glb": false
+  "glb": true
+ },
+ {
+  "slug": "face-painting-water-pinky",
+  "name": "face painting water pinky",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-10T18:10:54Z",
+  "items": [
+   {
+    "name": "face painting water blue",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_face_painting_water_pinky_Face01.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
  },
  {
   "slug": "emo-heart",
   "name": "Emo Heart",
   "template": "blocky",
   "status": "pass",
-  "built_at": "2026-12-09T16:20:30Z",
+  "built_at": "2026-12-10T18:07:15Z",
   "items": [
    {
     "name": "Emo Heart Smokey Eyes",
@@ -214,14 +214,14 @@
    "render_side.png",
    "render_three_quarter.png"
   ],
-  "glb": false
+  "glb": true
  },
  {
   "slug": "douyin-doll-lilac",
   "name": "Douyin Doll Lilac",
   "template": "realistic",
   "status": "pass",
-  "built_at": "2026-12-09T16:18:32Z",
+  "built_at": "2026-12-10T18:03:34Z",
   "items": [
    {
     "name": "Douyin Doll Blush Lilac",
@@ -250,14 +250,14 @@
    "render_side.png",
    "render_three_quarter.png"
   ],
-  "glb": false
+  "glb": true
  },
  {
   "slug": "douyin-doll",
   "name": "Douyin Doll",
   "template": "realistic",
   "status": "pass",
-  "built_at": "2026-12-09T16:16:35Z",
+  "built_at": "2026-12-10T17:59:56Z",
   "items": [
    {
     "name": "Douyin Doll Blush",
@@ -286,6 +286,6 @@
    "render_side.png",
    "render_three_quarter.png"
   ],
-  "glb": false
+  "glb": true
  }
 ]

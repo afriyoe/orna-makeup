@@ -2,7 +2,7 @@
  "slug": "midnight-glam",
  "name": "Midnight Glam",
  "template": "realistic",
- "built_at": "2026-12-09T16:22:25Z",
+ "built_at": "2026-12-10T18:13:21Z",
  "look_issues": [],
  "items": [
   {
@@ -123,23 +123,23 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 28656,
-    "coverage_pct_of_region": 3.91,
+    "coverage_px": 24131,
+    "coverage_pct_of_region": 3.29,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 2,
-    "min_edge_distance_px": 87.24
+    "min_edge_distance_px": 89.19
    },
    "clean": {
     "outside_px_before": 0,
-    "faint_px_removed": 4909,
-    "island_px_removed": 3,
+    "faint_px_removed": 1902,
+    "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 28656
+    "coverage_px": 24131
    },
    "notes": [
     "colour drift corrected (gain [0.9649999737739563, 1.0219999551773071, 1.062999963760376])",
-    "changed area: 107312 px (dE threshold 7.0)"
+    "crisp edges: 23141 px solid paint (skin re-shading ignored)"
    ],
    "description": "Midnight Glam by ORNA \u2014 smokey plum eyes, classic red lips & soft blush. Made with the Paint mode demo.",
    "tags": [

@@ -2,7 +2,7 @@
  "slug": "silver-fire",
  "name": "silver fire",
  "template": "realistic",
- "built_at": "2026-12-09T19:42:52Z",
+ "built_at": "2026-12-10T18:19:21Z",
  "look_issues": [
   [
    "info",
@@ -30,23 +30,23 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 56812,
-    "coverage_pct_of_region": 7.74,
+    "coverage_px": 52963,
+    "coverage_pct_of_region": 7.22,
     "outside_px": 0,
     "faint_px": 0,
-    "islands": 3,
+    "islands": 2,
     "min_edge_distance_px": 2.24
    },
    "clean": {
     "outside_px_before": 0,
-    "faint_px_removed": 31268,
-    "island_px_removed": 34,
+    "faint_px_removed": 13930,
+    "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 56812
+    "coverage_px": 52963
    },
    "notes": [
     "colour drift corrected (gain [0.9850000143051147, 0.972000002861023, 0.9440000057220459])",
-    "changed area: 91166 px (dE threshold 7.0)"
+    "crisp edges: 46196 px solid paint (skin re-shading ignored)"
    ],
    "description": "silver fire \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
    "tags": [
