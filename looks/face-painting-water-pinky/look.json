@@ -7,23 +7,13 @@
   "layers": [
     {
       "id": "face1",
-      "name": "face painting water pinky",
-      "region": "face",
-      "parts": [
-        {
-          "mode": "paint",
-          "image": "paint_1.png"
-        }
-      ]
-    },
-    {
-      "id": "face2",
       "name": "face painting water blue",
       "region": "face",
       "parts": [
         {
           "mode": "paint",
-          "image": "paint_2.png"
+          "finish": "chrome",
+          "image": "paint_1.png"
         }
       ]
     }
