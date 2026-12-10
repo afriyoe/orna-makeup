@@ -2,7 +2,7 @@
  "slug": "pink-flame-mark",
  "name": "Pink Flame Mark",
  "template": "realistic",
- "built_at": "2026-12-10T16:24:36Z",
+ "built_at": "2026-12-10T16:42:01Z",
  "look_issues": [
   [
    "info",
@@ -30,22 +30,22 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 72501,
-    "coverage_pct_of_region": 9.88,
+    "coverage_px": 122649,
+    "coverage_pct_of_region": 16.71,
     "outside_px": 0,
     "faint_px": 0,
-    "islands": 2,
+    "islands": 3,
     "min_edge_distance_px": 2.24
    },
    "clean": {
-    "outside_px_before": 5493,
-    "faint_px_removed": 3928,
-    "island_px_removed": 5,
+    "outside_px_before": 970,
+    "faint_px_removed": 5218,
+    "island_px_removed": 1,
     "outside_px_after": 0,
-    "coverage_px": 72501
+    "coverage_px": 122649
    },
    "notes": [
-    "placed artwork at (745,500) w=400px rot=0\u00b0 key=black"
+    "placed artwork at (690,485) w=520px rot=0\u00b0 key=black"
    ],
    "description": "Pink Flame Mark Left \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
    "tags": [
@@ -80,22 +80,22 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 72439,
-    "coverage_pct_of_region": 9.87,
+    "coverage_px": 122649,
+    "coverage_pct_of_region": 16.71,
     "outside_px": 0,
     "faint_px": 0,
-    "islands": 2,
-    "min_edge_distance_px": 2.24
+    "islands": 3,
+    "min_edge_distance_px": 2.83
    },
    "clean": {
     "outside_px_before": 0,
-    "faint_px_removed": 48,
+    "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 72439
+    "coverage_px": 122649
    },
    "notes": [
-    "placed artwork at (745,500) w=400px rot=0\u00b0 key=black",
+    "placed artwork at (690,485) w=520px rot=0\u00b0 key=black",
     "mirrored copy (Left/Right pair)"
    ],
    "description": "Pink Flame Mark Right \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
