@@ -19,6 +19,13 @@ Template: **realistic** · Status: **PASS**
 - Tag: blush, cute, kawaii, face makeup
 - Tekstur: textures/face_painting_water_pinky_Face01_ALB.png, textures/face_painting_water_pinky_Face01_MET.png, textures/face_painting_water_pinky_Face01_RGH.png, textures/face_painting_water_pinky_Face01_NOR.png
 
+### face painting water blue  ·  `FaceMakeup`  ·  PASS
+- Decal di Studio: `TransferTexture_Face_02`
+- Harga: 30 Robux
+- Deskripsi: face painting water blue — face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! 💄
+- Tag: blush, cute, kawaii, face makeup
+- Tekstur: textures/face_painting_water_pinky_Face02_ALB.png, textures/face_painting_water_pinky_Face02_MET.png, textures/face_painting_water_pinky_Face02_RGH.png, textures/face_painting_water_pinky_Face02_NOR.png
+
 ## Catatan look
 - **info**: Fewer than 3 items: fine to sell individually, but a Look/bundle needs at least 3.
 

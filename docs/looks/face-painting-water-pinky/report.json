@@ -2,7 +2,7 @@
  "slug": "face-painting-water-pinky",
  "name": "face painting water pinky",
  "template": "realistic",
- "built_at": "2026-12-10T06:01:21Z",
+ "built_at": "2026-12-10T06:20:49Z",
  "look_issues": [
   [
    "info",
@@ -49,6 +49,53 @@
     "crisp edges: 62625 px solid paint (skin re-shading ignored)"
    ],
    "description": "face painting water pinky \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
+   "tags": [
+    "blush",
+    "cute",
+    "kawaii",
+    "face makeup"
+   ],
+   "price": 30
+  },
+  {
+   "name": "face painting water blue",
+   "region": "face",
+   "asset_type": "FaceMakeup",
+   "decal": "TransferTexture_Face_02",
+   "textures": {
+    "ALB": "textures/face_painting_water_pinky_Face02_ALB.png",
+    "MET": "textures/face_painting_water_pinky_Face02_MET.png",
+    "RGH": "textures/face_painting_water_pinky_Face02_RGH.png",
+    "NOR": "textures/face_painting_water_pinky_Face02_NOR.png"
+   },
+   "thumb": "thumb_face_painting_water_pinky_Face02.png",
+   "status": "pass",
+   "issues": [],
+   "info": {
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGBA",
+    "coverage_px": 74208,
+    "coverage_pct_of_region": 10.11,
+    "outside_px": 0,
+    "faint_px": 0,
+    "islands": 28,
+    "min_edge_distance_px": 6.32
+   },
+   "clean": {
+    "outside_px_before": 0,
+    "faint_px_removed": 13656,
+    "island_px_removed": 0,
+    "outside_px_after": 0,
+    "coverage_px": 74208
+   },
+   "notes": [
+    "colour drift corrected (gain [0.9900000095367432, 0.9929999709129333, 0.9620000123977661])",
+    "crisp edges: 67572 px solid paint (skin re-shading ignored)"
+   ],
+   "description": "face painting water blue \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
    "tags": [
     "blush",
     "cute",
