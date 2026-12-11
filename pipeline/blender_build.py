@@ -166,7 +166,7 @@ def main():
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out_dir, f"{base}.blend"), compress=True)
 
     if job.get("render", True):
-        render_previews(out_dir, base, report)
+        render_previews(out_dir, base, report, job.get("view_side", "left"))
     if job.get("preview_uv"):
         try:
             export_preview_glb(out_dir, job["preview_uv"], report)
@@ -206,7 +206,7 @@ def export_preview_glb(out_dir, preview_uv, report):
     report.append(f"preview.glb ({os.path.getsize(path) // 1024} KB)")
 
 
-def render_previews(out_dir, base, report):
+def render_previews(out_dir, base, report, view_side="left"):
     scene = bpy.context.scene
     # hide cages & helpers
     for o in bpy.data.objects:
@@ -281,7 +281,7 @@ def render_previews(out_dir, base, report):
     shots = {"front": 0, "three_quarter": 32, "side": 70}
     dist = size * 3.6
     for nm, ang in shots.items():
-        a = math.radians(ang)
+        a = math.radians(ang if view_side != "right" else -ang)  # look at the side that carries the design
         cam.location = center + Vector((math.sin(a) * dist, -math.cos(a) * dist, size * 0.08))
         cam.rotation_euler = (center + Vector((0, 0, size * 0.02)) - cam.location).to_track_quat("-Z", "Y").to_euler()
         scene.render.filepath = os.path.join(out_dir, f"render_{nm}.png")

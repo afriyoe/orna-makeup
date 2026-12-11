@@ -276,6 +276,7 @@ def build(look_path: Path, run_blender: bool = False, render: bool = True, publi
 
     job = {"template_blend": BLEND[tname], "out_dir": str(out), "basename": slug, "layers": blender_layers,
            "preview_uv": str(out / "preview_uv.png"),
+           "view_side": next((L.get("side") for L in layers if L.get("side") and "_flip_of" not in L), "left"),
            "keep_brows": look.get("keep_brows", True), "render": render, "export_glb": True}
     (out / "blender_job.json").write_text(json.dumps(job, indent=1))
     report["blender"] = "skipped (run with --blender)"
