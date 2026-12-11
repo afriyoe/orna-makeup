@@ -1,0 +1,120 @@
+{
+  "name": "Sakura Petals",
+  "template": "blocky",
+  "price": 30,
+  "tags": [
+    "sakura",
+    "flower",
+    "petals",
+    "pink",
+    "kawaii",
+    "cute",
+    "soft",
+    "face"
+  ],
+  "description": "Tiny pink sakura blossoms and falling petals on the forehead, around the eyes and on the cheeks.",
+  "layers": [
+    {
+      "id": "face",
+      "name": "Sakura Petals Face",
+      "region": "face",
+      "parts": [
+        {
+          "mode": "stamp",
+          "image": "sakura_blossom.png",
+          "anchor": "forehead",
+          "size": 0.24,
+          "offset": [
+            0.0,
+            0.45
+          ],
+          "mirror": false,
+          "finish": "satin"
+        },
+        {
+          "mode": "stamp",
+          "image": "sakura_petal.png",
+          "anchor": "forehead",
+          "size": 0.1,
+          "offset": [
+            0.0,
+            0.42
+          ],
+          "mirror": false,
+          "scatter": 5,
+          "scatter_spread": 1.1,
+          "seed": 3,
+          "finish": "satin"
+        },
+        {
+          "mode": "stamp",
+          "image": "sakura_blossom.png",
+          "anchor": "temples",
+          "size": 0.2,
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "finish": "satin"
+        },
+        {
+          "mode": "stamp",
+          "image": "sakura_petal.png",
+          "anchor": "under_eye",
+          "size": 0.1,
+          "offset": [
+            0.1,
+            0.0
+          ],
+          "scatter": 3,
+          "scatter_spread": 0.7,
+          "seed": 11,
+          "rotate": -20,
+          "finish": "satin"
+        },
+        {
+          "mode": "stamp",
+          "image": "sakura_petal.png",
+          "anchor": "temples",
+          "size": 0.09,
+          "offset": [
+            0.0,
+            -0.35
+          ],
+          "scatter": 2,
+          "scatter_spread": 0.5,
+          "seed": 21,
+          "rotate": 30,
+          "finish": "satin"
+        },
+        {
+          "mode": "stamp",
+          "image": "sakura_blossom.png",
+          "anchor": "cheeks",
+          "size": 0.27,
+          "offset": [
+            0.12,
+            0.08
+          ],
+          "rotate": 15,
+          "finish": "satin"
+        },
+        {
+          "mode": "stamp",
+          "image": "sakura_petal.png",
+          "anchor": "cheeks",
+          "size": 0.11,
+          "offset": [
+            0.05,
+            0.1
+          ],
+          "scatter": 3,
+          "scatter_spread": 0.8,
+          "seed": 7,
+          "rotate": 25,
+          "finish": "satin"
+        }
+      ]
+    }
+  ]
+}
