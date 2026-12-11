@@ -1,0 +1,29 @@
+{
+  "name": "Green Wind Mark",
+  "template": "realistic",
+  "price": 30,
+  "rev": 1,
+  "tags": [
+    "wind",
+    "angin",
+    "face mark",
+    "green",
+    "anime"
+  ],
+  "layers": [
+    {
+      "id": "face1",
+      "region": "face",
+      "name": "Green Wind Mark",
+      "side": "right",
+      "mirror_pair": true,
+      "parts": [
+        {
+          "mode": "texture",
+          "image": "wind_uv.png",
+          "finish": "satin"
+        }
+      ]
+    }
+  ]
+}
