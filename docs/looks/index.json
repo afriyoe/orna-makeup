@@ -1,5 +1,27 @@
 [
  {
+  "slug": "sakura-petals",
+  "name": "Sakura Petals",
+  "template": "blocky",
+  "status": "pass",
+  "built_at": "2026-12-11T15:03:20Z",
+  "items": [
+   {
+    "name": "Sakura Petals Face",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_sakura_petals_Face01.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
   "slug": "red-flame-mark",
   "name": "Red Flame Mark",
   "template": "realistic",

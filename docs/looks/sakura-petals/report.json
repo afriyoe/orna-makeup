@@ -1,0 +1,68 @@
+{
+ "slug": "sakura-petals",
+ "name": "Sakura Petals",
+ "template": "blocky",
+ "built_at": "2026-12-11T15:03:20Z",
+ "look_issues": [
+  [
+   "info",
+   "Fewer than 3 items: fine to sell individually, but a Look/bundle needs at least 3."
+  ]
+ ],
+ "items": [
+  {
+   "name": "Sakura Petals Face",
+   "region": "face",
+   "asset_type": "FaceMakeup",
+   "decal": "TransferTexture_Face_01",
+   "textures": {
+    "ALB": "textures/sakura_petals_Face01_ALB.png",
+    "MET": "textures/sakura_petals_Face01_MET.png",
+    "RGH": "textures/sakura_petals_Face01_RGH.png",
+    "NOR": "textures/sakura_petals_Face01_NOR.png"
+   },
+   "thumb": "thumb_sakura_petals_Face01.png",
+   "status": "pass",
+   "issues": [],
+   "info": {
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGBA",
+    "coverage_px": 9063,
+    "coverage_pct_of_region": 1.4,
+    "outside_px": 0,
+    "faint_px": 0,
+    "islands": 23,
+    "min_edge_distance_px": 2.24
+   },
+   "clean": {
+    "outside_px_before": 0,
+    "faint_px_removed": 658,
+    "island_px_removed": 0,
+    "outside_px_after": 0,
+    "coverage_px": 9063
+   },
+   "notes": [],
+   "description": "Tiny pink sakura blossoms and falling petals on the forehead, around the eyes and on the cheeks.",
+   "tags": [
+    "blush",
+    "cute",
+    "kawaii",
+    "face makeup",
+    "sakura",
+    "flower",
+    "petals",
+    "pink",
+    "kawaii",
+    "cute",
+    "soft",
+    "face"
+   ],
+   "price": 30
+  }
+ ],
+ "blender": "ok",
+ "status": "pass"
+}
