@@ -1,0 +1,33 @@
+{
+  "name": "Pink Sakura Mark",
+  "template": "realistic",
+  "price": 30,
+  "rev": 1,
+  "tags": [
+    "sakura",
+    "cherry blossom",
+    "flower",
+    "face mark",
+    "pink",
+    "anime"
+  ],
+  "layers": [
+    {
+      "id": "face1",
+      "region": "face",
+      "name": "Pink Sakura Mark",
+      "side": "right",
+      "mirror_pair": true,
+      "parts": [
+        {
+          "mode": "place",
+          "image": "sakura.png",
+          "at": "side_full",
+          "side": "right",
+          "key": "none",
+          "finish": "satin"
+        }
+      ]
+    }
+  ]
+}
