@@ -12,17 +12,17 @@ Template: **realistic** · Status: **PASS**
 
 ## Item
 
-### Red Flame Mark Left  ·  `FaceMakeup`  ·  PASS
+### Red Flame Mark Right  ·  `FaceMakeup`  ·  PASS
 - Decal di Studio: `TransferTexture_Face_01`
 - Harga: 30 Robux
-- Deskripsi: Red Flame Mark Left — face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! 💄
+- Deskripsi: Red Flame Mark Right — face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! 💄
 - Tag: blush, cute, kawaii, face makeup, flame, face mark, anime, red
 - Tekstur: textures/red_flame_mark_Face01_ALB.png, textures/red_flame_mark_Face01_MET.png, textures/red_flame_mark_Face01_RGH.png, textures/red_flame_mark_Face01_NOR.png
 
-### Red Flame Mark Right  ·  `FaceMakeup`  ·  PASS
+### Red Flame Mark Left  ·  `FaceMakeup`  ·  PASS
 - Decal di Studio: `TransferTexture_Face_02`
 - Harga: 30 Robux
-- Deskripsi: Red Flame Mark Right — face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! 💄
+- Deskripsi: Red Flame Mark Left — face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! 💄
 - Tag: blush, cute, kawaii, face makeup, flame, face mark, anime, red
 - Tekstur: textures/red_flame_mark_Face02_ALB.png, textures/red_flame_mark_Face02_MET.png, textures/red_flame_mark_Face02_RGH.png, textures/red_flame_mark_Face02_NOR.png
 

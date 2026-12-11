@@ -4,17 +4,17 @@
   "name": "Red Flame Mark",
   "template": "realistic",
   "status": "pass",
-  "built_at": "2026-12-11T03:17:36Z",
+  "built_at": "2026-12-11T04:45:38Z",
   "items": [
    {
-    "name": "Red Flame Mark Left",
+    "name": "Red Flame Mark Right",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_red_flame_mark_Face01.png",
     "status": "pass"
    },
    {
-    "name": "Red Flame Mark Right",
+    "name": "Red Flame Mark Left",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_red_flame_mark_Face02.png",
@@ -33,17 +33,17 @@
   "name": "Blue Flame Mark",
   "template": "realistic",
   "status": "pass",
-  "built_at": "2026-12-11T03:15:41Z",
+  "built_at": "2026-12-11T04:43:18Z",
   "items": [
    {
-    "name": "Blue Flame Mark Left",
+    "name": "Blue Flame Mark Right",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_blue_flame_mark_Face01.png",
     "status": "pass"
    },
    {
-    "name": "Blue Flame Mark Right",
+    "name": "Blue Flame Mark Left",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_blue_flame_mark_Face02.png",

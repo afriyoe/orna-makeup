@@ -2,7 +2,7 @@
  "slug": "blue-flame-mark",
  "name": "Blue Flame Mark",
  "template": "realistic",
- "built_at": "2026-12-11T03:15:41Z",
+ "built_at": "2026-12-11T04:43:18Z",
  "look_issues": [
   [
    "info",
@@ -11,7 +11,7 @@
  ],
  "items": [
   {
-   "name": "Blue Flame Mark Left",
+   "name": "Blue Flame Mark Right",
    "region": "face",
    "asset_type": "FaceMakeup",
    "decal": "TransferTexture_Face_01",
@@ -30,24 +30,24 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 122327,
-    "coverage_pct_of_region": 16.67,
+    "coverage_px": 122533,
+    "coverage_pct_of_region": 16.7,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 3,
     "min_edge_distance_px": 2.24
    },
    "clean": {
-    "outside_px_before": 936,
-    "faint_px_removed": 5257,
+    "outside_px_before": 779,
+    "faint_px_removed": 5249,
     "island_px_removed": 7,
     "outside_px_after": 0,
-    "coverage_px": 122327
+    "coverage_px": 122533
    },
    "notes": [
-    "placed artwork at (690,485) w=519px rot=0\u00b0 key=none"
+    "placed artwork at (332,485) w=519px rot=0\u00b0 key=none"
    ],
-   "description": "Blue Flame Mark Left \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
+   "description": "Blue Flame Mark Right \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
    "tags": [
     "blush",
     "cute",
@@ -61,7 +61,7 @@
    "price": 30
   },
   {
-   "name": "Blue Flame Mark Right",
+   "name": "Blue Flame Mark Left",
    "region": "face",
    "asset_type": "FaceMakeup",
    "decal": "TransferTexture_Face_02",
@@ -80,25 +80,25 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 122326,
-    "coverage_pct_of_region": 16.67,
+    "coverage_px": 122411,
+    "coverage_pct_of_region": 16.68,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 3,
-    "min_edge_distance_px": 2.83
+    "min_edge_distance_px": 2.24
    },
    "clean": {
-    "outside_px_before": 0,
-    "faint_px_removed": 1,
+    "outside_px_before": 23,
+    "faint_px_removed": 2,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 122326
+    "coverage_px": 122411
    },
    "notes": [
-    "placed artwork at (690,485) w=519px rot=0\u00b0 key=none",
+    "placed artwork at (332,485) w=519px rot=0\u00b0 key=none",
     "mirrored copy (Left/Right pair)"
    ],
-   "description": "Blue Flame Mark Right \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
+   "description": "Blue Flame Mark Left \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
    "tags": [
     "blush",
     "cute",

@@ -12,17 +12,17 @@ Template: **realistic** · Status: **PASS**
 
 ## Item
 
-### Blue Flame Mark Left  ·  `FaceMakeup`  ·  PASS
+### Blue Flame Mark Right  ·  `FaceMakeup`  ·  PASS
 - Decal di Studio: `TransferTexture_Face_01`
 - Harga: 30 Robux
-- Deskripsi: Blue Flame Mark Left — face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! 💄
+- Deskripsi: Blue Flame Mark Right — face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! 💄
 - Tag: blush, cute, kawaii, face makeup, flame, face mark, anime, blue
 - Tekstur: textures/blue_flame_mark_Face01_ALB.png, textures/blue_flame_mark_Face01_MET.png, textures/blue_flame_mark_Face01_RGH.png, textures/blue_flame_mark_Face01_NOR.png
 
-### Blue Flame Mark Right  ·  `FaceMakeup`  ·  PASS
+### Blue Flame Mark Left  ·  `FaceMakeup`  ·  PASS
 - Decal di Studio: `TransferTexture_Face_02`
 - Harga: 30 Robux
-- Deskripsi: Blue Flame Mark Right — face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! 💄
+- Deskripsi: Blue Flame Mark Left — face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! 💄
 - Tag: blush, cute, kawaii, face makeup, flame, face mark, anime, blue
 - Tekstur: textures/blue_flame_mark_Face02_ALB.png, textures/blue_flame_mark_Face02_MET.png, textures/blue_flame_mark_Face02_RGH.png, textures/blue_flame_mark_Face02_NOR.png
 
