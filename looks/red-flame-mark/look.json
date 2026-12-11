@@ -1,0 +1,30 @@
+{
+  "name": "Red Flame Mark",
+  "template": "realistic",
+  "price": 30,
+  "tags": [
+    "flame",
+    "face mark",
+    "anime",
+    "red"
+  ],
+  "layers": [
+    {
+      "id": "face1",
+      "region": "face",
+      "name": "Red Flame Mark",
+      "side": "left",
+      "mirror_pair": true,
+      "parts": [
+        {
+          "mode": "place",
+          "image": "flame.png",
+          "at": "side_full",
+          "side": "left",
+          "key": "none",
+          "finish": "satin"
+        }
+      ]
+    }
+  ]
+}
