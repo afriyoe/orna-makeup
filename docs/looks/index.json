@@ -1,5 +1,63 @@
 [
  {
+  "slug": "red-flame-mark",
+  "name": "Red Flame Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-11T16:34:49Z",
+  "items": [
+   {
+    "name": "Red Flame Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_red_flame_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Red Flame Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_red_flame_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "blue-flame-mark",
+  "name": "Blue Flame Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-11T16:32:39Z",
+  "items": [
+   {
+    "name": "Blue Flame Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_blue_flame_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Blue Flame Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_blue_flame_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
   "slug": "pink-sakura-bloom-mark",
   "name": "Pink Sakura Bloom Mark",
   "template": "realistic",
@@ -33,64 +91,6 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_sakura_petals_Face01.png",
-    "status": "pass"
-   }
-  ],
-  "renders": [
-   "render_front.png",
-   "render_side.png",
-   "render_three_quarter.png"
-  ],
-  "glb": true
- },
- {
-  "slug": "red-flame-mark",
-  "name": "Red Flame Mark",
-  "template": "realistic",
-  "status": "pass",
-  "built_at": "2026-12-11T04:45:38Z",
-  "items": [
-   {
-    "name": "Red Flame Mark Right",
-    "region": "face",
-    "asset_type": "FaceMakeup",
-    "thumb": "thumb_red_flame_mark_Face01.png",
-    "status": "pass"
-   },
-   {
-    "name": "Red Flame Mark Left",
-    "region": "face",
-    "asset_type": "FaceMakeup",
-    "thumb": "thumb_red_flame_mark_Face02.png",
-    "status": "pass"
-   }
-  ],
-  "renders": [
-   "render_front.png",
-   "render_side.png",
-   "render_three_quarter.png"
-  ],
-  "glb": true
- },
- {
-  "slug": "blue-flame-mark",
-  "name": "Blue Flame Mark",
-  "template": "realistic",
-  "status": "pass",
-  "built_at": "2026-12-11T04:43:18Z",
-  "items": [
-   {
-    "name": "Blue Flame Mark Right",
-    "region": "face",
-    "asset_type": "FaceMakeup",
-    "thumb": "thumb_blue_flame_mark_Face01.png",
-    "status": "pass"
-   },
-   {
-    "name": "Blue Flame Mark Left",
-    "region": "face",
-    "asset_type": "FaceMakeup",
-    "thumb": "thumb_blue_flame_mark_Face02.png",
     "status": "pass"
    }
   ],
