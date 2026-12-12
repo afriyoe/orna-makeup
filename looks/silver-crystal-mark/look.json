@@ -1,0 +1,30 @@
+{
+  "name": "Silver Crystal Diamond Mark",
+  "template": "realistic",
+  "price": 30,
+  "rev": 1,
+  "tags": [
+    "silver",
+    "perak",
+    "diamond",
+    "crystal",
+    "sparkle",
+    "face mark"
+  ],
+  "layers": [
+    {
+      "id": "face1",
+      "region": "face",
+      "name": "Silver Crystal Diamond Mark",
+      "side": "right",
+      "mirror_pair": true,
+      "parts": [
+        {
+          "mode": "texture",
+          "image": "silver_uv.png",
+          "finish": "metallic"
+        }
+      ]
+    }
+  ]
+}

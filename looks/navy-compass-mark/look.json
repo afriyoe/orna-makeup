@@ -1,0 +1,31 @@
+{
+  "name": "Navy Compass Star Mark",
+  "template": "realistic",
+  "price": 30,
+  "rev": 1,
+  "tags": [
+    "compass",
+    "kompas",
+    "navy",
+    "biru tua",
+    "nautical",
+    "stars",
+    "face mark"
+  ],
+  "layers": [
+    {
+      "id": "face1",
+      "region": "face",
+      "name": "Navy Compass Star Mark",
+      "side": "right",
+      "mirror_pair": true,
+      "parts": [
+        {
+          "mode": "texture",
+          "image": "navy_uv.png",
+          "finish": "satin"
+        }
+      ]
+    }
+  ]
+}

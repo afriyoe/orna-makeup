@@ -1,0 +1,30 @@
+{
+  "name": "Chocolate Drip Heart Mark",
+  "template": "realistic",
+  "price": 30,
+  "rev": 1,
+  "tags": [
+    "chocolate",
+    "cokelat",
+    "drip",
+    "heart",
+    "cute",
+    "face mark"
+  ],
+  "layers": [
+    {
+      "id": "face1",
+      "region": "face",
+      "name": "Chocolate Drip Heart Mark",
+      "side": "right",
+      "mirror_pair": true,
+      "parts": [
+        {
+          "mode": "texture",
+          "image": "choco_uv.png",
+          "finish": "gloss"
+        }
+      ]
+    }
+  ]
+}
