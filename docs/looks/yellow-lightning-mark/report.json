@@ -1,0 +1,118 @@
+{
+ "slug": "yellow-lightning-mark",
+ "name": "Yellow Lightning Mark",
+ "template": "realistic",
+ "built_at": "2026-12-12T01:46:24Z",
+ "look_issues": [
+  [
+   "info",
+   "Fewer than 3 items: fine to sell individually, but a Look/bundle needs at least 3."
+  ]
+ ],
+ "items": [
+  {
+   "name": "Yellow Lightning Mark Right",
+   "region": "face",
+   "asset_type": "FaceMakeup",
+   "decal": "TransferTexture_Face_01",
+   "textures": {
+    "ALB": "textures/yellow_lightning_mark_Face01_ALB.png",
+    "MET": "textures/yellow_lightning_mark_Face01_MET.png",
+    "RGH": "textures/yellow_lightning_mark_Face01_RGH.png",
+    "NOR": "textures/yellow_lightning_mark_Face01_NOR.png"
+   },
+   "thumb": "thumb_yellow_lightning_mark_Face01.png",
+   "status": "pass",
+   "issues": [],
+   "info": {
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGBA",
+    "coverage_px": 27243,
+    "coverage_pct_of_region": 3.71,
+    "outside_px": 0,
+    "faint_px": 0,
+    "islands": 14,
+    "min_edge_distance_px": 4.47
+   },
+   "clean": {
+    "outside_px_before": 0,
+    "faint_px_removed": 416,
+    "island_px_removed": 4,
+    "outside_px_after": 0,
+    "coverage_px": 27243
+   },
+   "notes": [],
+   "description": "Yellow Lightning Mark Right \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
+   "tags": [
+    "blush",
+    "cute",
+    "kawaii",
+    "face makeup",
+    "lightning",
+    "petir",
+    "thunder",
+    "face mark",
+    "yellow",
+    "anime"
+   ],
+   "price": 30
+  },
+  {
+   "name": "Yellow Lightning Mark Left",
+   "region": "face",
+   "asset_type": "FaceMakeup",
+   "decal": "TransferTexture_Face_02",
+   "textures": {
+    "ALB": "textures/yellow_lightning_mark_Face02_ALB.png",
+    "MET": "textures/yellow_lightning_mark_Face02_MET.png",
+    "RGH": "textures/yellow_lightning_mark_Face02_RGH.png",
+    "NOR": "textures/yellow_lightning_mark_Face02_NOR.png"
+   },
+   "thumb": "thumb_yellow_lightning_mark_Face02.png",
+   "status": "pass",
+   "issues": [],
+   "info": {
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGBA",
+    "coverage_px": 27243,
+    "coverage_pct_of_region": 3.71,
+    "outside_px": 0,
+    "faint_px": 0,
+    "islands": 14,
+    "min_edge_distance_px": 3.16
+   },
+   "clean": {
+    "outside_px_before": 0,
+    "faint_px_removed": 0,
+    "island_px_removed": 0,
+    "outside_px_after": 0,
+    "coverage_px": 27243
+   },
+   "notes": [
+    "mirrored copy (Left/Right pair)"
+   ],
+   "description": "Yellow Lightning Mark Left \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
+   "tags": [
+    "blush",
+    "cute",
+    "kawaii",
+    "face makeup",
+    "lightning",
+    "petir",
+    "thunder",
+    "face mark",
+    "yellow",
+    "anime"
+   ],
+   "price": 30
+  }
+ ],
+ "blender": "ok",
+ "status": "pass"
+}
