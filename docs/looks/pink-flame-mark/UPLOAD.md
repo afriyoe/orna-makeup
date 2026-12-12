@@ -12,18 +12,18 @@ Template: **realistic** · Status: **PASS**
 
 ## Item
 
-### Pink Flame Mark Left  ·  `FaceMakeup`  ·  PASS
+### Pink Flame Mark Right  ·  `FaceMakeup`  ·  PASS
 - Decal di Studio: `TransferTexture_Face_01`
 - Harga: 30 Robux
-- Deskripsi: Pink Flame Mark Left — face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! 💄
-- Tag: blush, cute, kawaii, face makeup, flame, face mark, anime, pink
+- Deskripsi: Pink Flame Mark Right — face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! 💄
+- Tag: blush, cute, kawaii, face makeup, pink, flame, api, face mark, anime
 - Tekstur: textures/pink_flame_mark_Face01_ALB.png, textures/pink_flame_mark_Face01_MET.png, textures/pink_flame_mark_Face01_RGH.png, textures/pink_flame_mark_Face01_NOR.png
 
-### Pink Flame Mark Right  ·  `FaceMakeup`  ·  PASS
+### Pink Flame Mark Left  ·  `FaceMakeup`  ·  PASS
 - Decal di Studio: `TransferTexture_Face_02`
 - Harga: 30 Robux
-- Deskripsi: Pink Flame Mark Right — face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! 💄
-- Tag: blush, cute, kawaii, face makeup, flame, face mark, anime, pink
+- Deskripsi: Pink Flame Mark Left — face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! 💄
+- Tag: blush, cute, kawaii, face makeup, pink, flame, api, face mark, anime
 - Tekstur: textures/pink_flame_mark_Face02_ALB.png, textures/pink_flame_mark_Face02_MET.png, textures/pink_flame_mark_Face02_RGH.png, textures/pink_flame_mark_Face02_NOR.png
 
 ## Catatan look

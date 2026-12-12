@@ -1,0 +1,119 @@
+{
+ "slug": "shadow-black-flame-mark",
+ "name": "Shadow Black Flame Mark",
+ "template": "realistic",
+ "built_at": "2026-12-12T13:18:43Z",
+ "look_issues": [
+  [
+   "info",
+   "Fewer than 3 items: fine to sell individually, but a Look/bundle needs at least 3."
+  ]
+ ],
+ "items": [
+  {
+   "name": "Shadow Black Flame Mark Right",
+   "region": "face",
+   "asset_type": "FaceMakeup",
+   "decal": "TransferTexture_Face_01",
+   "textures": {
+    "ALB": "textures/shadow_black_flame_mark_Face01_ALB.png",
+    "MET": "textures/shadow_black_flame_mark_Face01_MET.png",
+    "RGH": "textures/shadow_black_flame_mark_Face01_RGH.png",
+    "NOR": "textures/shadow_black_flame_mark_Face01_NOR.png"
+   },
+   "thumb": "thumb_shadow_black_flame_mark_Face01.png",
+   "status": "pass",
+   "issues": [],
+   "info": {
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGBA",
+    "coverage_px": 61135,
+    "coverage_pct_of_region": 8.33,
+    "outside_px": 0,
+    "faint_px": 0,
+    "islands": 16,
+    "min_edge_distance_px": 10.3
+   },
+   "clean": {
+    "outside_px_before": 0,
+    "faint_px_removed": 5896,
+    "island_px_removed": 11,
+    "outside_px_after": 0,
+    "coverage_px": 61135
+   },
+   "notes": [
+    "placed artwork at (332,485) w=519px rot=0\u00b0 key=none"
+   ],
+   "description": "Shadow Black Flame Mark Right \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
+   "tags": [
+    "blush",
+    "cute",
+    "kawaii",
+    "face makeup",
+    "shadow",
+    "flame",
+    "api",
+    "face mark",
+    "anime"
+   ],
+   "price": 30
+  },
+  {
+   "name": "Shadow Black Flame Mark Left",
+   "region": "face",
+   "asset_type": "FaceMakeup",
+   "decal": "TransferTexture_Face_02",
+   "textures": {
+    "ALB": "textures/shadow_black_flame_mark_Face02_ALB.png",
+    "MET": "textures/shadow_black_flame_mark_Face02_MET.png",
+    "RGH": "textures/shadow_black_flame_mark_Face02_RGH.png",
+    "NOR": "textures/shadow_black_flame_mark_Face02_NOR.png"
+   },
+   "thumb": "thumb_shadow_black_flame_mark_Face02.png",
+   "status": "pass",
+   "issues": [],
+   "info": {
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGBA",
+    "coverage_px": 61135,
+    "coverage_pct_of_region": 8.33,
+    "outside_px": 0,
+    "faint_px": 0,
+    "islands": 16,
+    "min_edge_distance_px": 9.85
+   },
+   "clean": {
+    "outside_px_before": 0,
+    "faint_px_removed": 0,
+    "island_px_removed": 0,
+    "outside_px_after": 0,
+    "coverage_px": 61135
+   },
+   "notes": [
+    "placed artwork at (332,485) w=519px rot=0\u00b0 key=none",
+    "mirrored copy (Left/Right pair)"
+   ],
+   "description": "Shadow Black Flame Mark Left \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
+   "tags": [
+    "blush",
+    "cute",
+    "kawaii",
+    "face makeup",
+    "shadow",
+    "flame",
+    "api",
+    "face mark",
+    "anime"
+   ],
+   "price": 30
+  }
+ ],
+ "blender": "ok",
+ "status": "pass"
+}

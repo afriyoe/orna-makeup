@@ -2,7 +2,7 @@
  "slug": "pink-flame-mark",
  "name": "Pink Flame Mark",
  "template": "realistic",
- "built_at": "2026-12-10T18:16:54Z",
+ "built_at": "2026-12-12T13:15:03Z",
  "look_issues": [
   [
    "info",
@@ -11,7 +11,7 @@
  ],
  "items": [
   {
-   "name": "Pink Flame Mark Left",
+   "name": "Pink Flame Mark Right",
    "region": "face",
    "asset_type": "FaceMakeup",
    "decal": "TransferTexture_Face_01",
@@ -30,38 +30,39 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 122649,
-    "coverage_pct_of_region": 16.71,
+    "coverage_px": 61135,
+    "coverage_pct_of_region": 8.33,
     "outside_px": 0,
     "faint_px": 0,
-    "islands": 3,
-    "min_edge_distance_px": 2.24
+    "islands": 16,
+    "min_edge_distance_px": 10.3
    },
    "clean": {
-    "outside_px_before": 970,
-    "faint_px_removed": 5218,
-    "island_px_removed": 1,
+    "outside_px_before": 0,
+    "faint_px_removed": 5896,
+    "island_px_removed": 11,
     "outside_px_after": 0,
-    "coverage_px": 122649
+    "coverage_px": 61135
    },
    "notes": [
-    "placed artwork at (690,485) w=520px rot=0\u00b0 key=black"
+    "placed artwork at (332,485) w=519px rot=0\u00b0 key=none"
    ],
-   "description": "Pink Flame Mark Left \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
+   "description": "Pink Flame Mark Right \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
    "tags": [
     "blush",
     "cute",
     "kawaii",
     "face makeup",
+    "pink",
     "flame",
+    "api",
     "face mark",
-    "anime",
-    "pink"
+    "anime"
    ],
    "price": 30
   },
   {
-   "name": "Pink Flame Mark Right",
+   "name": "Pink Flame Mark Left",
    "region": "face",
    "asset_type": "FaceMakeup",
    "decal": "TransferTexture_Face_02",
@@ -80,34 +81,35 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 122649,
-    "coverage_pct_of_region": 16.71,
+    "coverage_px": 61135,
+    "coverage_pct_of_region": 8.33,
     "outside_px": 0,
     "faint_px": 0,
-    "islands": 3,
-    "min_edge_distance_px": 2.83
+    "islands": 16,
+    "min_edge_distance_px": 9.85
    },
    "clean": {
     "outside_px_before": 0,
     "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 122649
+    "coverage_px": 61135
    },
    "notes": [
-    "placed artwork at (690,485) w=520px rot=0\u00b0 key=black",
+    "placed artwork at (332,485) w=519px rot=0\u00b0 key=none",
     "mirrored copy (Left/Right pair)"
    ],
-   "description": "Pink Flame Mark Right \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
+   "description": "Pink Flame Mark Left \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
    "tags": [
     "blush",
     "cute",
     "kawaii",
     "face makeup",
+    "pink",
     "flame",
+    "api",
     "face mark",
-    "anime",
-    "pink"
+    "anime"
    ],
    "price": 30
   }
