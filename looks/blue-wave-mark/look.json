@@ -1,0 +1,30 @@
+{
+  "name": "Blue Wave Mark",
+  "template": "realistic",
+  "price": 30,
+  "rev": 1,
+  "tags": [
+    "wave",
+    "ombak",
+    "ocean",
+    "face mark",
+    "blue",
+    "anime"
+  ],
+  "layers": [
+    {
+      "id": "face1",
+      "region": "face",
+      "name": "Blue Wave Mark",
+      "side": "right",
+      "mirror_pair": true,
+      "parts": [
+        {
+          "mode": "texture",
+          "image": "wave_uv.png",
+          "finish": "satin"
+        }
+      ]
+    }
+  ]
+}
