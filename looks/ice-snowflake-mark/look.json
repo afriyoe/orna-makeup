@@ -1,0 +1,29 @@
+{
+  "name": "Ice Snowflake Mark",
+  "template": "realistic",
+  "price": 30,
+  "rev": 1,
+  "tags": [
+    "snowflake",
+    "salju",
+    "ice",
+    "winter",
+    "face mark"
+  ],
+  "layers": [
+    {
+      "id": "face1",
+      "region": "face",
+      "name": "Ice Snowflake Mark",
+      "side": "left",
+      "mirror_pair": true,
+      "parts": [
+        {
+          "mode": "texture",
+          "image": "motif_uv.png",
+          "finish": "satin"
+        }
+      ]
+    }
+  ]
+}

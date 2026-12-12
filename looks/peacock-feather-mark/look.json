@@ -1,0 +1,29 @@
+{
+  "name": "Peacock Feather Mark",
+  "template": "realistic",
+  "price": 30,
+  "rev": 1,
+  "tags": [
+    "feather",
+    "bulu merak",
+    "peacock",
+    "teal",
+    "face mark"
+  ],
+  "layers": [
+    {
+      "id": "face1",
+      "region": "face",
+      "name": "Peacock Feather Mark",
+      "side": "left",
+      "mirror_pair": true,
+      "parts": [
+        {
+          "mode": "texture",
+          "image": "motif_uv.png",
+          "finish": "satin"
+        }
+      ]
+    }
+  ]
+}
