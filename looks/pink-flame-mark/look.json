@@ -3,32 +3,30 @@
   "template": "realistic",
   "price": 30,
   "tags": [
+    "pink",
     "flame",
+    "api",
     "face mark",
-    "anime",
-    "pink"
+    "anime"
   ],
   "layers": [
     {
       "id": "face1",
       "region": "face",
       "name": "Pink Flame Mark",
-      "side": "left",
+      "side": "right",
       "mirror_pair": true,
       "parts": [
         {
           "mode": "place",
           "image": "flame.png",
-          "x": 690,
-          "y": 485,
-          "width": 520,
-          "rotate": 0,
-          "key": "black",
-          "finish": "satin",
-          "clear_eyes": 10
+          "at": "side_full",
+          "side": "right",
+          "key": "none",
+          "finish": "satin"
         }
       ]
     }
   ],
-  "rev": 2
+  "rev": 1
 }

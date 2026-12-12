@@ -1,0 +1,32 @@
+{
+  "name": "Gold Flame Mark",
+  "template": "realistic",
+  "price": 30,
+  "tags": [
+    "gold",
+    "flame",
+    "api",
+    "face mark",
+    "anime"
+  ],
+  "layers": [
+    {
+      "id": "face1",
+      "region": "face",
+      "name": "Gold Flame Mark",
+      "side": "right",
+      "mirror_pair": true,
+      "parts": [
+        {
+          "mode": "place",
+          "image": "flame.png",
+          "at": "side_full",
+          "side": "right",
+          "key": "none",
+          "finish": "metallic"
+        }
+      ]
+    }
+  ],
+  "rev": 1
+}
