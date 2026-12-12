@@ -1,0 +1,30 @@
+{
+  "name": "Yellow Lightning Mark",
+  "template": "realistic",
+  "price": 30,
+  "rev": 1,
+  "tags": [
+    "lightning",
+    "petir",
+    "thunder",
+    "face mark",
+    "yellow",
+    "anime"
+  ],
+  "layers": [
+    {
+      "id": "face1",
+      "region": "face",
+      "name": "Yellow Lightning Mark",
+      "side": "right",
+      "mirror_pair": true,
+      "parts": [
+        {
+          "mode": "texture",
+          "image": "bolt_uv.png",
+          "finish": "satin"
+        }
+      ]
+    }
+  ]
+}
