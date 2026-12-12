@@ -1,5 +1,34 @@
 [
  {
+  "slug": "purple-moon-star-mark",
+  "name": "Purple Moon Star Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-12T06:39:53Z",
+  "items": [
+   {
+    "name": "Purple Moon Star Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_purple_moon_star_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Purple Moon Star Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_purple_moon_star_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
   "slug": "yellow-lightning-mark",
   "name": "Yellow Lightning Mark",
   "template": "realistic",
