@@ -1,0 +1,30 @@
+{
+  "name": "Orange Maple Leaf Mark",
+  "template": "realistic",
+  "price": 30,
+  "rev": 1,
+  "tags": [
+    "maple",
+    "daun",
+    "autumn",
+    "musim gugur",
+    "face mark",
+    "orange"
+  ],
+  "layers": [
+    {
+      "id": "face1",
+      "region": "face",
+      "name": "Orange Maple Leaf Mark",
+      "side": "right",
+      "mirror_pair": true,
+      "parts": [
+        {
+          "mode": "texture",
+          "image": "maple_uv.png",
+          "finish": "satin"
+        }
+      ]
+    }
+  ]
+}
