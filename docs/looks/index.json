@@ -1,5 +1,237 @@
 [
  {
+  "slug": "yellow-daisy-mark",
+  "name": "Yellow Daisy Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-12T20:14:33Z",
+  "items": [
+   {
+    "name": "Yellow Daisy Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_yellow_daisy_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Yellow Daisy Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_yellow_daisy_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "red-love-heart-mark",
+  "name": "Red Love Heart Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-12T20:12:04Z",
+  "items": [
+   {
+    "name": "Red Love Heart Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_red_love_heart_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Red Love Heart Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_red_love_heart_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "rainbow-music-note-mark",
+  "name": "Rainbow Music Note Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-12T20:09:35Z",
+  "items": [
+   {
+    "name": "Rainbow Music Note Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_rainbow_music_note_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Rainbow Music Note Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_rainbow_music_note_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "purple-butterfly-mark",
+  "name": "Purple Butterfly Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-12T20:07:09Z",
+  "items": [
+   {
+    "name": "Purple Butterfly Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_purple_butterfly_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Purple Butterfly Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_purple_butterfly_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "peacock-feather-mark",
+  "name": "Peacock Feather Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-12T20:04:41Z",
+  "items": [
+   {
+    "name": "Peacock Feather Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_peacock_feather_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Peacock Feather Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_peacock_feather_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "ice-snowflake-mark",
+  "name": "Ice Snowflake Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-12T20:02:12Z",
+  "items": [
+   {
+    "name": "Ice Snowflake Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_ice_snowflake_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Ice Snowflake Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_ice_snowflake_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "black-tribal-mark",
+  "name": "Black Tribal Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-12T19:59:43Z",
+  "items": [
+   {
+    "name": "Black Tribal Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_black_tribal_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Black Tribal Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_black_tribal_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "aqua-bubble-mark",
+  "name": "Aqua Bubble Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-12T19:57:13Z",
+  "items": [
+   {
+    "name": "Aqua Bubble Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_aqua_bubble_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Aqua Bubble Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_aqua_bubble_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
   "slug": "silver-flame-mark",
   "name": "Silver Flame Mark",
   "template": "realistic",
