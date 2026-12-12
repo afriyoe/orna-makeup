@@ -23,10 +23,10 @@
           "at": "side_full",
           "side": "right",
           "key": "none",
-          "finish": "metallic"
+          "finish": "satin"
         }
       ]
     }
   ],
-  "rev": 1
+  "rev": 2
 }
