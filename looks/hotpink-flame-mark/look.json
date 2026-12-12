@@ -1,0 +1,33 @@
+{
+  "name": "Hot Pink Flame Mark",
+  "template": "realistic",
+  "price": 30,
+  "tags": [
+    "hotpink",
+    "pink",
+    "flame",
+    "api",
+    "face mark",
+    "anime"
+  ],
+  "layers": [
+    {
+      "id": "face1",
+      "region": "face",
+      "name": "Hot Pink Flame Mark",
+      "side": "right",
+      "mirror_pair": true,
+      "parts": [
+        {
+          "mode": "place",
+          "image": "flame.png",
+          "at": "side_full",
+          "side": "right",
+          "key": "none",
+          "finish": "satin"
+        }
+      ]
+    }
+  ],
+  "rev": 1
+}
