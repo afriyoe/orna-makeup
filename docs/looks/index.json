@@ -1,5 +1,208 @@
 [
  {
+  "slug": "teal-flame-mark",
+  "name": "Teal Flame Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-12T13:22:25Z",
+  "items": [
+   {
+    "name": "Teal Flame Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_teal_flame_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Teal Flame Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_teal_flame_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "silver-flame-mark",
+  "name": "Silver Flame Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-12T13:20:34Z",
+  "items": [
+   {
+    "name": "Silver Flame Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_silver_flame_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Silver Flame Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_silver_flame_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "shadow-black-flame-mark",
+  "name": "Shadow Black Flame Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-12T13:18:43Z",
+  "items": [
+   {
+    "name": "Shadow Black Flame Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_shadow_black_flame_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Shadow Black Flame Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_shadow_black_flame_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "purple-flame-mark",
+  "name": "Purple Flame Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-12T13:16:53Z",
+  "items": [
+   {
+    "name": "Purple Flame Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_purple_flame_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Purple Flame Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_purple_flame_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "orange-flame-mark",
+  "name": "Orange Flame Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-12T13:13:12Z",
+  "items": [
+   {
+    "name": "Orange Flame Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_orange_flame_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Orange Flame Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_orange_flame_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "green-flame-mark",
+  "name": "Green Flame Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-12T13:11:22Z",
+  "items": [
+   {
+    "name": "Green Flame Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_green_flame_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Green Flame Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_green_flame_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "gold-flame-mark",
+  "name": "Gold Flame Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-12T13:09:30Z",
+  "items": [
+   {
+    "name": "Gold Flame Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_gold_flame_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Gold Flame Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_gold_flame_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
   "slug": "pink-flame-mark",
   "name": "Pink Flame Mark",
   "template": "realistic",

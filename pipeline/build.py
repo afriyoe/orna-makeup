@@ -371,6 +371,15 @@ def publish_to_docs(out: Path, report: dict):
     idx.insert(0, {"slug": report["slug"], "name": report["name"], "template": report["template"], "status": report["status"],
                    "built_at": report["built_at"], "items": [{k: it[k] for k in ("name", "region", "asset_type", "thumb", "status")} for it in report["items"]],
                    "renders": sorted(p.name for p in dst.glob("render_*.png")), "glb": (dst / "preview.glb").exists()})
+    # self-heal: re-add any published look folder that is missing from the index (e.g. after concurrent CI runs)
+    have = {e["slug"] for e in idx}
+    for d in sorted((ROOT / "docs" / "looks").iterdir()):
+        rp = d / "report.json"
+        if d.is_dir() and d.name not in have and rp.exists():
+            r = json.loads(rp.read_text())
+            idx.append({"slug": r["slug"], "name": r["name"], "template": r["template"], "status": r["status"],
+                        "built_at": r["built_at"], "items": [{k: it[k] for k in ("name", "region", "asset_type", "thumb", "status")} for it in r["items"]],
+                        "renders": sorted(x.name for x in d.glob("render_*.png")), "glb": (d / "preview.glb").exists()})
     idx_path.write_text(json.dumps(idx, indent=1))
 
 
