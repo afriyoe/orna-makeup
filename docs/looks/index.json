@@ -1,5 +1,121 @@
 [
  {
+  "slug": "silver-crystal-diamond-mark",
+  "name": "Silver Crystal Diamond Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-12T12:54:29Z",
+  "items": [
+   {
+    "name": "Silver Crystal Diamond Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_silver_crystal_diamond_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Silver Crystal Diamond Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_silver_crystal_diamond_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "navy-compass-star-mark",
+  "name": "Navy Compass Star Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-12T12:53:19Z",
+  "items": [
+   {
+    "name": "Navy Compass Star Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_navy_compass_star_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Navy Compass Star Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_navy_compass_star_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "gold-royal-filigree-mark",
+  "name": "Gold Royal Filigree Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-12T12:52:10Z",
+  "items": [
+   {
+    "name": "Gold Royal Filigree Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_gold_royal_filigree_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Gold Royal Filigree Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_gold_royal_filigree_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "chocolate-drip-heart-mark",
+  "name": "Chocolate Drip Heart Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-12T12:51:01Z",
+  "items": [
+   {
+    "name": "Chocolate Drip Heart Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_chocolate_drip_heart_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Chocolate Drip Heart Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_chocolate_drip_heart_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
   "slug": "orange-maple-leaf-mark",
   "name": "Orange Maple Leaf Mark",
   "template": "realistic",
