@@ -11,14 +11,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_shiny_gold_flame_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Shiny Gold Flame Mark Right",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_shiny_gold_flame_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -40,14 +42,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_neon_pink_flame_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Neon Pink Flame Mark Right",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_neon_pink_flame_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -69,14 +73,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_neon_green_flame_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Neon Green Flame Mark Right",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_neon_green_flame_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -98,14 +104,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_neon_blue_flame_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Neon Blue Flame Mark Right",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_neon_blue_flame_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -127,14 +135,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_chrome_silver_flame_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Chrome Silver Flame Mark Right",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_chrome_silver_flame_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -156,14 +166,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_rose_gold_flame_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Rose Gold Flame Mark Right",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_rose_gold_flame_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -185,14 +197,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_sky_blue_flame_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Sky Blue Flame Mark Right",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_sky_blue_flame_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -214,14 +228,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_red_cherry_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Red Cherry Mark Right",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_red_cherry_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -243,14 +259,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_rainbow_flame_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Rainbow Flame Mark Right",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_rainbow_flame_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -272,14 +290,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_pink_paw_print_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Pink Paw Print Mark Right",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_pink_paw_print_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -301,14 +321,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_pastel_candy_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Pastel Candy Mark Right",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_pastel_candy_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -330,14 +352,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_orange_sun_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Orange Sun Mark Right",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_orange_sun_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -359,14 +383,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_mint_flame_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Mint Flame Mark Right",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_mint_flame_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -388,14 +414,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_mint_cloud_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Mint Cloud Mark Right",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_mint_cloud_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -417,14 +445,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_lime_flame_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Lime Flame Mark Right",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_lime_flame_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -446,14 +476,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_lavender_flame_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Lavender Flame Mark Right",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_lavender_flame_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -475,14 +507,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_ice_white_flame_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Ice White Flame Mark Right",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_ice_white_flame_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -504,14 +538,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_green_clover_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Green Clover Mark Right",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_green_clover_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -533,14 +569,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_cute_skull_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Cute Skull Mark Right",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_cute_skull_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -562,14 +600,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_crimson_flame_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Crimson Flame Mark Right",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_crimson_flame_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -591,14 +631,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_coral_flame_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Coral Flame Mark Right",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_coral_flame_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -620,14 +662,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_blue_raindrop_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Blue Raindrop Mark Right",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_blue_raindrop_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -649,14 +693,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_yellow_daisy_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Yellow Daisy Mark Right",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_yellow_daisy_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -678,14 +724,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_red_love_heart_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Red Love Heart Mark Right",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_red_love_heart_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -707,14 +755,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_rainbow_music_note_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Rainbow Music Note Mark Right",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_rainbow_music_note_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -736,14 +786,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_purple_butterfly_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Purple Butterfly Mark Right",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_purple_butterfly_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -765,14 +817,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_peacock_feather_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Peacock Feather Mark Right",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_peacock_feather_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -794,14 +848,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_ice_snowflake_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Ice Snowflake Mark Right",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_ice_snowflake_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -823,14 +879,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_black_tribal_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Black Tribal Mark Right",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_black_tribal_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -852,14 +910,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_aqua_bubble_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Aqua Bubble Mark Right",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_aqua_bubble_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -881,14 +941,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_silver_flame_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Silver Flame Mark Left",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_silver_flame_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -910,14 +972,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_teal_flame_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Teal Flame Mark Left",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_teal_flame_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -939,14 +1003,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_shadow_black_flame_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Shadow Black Flame Mark Left",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_shadow_black_flame_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -968,14 +1034,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_purple_flame_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Purple Flame Mark Left",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_purple_flame_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -997,14 +1065,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_orange_flame_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Orange Flame Mark Left",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_orange_flame_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -1026,14 +1096,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_green_flame_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Green Flame Mark Left",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_green_flame_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -1055,14 +1127,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_gold_flame_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Gold Flame Mark Left",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_gold_flame_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -1084,14 +1158,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_pink_flame_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    },
    {
     "name": "Pink Flame Mark Right",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_pink_flame_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    }
   ],
   "renders": [
@@ -1113,14 +1189,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_hot_pink_flame_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Hot Pink Flame Mark Left",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_hot_pink_flame_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -1142,14 +1220,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_silver_crystal_diamond_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Silver Crystal Diamond Mark Left",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_silver_crystal_diamond_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -1171,14 +1251,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_navy_compass_star_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Navy Compass Star Mark Left",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_navy_compass_star_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -1200,14 +1282,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_gold_royal_filigree_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Gold Royal Filigree Mark Left",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_gold_royal_filigree_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -1229,14 +1313,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_chocolate_drip_heart_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Chocolate Drip Heart Mark Left",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_chocolate_drip_heart_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -1258,14 +1344,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_orange_maple_leaf_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Orange Maple Leaf Mark Left",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_orange_maple_leaf_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -1287,14 +1375,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_purple_moon_star_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Purple Moon Star Mark Left",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_purple_moon_star_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -1316,14 +1406,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_yellow_lightning_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Yellow Lightning Mark Left",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_yellow_lightning_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -1345,14 +1437,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_blue_wave_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Blue Wave Mark Left",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_blue_wave_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -1374,14 +1468,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_green_wind_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Green Wind Mark Left",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_green_wind_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -1403,14 +1499,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_pink_sakura_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Pink Sakura Mark Left",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_pink_sakura_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -1432,14 +1530,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_red_flame_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Red Flame Mark Left",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_red_flame_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -1461,14 +1561,16 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_blue_flame_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Blue Flame Mark Left",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_blue_flame_mark_Face02.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
    }
   ],
   "renders": [
@@ -1490,7 +1592,8 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_pink_sakura_bloom_mark_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    }
   ],
   "renders": [
@@ -1512,7 +1615,8 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_sakura_petals_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    }
   ],
   "renders": [
@@ -1534,21 +1638,24 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_strawberry_kawaii_berry_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Strawberry Kawaii Eyes Berry",
     "region": "eyes",
     "asset_type": "EyeMakeup",
     "thumb": "thumb_strawberry_kawaii_berry_Eyes01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Eyes_01"
    },
    {
     "name": "Strawberry Kawaii Gloss Berry",
     "region": "lips",
     "asset_type": "LipMakeup",
     "thumb": "thumb_strawberry_kawaii_berry_Lips01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Lips_01"
    }
   ],
   "renders": [
@@ -1570,21 +1677,24 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_strawberry_kawaii_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Strawberry Kawaii Eyes",
     "region": "eyes",
     "asset_type": "EyeMakeup",
     "thumb": "thumb_strawberry_kawaii_Eyes01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Eyes_01"
    },
    {
     "name": "Strawberry Kawaii Gloss",
     "region": "lips",
     "asset_type": "LipMakeup",
     "thumb": "thumb_strawberry_kawaii_Lips01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Lips_01"
    }
   ],
   "renders": [
@@ -1606,7 +1716,8 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_silver_fire_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    }
   ],
   "renders": [
@@ -1628,21 +1739,24 @@
     "region": "eyes",
     "asset_type": "EyeMakeup",
     "thumb": "thumb_midnight_glam_Eyes01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Eyes_01"
    },
    {
     "name": "Midnight Glam Red Lips",
     "region": "lips",
     "asset_type": "LipMakeup",
     "thumb": "thumb_midnight_glam_Lips01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Lips_01"
    },
    {
     "name": "Midnight Glam Blush",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_midnight_glam_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    }
   ],
   "renders": [
@@ -1664,7 +1778,8 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_face_painting_water_pinky_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    }
   ],
   "renders": [
@@ -1686,21 +1801,24 @@
     "region": "eyes",
     "asset_type": "EyeMakeup",
     "thumb": "thumb_emo_heart_Eyes01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Eyes_01"
    },
    {
     "name": "Emo Heart Tear Hearts",
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_emo_heart_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Emo Heart Black Lips",
     "region": "lips",
     "asset_type": "LipMakeup",
     "thumb": "thumb_emo_heart_Lips01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Lips_01"
    }
   ],
   "renders": [
@@ -1722,21 +1840,24 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_douyin_doll_lilac_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Douyin Doll Eyes Lilac",
     "region": "eyes",
     "asset_type": "EyeMakeup",
     "thumb": "thumb_douyin_doll_lilac_Eyes01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Eyes_01"
    },
    {
     "name": "Douyin Doll Gradient Lips Lilac",
     "region": "lips",
     "asset_type": "LipMakeup",
     "thumb": "thumb_douyin_doll_lilac_Lips01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Lips_01"
    }
   ],
   "renders": [
@@ -1758,21 +1879,24 @@
     "region": "face",
     "asset_type": "FaceMakeup",
     "thumb": "thumb_douyin_doll_Face01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
    },
    {
     "name": "Douyin Doll Eyes",
     "region": "eyes",
     "asset_type": "EyeMakeup",
     "thumb": "thumb_douyin_doll_Eyes01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Eyes_01"
    },
    {
     "name": "Douyin Doll Gradient Lips",
     "region": "lips",
     "asset_type": "LipMakeup",
     "thumb": "thumb_douyin_doll_Lips01.png",
-    "status": "pass"
+    "status": "pass",
+    "decal": "TransferTexture_Lips_01"
    }
   ],
   "renders": [

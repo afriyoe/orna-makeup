@@ -547,9 +547,12 @@ async function loadLooks(force){
 }
 let DIRECT={};
 const relUrl = (slug,f) => (DIRECT[slug]||[]).includes(f) ? `downloads/${slug}/${f}` : `https://github.com/${S.owner}/${S.repo}/releases/download/look-${slug}/${f}`;
-const sides = L => ['Left','Right'].filter(sd => (L.items||[]).some(it => (it.name||'').endsWith(' '+sd)));
+const itemLabel = it => { const w=(it.name||'').split(' ').pop(); if(w==='Left'||w==='Right') return w;
+  return it.decal ? it.decal.replace('TransferTexture_','').replace('_','') : null; };
+const sides = L => (L.items||[]).length>1 ? (L.items||[]).map(itemLabel).filter(Boolean) : [];
+const labelTxt = {Left:'Kiri', Right:'Kanan'};
 const fbxBtns = (slug, L, cls) => { const sd = sides(L);
-  return sd.length ? sd.map(x=>`<a class="btn ${cls}" href="${relUrl(slug, slug+'_'+x+'.fbx')}">⬇ FBX ${x==='Left'?'Kiri':'Kanan'}</a>`).join('')
+  return sd.length ? sd.map(x=>`<a class="btn ${cls}" href="${relUrl(slug, slug+'_'+x+'.fbx')}">⬇ FBX ${labelTxt[x]||x}</a>`).join('')
                    : `<a class="btn ${cls}" href="${relUrl(slug, slug+'.fbx')}">⬇ FBX</a>`; };
 function lookCard(L){
   const hero = L.renders?.length ? `looks/${L.slug}/render_front.png` : `looks/${L.slug}/preview_face.png`;
