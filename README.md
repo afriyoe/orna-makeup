@@ -73,7 +73,7 @@ python -m pipeline.build looks/strawberry-kawaii/look.json --blender
 3. **Avatar → Setup** → + decal → pilih tipe → cek di Face › Makeup & Animations.
 4. Publish tiap decal. Nama/deskripsi/tag ada di `UPLOAD.md`.
 
-Biaya (Des 2026): upload **80 Robux/item**, publishing advance sesuai kalkulator Creator Hub (makeup rilis: 1.000, kembali dari penjualan), harga pasar **30 Robux**. Butuh verifikasi ID; Roblox Plus/Premium untuk item 3D.
+Biaya (Des 2026): upload **300 Robux/item**, publishing advance **1.000 Robux** (non-Limited, kembali dari penjualan), harga pasar **30 Robux**. Butuh verifikasi ID; Roblox Plus/Premium untuk item 3D.
 
 ## Tes di banyak kepala (Zeslin & kepala populer)
 `studio/ORNA_HeadTest.server.lua` — import FBX look → ganti nama Model jadi `ORNA_Makeup` → taruh script di ServerScriptService → **Play**.
