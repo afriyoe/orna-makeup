@@ -2,7 +2,15 @@
   "name": "Pink Sakura Bloom Mark",
   "template": "realistic",
   "price": 30,
-  "tags": ["sakura", "flower", "petals", "face mark", "pink", "kawaii", "cherry blossom"],
+  "tags": [
+    "sakura",
+    "flower",
+    "petals",
+    "face mark",
+    "pink",
+    "kawaii",
+    "cherry blossom"
+  ],
   "layers": [
     {
       "id": "face1",
@@ -11,8 +19,16 @@
       "description": "A dense trail of pink sakura blossoms and falling petals from the temple, around the eye, down the cheek to the jaw. Right side.",
       "side": "right",
       "parts": [
-        {"mode": "place", "image": "sakura.png", "at": "side_full", "side": "right", "key": "none", "finish": "satin"}
+        {
+          "mode": "place",
+          "image": "sakura.png",
+          "at": "side_full",
+          "side": "right",
+          "key": "none",
+          "finish": "satin"
+        }
       ]
     }
-  ]
+  ],
+  "rev": 2
 }
