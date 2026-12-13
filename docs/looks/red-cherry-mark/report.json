@@ -1,0 +1,118 @@
+{
+ "slug": "red-cherry-mark",
+ "name": "Red Cherry Mark",
+ "template": "realistic",
+ "built_at": "2026-12-13T06:02:39Z",
+ "look_issues": [
+  [
+   "info",
+   "Fewer than 3 items: fine to sell individually, but a Look/bundle needs at least 3."
+  ]
+ ],
+ "items": [
+  {
+   "name": "Red Cherry Mark Left",
+   "region": "face",
+   "asset_type": "FaceMakeup",
+   "decal": "TransferTexture_Face_01",
+   "textures": {
+    "ALB": "textures/red_cherry_mark_Face01_ALB.png",
+    "MET": "textures/red_cherry_mark_Face01_MET.png",
+    "RGH": "textures/red_cherry_mark_Face01_RGH.png",
+    "NOR": "textures/red_cherry_mark_Face01_NOR.png"
+   },
+   "thumb": "thumb_red_cherry_mark_Face01.png",
+   "status": "pass",
+   "issues": [],
+   "info": {
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGBA",
+    "coverage_px": 10199,
+    "coverage_pct_of_region": 1.39,
+    "outside_px": 0,
+    "faint_px": 0,
+    "islands": 9,
+    "min_edge_distance_px": 24.21
+   },
+   "clean": {
+    "outside_px_before": 0,
+    "faint_px_removed": 273,
+    "island_px_removed": 0,
+    "outside_px_after": 0,
+    "coverage_px": 10199
+   },
+   "notes": [],
+   "description": "Red Cherry Mark Left \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
+   "tags": [
+    "blush",
+    "cute",
+    "kawaii",
+    "face makeup",
+    "cherry",
+    "ceri",
+    "fruit",
+    "red",
+    "cute",
+    "face mark"
+   ],
+   "price": 30
+  },
+  {
+   "name": "Red Cherry Mark Right",
+   "region": "face",
+   "asset_type": "FaceMakeup",
+   "decal": "TransferTexture_Face_02",
+   "textures": {
+    "ALB": "textures/red_cherry_mark_Face02_ALB.png",
+    "MET": "textures/red_cherry_mark_Face02_MET.png",
+    "RGH": "textures/red_cherry_mark_Face02_RGH.png",
+    "NOR": "textures/red_cherry_mark_Face02_NOR.png"
+   },
+   "thumb": "thumb_red_cherry_mark_Face02.png",
+   "status": "pass",
+   "issues": [],
+   "info": {
+    "size": [
+     1024,
+     1024
+    ],
+    "mode": "RGBA",
+    "coverage_px": 10199,
+    "coverage_pct_of_region": 1.39,
+    "outside_px": 0,
+    "faint_px": 0,
+    "islands": 9,
+    "min_edge_distance_px": 26.17
+   },
+   "clean": {
+    "outside_px_before": 0,
+    "faint_px_removed": 0,
+    "island_px_removed": 0,
+    "outside_px_after": 0,
+    "coverage_px": 10199
+   },
+   "notes": [
+    "mirrored copy (Left/Right pair)"
+   ],
+   "description": "Red Cherry Mark Right \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
+   "tags": [
+    "blush",
+    "cute",
+    "kawaii",
+    "face makeup",
+    "cherry",
+    "ceri",
+    "fruit",
+    "red",
+    "cute",
+    "face mark"
+   ],
+   "price": 30
+  }
+ ],
+ "blender": "ok",
+ "status": "pass"
+}

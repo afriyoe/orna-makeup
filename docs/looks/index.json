@@ -1,5 +1,498 @@
 [
  {
+  "slug": "sky-blue-flame-mark",
+  "name": "Sky Blue Flame Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-13T06:07:42Z",
+  "items": [
+   {
+    "name": "Sky Blue Flame Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_sky_blue_flame_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Sky Blue Flame Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_sky_blue_flame_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "rose-gold-flame-mark",
+  "name": "Rose Gold Flame Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-13T06:05:10Z",
+  "items": [
+   {
+    "name": "Rose Gold Flame Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_rose_gold_flame_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Rose Gold Flame Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_rose_gold_flame_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "red-cherry-mark",
+  "name": "Red Cherry Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-13T06:02:39Z",
+  "items": [
+   {
+    "name": "Red Cherry Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_red_cherry_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Red Cherry Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_red_cherry_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "rainbow-flame-mark",
+  "name": "Rainbow Flame Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-13T06:00:10Z",
+  "items": [
+   {
+    "name": "Rainbow Flame Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_rainbow_flame_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Rainbow Flame Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_rainbow_flame_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "pink-paw-print-mark",
+  "name": "Pink Paw Print Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-13T05:57:40Z",
+  "items": [
+   {
+    "name": "Pink Paw Print Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_pink_paw_print_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Pink Paw Print Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_pink_paw_print_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "pastel-candy-mark",
+  "name": "Pastel Candy Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-13T05:55:10Z",
+  "items": [
+   {
+    "name": "Pastel Candy Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_pastel_candy_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Pastel Candy Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_pastel_candy_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "orange-sun-mark",
+  "name": "Orange Sun Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-13T05:52:40Z",
+  "items": [
+   {
+    "name": "Orange Sun Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_orange_sun_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Orange Sun Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_orange_sun_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "mint-flame-mark",
+  "name": "Mint Flame Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-13T05:50:10Z",
+  "items": [
+   {
+    "name": "Mint Flame Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_mint_flame_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Mint Flame Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_mint_flame_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "mint-cloud-mark",
+  "name": "Mint Cloud Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-13T05:47:41Z",
+  "items": [
+   {
+    "name": "Mint Cloud Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_mint_cloud_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Mint Cloud Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_mint_cloud_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "lime-flame-mark",
+  "name": "Lime Flame Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-13T05:45:12Z",
+  "items": [
+   {
+    "name": "Lime Flame Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_lime_flame_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Lime Flame Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_lime_flame_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "lavender-flame-mark",
+  "name": "Lavender Flame Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-13T05:42:43Z",
+  "items": [
+   {
+    "name": "Lavender Flame Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_lavender_flame_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Lavender Flame Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_lavender_flame_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "ice-white-flame-mark",
+  "name": "Ice White Flame Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-13T05:40:15Z",
+  "items": [
+   {
+    "name": "Ice White Flame Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_ice_white_flame_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Ice White Flame Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_ice_white_flame_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "green-clover-mark",
+  "name": "Green Clover Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-13T05:37:45Z",
+  "items": [
+   {
+    "name": "Green Clover Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_green_clover_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Green Clover Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_green_clover_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "cute-skull-mark",
+  "name": "Cute Skull Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-13T05:35:16Z",
+  "items": [
+   {
+    "name": "Cute Skull Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_cute_skull_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Cute Skull Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_cute_skull_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "crimson-flame-mark",
+  "name": "Crimson Flame Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-13T05:32:45Z",
+  "items": [
+   {
+    "name": "Crimson Flame Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_crimson_flame_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Crimson Flame Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_crimson_flame_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "coral-flame-mark",
+  "name": "Coral Flame Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-13T05:30:15Z",
+  "items": [
+   {
+    "name": "Coral Flame Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_coral_flame_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Coral Flame Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_coral_flame_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "blue-raindrop-mark",
+  "name": "Blue Raindrop Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-13T05:27:44Z",
+  "items": [
+   {
+    "name": "Blue Raindrop Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_blue_raindrop_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Blue Raindrop Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_blue_raindrop_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
   "slug": "yellow-daisy-mark",
   "name": "Yellow Daisy Mark",
   "template": "realistic",
