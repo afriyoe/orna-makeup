@@ -1,0 +1,32 @@
+{
+  "name": "Crimson Flame Mark",
+  "template": "realistic",
+  "price": 30,
+  "tags": [
+    "crimson",
+    "flame",
+    "api",
+    "face mark",
+    "anime"
+  ],
+  "layers": [
+    {
+      "id": "face1",
+      "region": "face",
+      "name": "Crimson Flame Mark",
+      "side": "left",
+      "mirror_pair": true,
+      "parts": [
+        {
+          "mode": "place",
+          "image": "flame.png",
+          "at": "side_full",
+          "side": "left",
+          "key": "none",
+          "finish": "satin"
+        }
+      ]
+    }
+  ],
+  "rev": 1
+}

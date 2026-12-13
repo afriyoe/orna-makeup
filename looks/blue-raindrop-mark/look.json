@@ -1,0 +1,29 @@
+{
+  "name": "Blue Raindrop Mark",
+  "template": "realistic",
+  "price": 30,
+  "rev": 1,
+  "tags": [
+    "raindrop",
+    "tetes air",
+    "tear",
+    "blue",
+    "face mark"
+  ],
+  "layers": [
+    {
+      "id": "face1",
+      "region": "face",
+      "name": "Blue Raindrop Mark",
+      "side": "left",
+      "mirror_pair": true,
+      "parts": [
+        {
+          "mode": "texture",
+          "image": "motif_uv.png",
+          "finish": "gloss"
+        }
+      ]
+    }
+  ]
+}

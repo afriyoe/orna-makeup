@@ -1,0 +1,29 @@
+{
+  "name": "Orange Sun Mark",
+  "template": "realistic",
+  "price": 30,
+  "rev": 1,
+  "tags": [
+    "sun",
+    "matahari",
+    "sunny",
+    "orange",
+    "face mark"
+  ],
+  "layers": [
+    {
+      "id": "face1",
+      "region": "face",
+      "name": "Orange Sun Mark",
+      "side": "left",
+      "mirror_pair": true,
+      "parts": [
+        {
+          "mode": "texture",
+          "image": "motif_uv.png",
+          "finish": "satin"
+        }
+      ]
+    }
+  ]
+}
