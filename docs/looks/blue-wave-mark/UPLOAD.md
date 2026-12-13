@@ -4,7 +4,7 @@ Template: **realistic** · Status: **PASS**
 
 ## Langkah upload (Roblox Studio)
 1. Buka **MakeupBeta.rbxl** (Reference place resmi Roblox) atau place kamu sendiri di Studio.
-2. **Home → Import 3D** → pilih `blue-wave-mark.fbx` dari paket ini → Import.
+2. **Home → Import 3D** → pilih **satu** file per item: `blue-wave-mark_Left.fbx` atau `blue-wave-mark_Right.fbx` (masing-masing berisi 1 decal saja). File `blue-wave-mark.fbx` berisi SEMUA item sekaligus (Left + Right) — hanya untuk cek, jangan diupload sebagai satu item.
 3. Di Explorer, buka Model hasil import: pastikan ada `Decal` per item, masing-masing punya anak `WrapTextureTransfer`.
 4. Tes: **Avatar → Setup** → pilih avatar → + tambahkan decal → pilih tipe (Face/Eyes/Lips) → cek di tab Face › Makeup + Animations.
 5. Upload tiap decal sebagai item Marketplace (Avatar Setup → **Publish/Upload**). Biaya upload **80 Robux per item**; publishing advance sesuai kalkulator harga Creator Hub.
