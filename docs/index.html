@@ -541,16 +541,22 @@ async function pollRun(sha, slug, tries=0){
 async function loadLooks(force){
   if(LOOKS.length && !force) return renderLooks();
   try{ LOOKS = await (await fetch('looks/index.json?'+Date.now())).json() }catch{ LOOKS=[] }
+  try{ DIRECT = await (await fetch('downloads/index.json?'+Date.now())).json() }catch{ DIRECT={} }
   renderLooks(); renderHome();
 }
-const relUrl = (slug,f) => `https://github.com/${S.owner}/${S.repo}/releases/download/look-${slug}/${f}`;
+let DIRECT={};
+const relUrl = (slug,f) => (DIRECT[slug]||[]).includes(f) ? `downloads/${slug}/${f}` : `https://github.com/${S.owner}/${S.repo}/releases/download/look-${slug}/${f}`;
+const sides = L => ['Left','Right'].filter(sd => (L.items||[]).some(it => (it.name||'').endsWith(' '+sd)));
+const fbxBtns = (slug, L, cls) => { const sd = sides(L);
+  return sd.length ? sd.map(x=>`<a class="btn ${cls}" href="${relUrl(slug, slug+'_'+x+'.fbx')}">⬇ FBX ${x==='Left'?'Kiri':'Kanan'}</a>`).join('')
+                   : `<a class="btn ${cls}" href="${relUrl(slug, slug+'.fbx')}">⬇ FBX</a>`; };
 function lookCard(L){
   const hero = L.renders?.length ? `looks/${L.slug}/render_front.png` : `looks/${L.slug}/preview_face.png`;
   return `<div class="card look-card"><div style="position:relative"><img class="hero" loading="lazy" src="${hero}" onclick="openLook('${L.slug}')" style="cursor:pointer">${L.glb?'<span class="pill st-pass" style="position:absolute;top:8px;left:8px;background:#120d16cc">🔄 3D – klik untuk putar</span>':''}</div>
    <div class="ph" style="margin-top:8px"><b>${esc(L.name)}</b><span class="pill st-${L.status}">${L.status.toUpperCase()}</span></div>
    <div class="mute" style="font-size:13px">${L.template} · ${L.items.length} item · ${new Date(L.built_at).toLocaleString('id-ID')}</div>
    <div class="row" style="margin-top:10px"><button class="btn small" onclick="openLook('${L.slug}')">Detail</button>
-   <a class="btn small ghost" href="${relUrl(L.slug, L.slug+'_package.zip')}">⬇ ZIP</a></div></div>`;
+   <a class="btn small ghost" href="${relUrl(L.slug, L.slug+'_package.zip')}">⬇ ZIP</a>${fbxBtns(L.slug, L, 'small ghost')}</div></div>`;
 }
 function renderLooks(){
   $('#lookList').innerHTML = LOOKS.length ? LOOKS.map(lookCard).join('') : '<div class="card mute">Belum ada look. Buat di tab ✨ Buat Look.</div>';
@@ -575,7 +581,7 @@ async function openLook(slug){
      <b>Deskripsi</b><span>${esc(it.description)}</span><b>Tag</b><span>${esc((it.tags||[]).join(', '))}</span></div>
      ${(it.issues||[]).map(([l,m])=>`<div class="pill st-${l==='error'?'fail':l==='warn'?'warn':'pass'}" style="margin-top:6px">${l}: ${esc(m)}</div>`).join(' ')}</div></div></div>`).join('');
   $('#modalBox').innerHTML=`<div class="ph"><h2>${esc(L.name)}</h2><button class="x" onclick="$('#modal').style.display='none'">✕</button></div>
-    <div class="row" style="margin:8px 0 14px"><a class="btn" href="${relUrl(slug, slug+'_package.zip')}">⬇ Paket ZIP</a><a class="btn ghost" href="${relUrl(slug, slug+'.fbx')}">⬇ FBX</a>
+    <div class="row" style="margin:8px 0 14px"><a class="btn" href="${relUrl(slug, slug+'_package.zip')}">⬇ Paket ZIP</a>${fbxBtns(slug, L, 'ghost')}${sides(L).length?`<a class="btn ghost" title="Berisi semua item sekaligus — hanya untuk cek" href="${relUrl(slug, slug+'.fbx')}">FBX gabungan (cek)</a>`:''}
     <a class="btn ghost" href="looks/${slug}/UPLOAD.md" target="_blank">📄 Sheet upload</a><a class="btn ghost" target="_blank" href="https://github.com/${S.owner}/${S.repo}/tree/${S.branch}/looks/${slug}">✏️ Sumber</a></div>
     ${viewer}${renders?`<div>${renders}</div>`:''}
     <h3>Skin tone test</h3><img src="looks/${slug}/preview_tones.png" style="width:100%;border-radius:10px">
