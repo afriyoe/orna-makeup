@@ -1,5 +1,150 @@
 [
  {
+  "slug": "shiny-gold-flame-mark",
+  "name": "Shiny Gold Flame Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-13T10:47:18Z",
+  "items": [
+   {
+    "name": "Shiny Gold Flame Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_shiny_gold_flame_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Shiny Gold Flame Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_shiny_gold_flame_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "neon-pink-flame-mark",
+  "name": "Neon Pink Flame Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-13T10:46:06Z",
+  "items": [
+   {
+    "name": "Neon Pink Flame Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_neon_pink_flame_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Neon Pink Flame Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_neon_pink_flame_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "neon-green-flame-mark",
+  "name": "Neon Green Flame Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-13T10:44:55Z",
+  "items": [
+   {
+    "name": "Neon Green Flame Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_neon_green_flame_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Neon Green Flame Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_neon_green_flame_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "neon-blue-flame-mark",
+  "name": "Neon Blue Flame Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-13T10:43:44Z",
+  "items": [
+   {
+    "name": "Neon Blue Flame Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_neon_blue_flame_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Neon Blue Flame Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_neon_blue_flame_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "chrome-silver-flame-mark",
+  "name": "Chrome Silver Flame Mark",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-13T10:42:33Z",
+  "items": [
+   {
+    "name": "Chrome Silver Flame Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_chrome_silver_flame_mark_Face01.png",
+    "status": "pass"
+   },
+   {
+    "name": "Chrome Silver Flame Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_chrome_silver_flame_mark_Face02.png",
+    "status": "pass"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
   "slug": "rose-gold-flame-mark",
   "name": "Rose Gold Flame Mark",
   "template": "realistic",
