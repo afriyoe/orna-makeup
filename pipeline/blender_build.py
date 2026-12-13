@@ -23,7 +23,8 @@ import math
 import os
 import sys
 
-import bpy  # noqa: E402
+import bpy
+import re  # noqa: E402
 
 MAP_SOCKET = {"ALB": "Base Color", "MET": "Metallic", "RGH": "Roughness", "NOR": "Color@Normal Map"}
 
@@ -155,6 +156,29 @@ def main():
         use_custom_props=True, use_armature_deform_only=True, object_types={"ARMATURE", "MESH", "EMPTY"},
     )
     report.append(f"FBX: {fbx}")
+    # one FBX per item (e.g. Left / Right) so each upload holds exactly ONE makeup decal
+    if len(wanted) > 1:
+        for name, L in wanted.items():
+            label = re.sub(r"[^A-Za-z0-9]+", "", str(L.get("label") or name))
+            for lc in bpy.context.view_layer.layer_collection.children:
+                lc.exclude = False
+            for o in bpy.data.objects:  # cages are hidden in the template: make everything selectable
+                o.hide_select = False; o.hide_viewport = False
+                try: o.hide_set(False)
+                except RuntimeError: pass
+            bpy.ops.object.select_all(action="DESELECT")
+            for o in bpy.data.objects:
+                if o.name.startswith("TransferTexture_") and o.name != name:
+                    continue
+                try: o.select_set(True)
+                except RuntimeError: pass
+            one = os.path.join(out_dir, f"{base}_{label}.fbx")
+            bpy.ops.export_scene.fbx(
+                filepath=one, use_selection=True, path_mode="COPY", embed_textures=True,
+                apply_scale_options="FBX_SCALE_UNITS", add_leaf_bones=False, bake_anim=False,
+                use_custom_props=True, use_armature_deform_only=True, object_types={"ARMATURE", "MESH", "EMPTY"},
+            )
+            report.append(f"FBX ({label}): {one}")
     if job.get("export_glb", True):
         glb = os.path.join(out_dir, f"{base}.glb")
         try:

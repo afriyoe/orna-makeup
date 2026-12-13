@@ -262,7 +262,8 @@ def build(look_path: Path, run_blender: bool = False, render: bool = True, publi
         is_mirror = "_flip_of" in L  # Left/Right twin: exported in the FBX, but previews show one side only
         if not is_mirror:
             composite_layers.append(clean)
-        blender_layers.append({"region": REGION_MESH[region], "index": idx, "preview": not is_mirror,
+        _side = name.rsplit(" ", 1)[-1] if name.rsplit(" ", 1)[-1] in ("Left", "Right") else f"{REGION_MESH[region]}{idx:02d}"
+        blender_layers.append({"region": REGION_MESH[region], "index": idx, "preview": not is_mirror, "label": _side,
                                **{k: str(p) for k, p in paths.items()}})
     if len(layers) > MAX_DECALS:
         report["look_issues"].append(("error", f"Only the first {MAX_DECALS} layers were built."))
@@ -326,7 +327,7 @@ def upload_sheet(look, report):
     L = [f"# Upload sheet — {look['name']}", "", f"Template: **{report['template']}** · Status: **{report['status'].upper()}**", "",
          "## Langkah upload (Roblox Studio)",
          "1. Buka **MakeupBeta.rbxl** (Reference place resmi Roblox) atau place kamu sendiri di Studio.",
-         f"2. **Home → Import 3D** → pilih `{report['slug']}.fbx` dari paket ini → Import.",
+         f"2. **Home → Import 3D** → pilih **satu** file per item: `{report['slug']}_Left.fbx` atau `{report['slug']}_Right.fbx` (masing-masing berisi 1 decal saja). File `{report['slug']}.fbx` berisi SEMUA item sekaligus (Left + Right) — hanya untuk cek, jangan diupload sebagai satu item.",
          "3. Di Explorer, buka Model hasil import: pastikan ada `Decal` per item, masing-masing punya anak `WrapTextureTransfer`.",
          "4. Tes: **Avatar → Setup** → pilih avatar → + tambahkan decal → pilih tipe (Face/Eyes/Lips) → cek di tab Face › Makeup + Animations.",
          "5. Upload tiap decal sebagai item Marketplace (Avatar Setup → **Publish/Upload**). Biaya upload **80 Robux per item**; publishing advance sesuai kalkulator harga Creator Hub.",

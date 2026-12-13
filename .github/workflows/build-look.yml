@@ -26,7 +26,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
         with:
@@ -85,6 +85,7 @@ jobs:
             [ -f "$d/report.json" ] || continue
             files="$d/${slug}_package.zip"
             [ -f "$d/${slug}.fbx" ] && files="$files $d/${slug}.fbx"
+            for f in "$d/${slug}"_*.fbx; do [ -f "$f" ] && files="$files $f"; done
             status=$(python -c "import json;print(json.load(open('$d/report.json'))['status'].upper())")
             if gh release view "look-$slug" >/dev/null 2>&1; then
               gh release upload "look-$slug" $files --clobber
