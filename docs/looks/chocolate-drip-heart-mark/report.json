@@ -2,7 +2,7 @@
  "slug": "chocolate-drip-heart-mark",
  "name": "Chocolate Drip Heart Mark",
  "template": "realistic",
- "built_at": "2026-12-14T11:50:15Z",
+ "built_at": "2026-12-14T14:32:33Z",
  "look_issues": [
   [
    "info",
@@ -30,20 +30,20 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 20720,
-    "coverage_pct_of_region": 2.82,
+    "coverage_px": 21866,
+    "coverage_pct_of_region": 2.98,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 11,
-    "min_edge_distance_px": 36.72
+    "min_edge_distance_px": 36.36
    },
    "clean": {
     "outline_px_repainted": 13575,
     "outside_px_before": 0,
-    "faint_px_removed": 0,
+    "faint_px_removed": 296,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 20720
+    "coverage_px": 21866
    },
    "notes": [],
    "description": "Chocolate Drip Heart Mark Right \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
@@ -81,8 +81,8 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 20720,
-    "coverage_pct_of_region": 2.82,
+    "coverage_px": 21866,
+    "coverage_pct_of_region": 2.98,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 11,
@@ -93,7 +93,7 @@
     "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 20720
+    "coverage_px": 21866
    },
    "notes": [
     "mirrored copy (Left/Right pair)"

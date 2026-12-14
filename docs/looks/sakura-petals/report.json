@@ -2,7 +2,7 @@
  "slug": "sakura-petals",
  "name": "Sakura Petals",
  "template": "blocky",
- "built_at": "2026-12-14T13:42:34Z",
+ "built_at": "2026-12-14T15:30:28Z",
  "look_issues": [
   [
    "info",
@@ -30,8 +30,8 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 8189,
-    "coverage_pct_of_region": 1.27,
+    "coverage_px": 8935,
+    "coverage_pct_of_region": 1.38,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 24,
@@ -40,10 +40,10 @@
    "clean": {
     "outline_px_repainted": 8390,
     "outside_px_before": 0,
-    "faint_px_removed": 0,
+    "faint_px_removed": 313,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 8189
+    "coverage_px": 8935
    },
    "notes": [],
    "description": "Tiny pink sakura blossoms and falling petals on the forehead, around the eyes and on the cheeks.",

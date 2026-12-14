@@ -2,7 +2,7 @@
  "slug": "navy-compass-star-mark",
  "name": "Navy Compass Star Mark",
  "template": "realistic",
- "built_at": "2026-12-14T12:48:54Z",
+ "built_at": "2026-12-14T15:03:00Z",
  "look_issues": [
   [
    "info",
@@ -30,20 +30,20 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 16021,
-    "coverage_pct_of_region": 2.18,
+    "coverage_px": 18112,
+    "coverage_pct_of_region": 2.47,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 13,
-    "min_edge_distance_px": 23.32
+    "min_edge_distance_px": 22.83
    },
    "clean": {
     "outline_px_repainted": 16323,
     "outside_px_before": 0,
-    "faint_px_removed": 0,
+    "faint_px_removed": 899,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 16021
+    "coverage_px": 18112
    },
    "notes": [],
    "description": "Navy Compass Star Mark Right \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
@@ -82,19 +82,19 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 16021,
-    "coverage_pct_of_region": 2.18,
+    "coverage_px": 18112,
+    "coverage_pct_of_region": 2.47,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 13,
-    "min_edge_distance_px": 21.93
+    "min_edge_distance_px": 21.47
    },
    "clean": {
     "outside_px_before": 0,
     "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 16021
+    "coverage_px": 18112
    },
    "notes": [
     "mirrored copy (Left/Right pair)"

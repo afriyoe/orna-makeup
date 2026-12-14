@@ -2,7 +2,7 @@
  "slug": "silver-fire",
  "name": "silver fire",
  "template": "realistic",
- "built_at": "2026-12-14T13:52:27Z",
+ "built_at": "2026-12-14T15:35:30Z",
  "look_issues": [
   [
    "info",
@@ -30,19 +30,19 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 45977,
-    "coverage_pct_of_region": 6.27,
+    "coverage_px": 50065,
+    "coverage_pct_of_region": 6.82,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 2,
     "min_edge_distance_px": 3.0
    },
    "clean": {
-    "outside_px_before": 0,
-    "faint_px_removed": 0,
+    "outside_px_before": 80,
+    "faint_px_removed": 532,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 45977
+    "coverage_px": 50065
    },
    "notes": [
     "colour drift corrected (gain [0.9850000143051147, 0.972000002861023, 0.9440000057220459])",

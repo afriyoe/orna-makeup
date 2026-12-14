@@ -2,7 +2,7 @@
  "slug": "red-cherry-mark",
  "name": "Red Cherry Mark",
  "template": "realistic",
- "built_at": "2026-12-14T13:30:25Z",
+ "built_at": "2026-12-14T15:24:17Z",
  "look_issues": [
   [
    "info",
@@ -30,8 +30,8 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 9196,
-    "coverage_pct_of_region": 1.25,
+    "coverage_px": 10142,
+    "coverage_pct_of_region": 1.38,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 9,
@@ -40,10 +40,10 @@
    "clean": {
     "outline_px_repainted": 8238,
     "outside_px_before": 0,
-    "faint_px_removed": 0,
+    "faint_px_removed": 354,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 9196
+    "coverage_px": 10142
    },
    "notes": [],
    "description": "Red Cherry Mark Left \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
@@ -81,8 +81,8 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 9196,
-    "coverage_pct_of_region": 1.25,
+    "coverage_px": 10142,
+    "coverage_pct_of_region": 1.38,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 9,
@@ -93,7 +93,7 @@
     "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 9196
+    "coverage_px": 10142
    },
    "notes": [
     "mirrored copy (Left/Right pair)"

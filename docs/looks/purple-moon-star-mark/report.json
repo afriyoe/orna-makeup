@@ -2,7 +2,7 @@
  "slug": "purple-moon-star-mark",
  "name": "Purple Moon Star Mark",
  "template": "realistic",
- "built_at": "2026-12-14T13:23:03Z",
+ "built_at": "2026-12-14T15:20:33Z",
  "look_issues": [
   [
    "info",
@@ -30,8 +30,8 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 13502,
-    "coverage_pct_of_region": 1.84,
+    "coverage_px": 14747,
+    "coverage_pct_of_region": 2.01,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 50,
@@ -40,10 +40,10 @@
    "clean": {
     "outline_px_repainted": 11271,
     "outside_px_before": 0,
-    "faint_px_removed": 0,
+    "faint_px_removed": 521,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 13502
+    "coverage_px": 14747
    },
    "notes": [],
    "description": "Purple Moon Star Mark Right \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
@@ -82,8 +82,8 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 13502,
-    "coverage_pct_of_region": 1.84,
+    "coverage_px": 14747,
+    "coverage_pct_of_region": 2.01,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 50,
@@ -94,7 +94,7 @@
     "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 13502
+    "coverage_px": 14747
    },
    "notes": [
     "mirrored copy (Left/Right pair)"

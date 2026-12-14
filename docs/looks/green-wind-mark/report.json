@@ -2,7 +2,7 @@
  "slug": "green-wind-mark",
  "name": "Green Wind Mark",
  "template": "realistic",
- "built_at": "2026-12-14T12:25:42Z",
+ "built_at": "2026-12-14T14:50:59Z",
  "look_issues": [
   [
    "info",
@@ -30,8 +30,8 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 38420,
-    "coverage_pct_of_region": 5.24,
+    "coverage_px": 40507,
+    "coverage_pct_of_region": 5.52,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 9,
@@ -39,11 +39,11 @@
    },
    "clean": {
     "outline_px_repainted": 26550,
-    "outside_px_before": 83,
-    "faint_px_removed": 0,
+    "outside_px_before": 94,
+    "faint_px_removed": 779,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 38420
+    "coverage_px": 40507
    },
    "notes": [],
    "description": "Green Wind Mark Right \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
@@ -80,8 +80,8 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 38420,
-    "coverage_pct_of_region": 5.24,
+    "coverage_px": 40501,
+    "coverage_pct_of_region": 5.52,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 9,
@@ -92,7 +92,7 @@
     "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 38420
+    "coverage_px": 40501
    },
    "notes": [
     "mirrored copy (Left/Right pair)"

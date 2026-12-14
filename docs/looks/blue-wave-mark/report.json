@@ -2,7 +2,7 @@
  "slug": "blue-wave-mark",
  "name": "Blue Wave Mark",
  "template": "realistic",
- "built_at": "2026-12-14T11:47:53Z",
+ "built_at": "2026-12-14T14:31:20Z",
  "look_issues": [
   [
    "info",
@@ -30,8 +30,8 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 33282,
-    "coverage_pct_of_region": 4.54,
+    "coverage_px": 35178,
+    "coverage_pct_of_region": 4.79,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 19,
@@ -40,10 +40,10 @@
    "clean": {
     "outline_px_repainted": 22743,
     "outside_px_before": 0,
-    "faint_px_removed": 0,
+    "faint_px_removed": 728,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 33282
+    "coverage_px": 35178
    },
    "notes": [],
    "description": "Blue Wave Mark Right \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
@@ -81,8 +81,8 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 33282,
-    "coverage_pct_of_region": 4.54,
+    "coverage_px": 35178,
+    "coverage_pct_of_region": 4.79,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 19,
@@ -93,7 +93,7 @@
     "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 33282
+    "coverage_px": 35178
    },
    "notes": [
     "mirrored copy (Left/Right pair)"

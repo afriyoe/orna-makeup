@@ -2,7 +2,7 @@
  "slug": "douyin-doll",
  "name": "Douyin Doll",
  "template": "realistic",
- "built_at": "2026-12-14T12:02:38Z",
+ "built_at": "2026-12-14T14:38:50Z",
  "look_issues": [],
  "items": [
   {
@@ -25,20 +25,20 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 2906,
-    "coverage_pct_of_region": 0.4,
+    "coverage_px": 27238,
+    "coverage_pct_of_region": 3.71,
     "outside_px": 0,
     "faint_px": 0,
-    "islands": 7,
-    "min_edge_distance_px": 14.32
+    "islands": 9,
+    "min_edge_distance_px": 12.53
    },
    "clean": {
     "outline_px_repainted": 131274,
     "outside_px_before": 0,
-    "faint_px_removed": 0,
+    "faint_px_removed": 9392,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 2906
+    "coverage_px": 27238
    },
    "notes": [],
    "description": "Douyin Doll Blush \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
@@ -74,20 +74,20 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 23185,
-    "coverage_pct_of_region": 17.48,
+    "coverage_px": 29124,
+    "coverage_pct_of_region": 21.96,
     "outside_px": 0,
     "faint_px": 0,
-    "islands": 13,
-    "min_edge_distance_px": 33.96
+    "islands": 2,
+    "min_edge_distance_px": 32.02
    },
    "clean": {
     "outline_px_repainted": 49249,
     "outside_px_before": 0,
-    "faint_px_removed": 0,
+    "faint_px_removed": 2017,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 23185
+    "coverage_px": 29124
    },
    "notes": [],
    "description": "Douyin Doll Eyes \u2014 eye makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
@@ -122,20 +122,20 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 12088,
-    "coverage_pct_of_region": 30.96,
+    "coverage_px": 12870,
+    "coverage_pct_of_region": 32.96,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 1,
-    "min_edge_distance_px": 33.0
+    "min_edge_distance_px": 32.0
    },
    "clean": {
     "outline_px_repainted": 7305,
     "outside_px_before": 0,
-    "faint_px_removed": 0,
+    "faint_px_removed": 178,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 12088
+    "coverage_px": 12870
    },
    "notes": [],
    "description": "Douyin Doll Gradient Lips \u2014 lip makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",

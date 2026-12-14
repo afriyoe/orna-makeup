@@ -2,7 +2,7 @@
  "slug": "gold-royal-filigree-mark",
  "name": "Gold Royal Filigree Mark",
  "template": "realistic",
- "built_at": "2026-12-14T12:18:24Z",
+ "built_at": "2026-12-14T14:47:17Z",
  "look_issues": [
   [
    "info",
@@ -30,8 +30,8 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 23799,
-    "coverage_pct_of_region": 3.24,
+    "coverage_px": 25586,
+    "coverage_pct_of_region": 3.49,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 11,
@@ -40,10 +40,10 @@
    "clean": {
     "outline_px_repainted": 21175,
     "outside_px_before": 0,
-    "faint_px_removed": 0,
-    "island_px_removed": 1,
+    "faint_px_removed": 704,
+    "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 23799
+    "coverage_px": 25586
    },
    "notes": [],
    "description": "Gold Royal Filigree Mark Right \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
@@ -81,8 +81,8 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 23799,
-    "coverage_pct_of_region": 3.24,
+    "coverage_px": 25585,
+    "coverage_pct_of_region": 3.49,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 11,
@@ -93,7 +93,7 @@
     "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 23799
+    "coverage_px": 25585
    },
    "notes": [
     "mirrored copy (Left/Right pair)"

@@ -2,7 +2,7 @@
  "slug": "orange-maple-leaf-mark",
  "name": "Orange Maple Leaf Mark",
  "template": "realistic",
- "built_at": "2026-12-14T13:01:05Z",
+ "built_at": "2026-12-14T15:09:18Z",
  "look_issues": [
   [
    "info",
@@ -30,8 +30,8 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 19082,
-    "coverage_pct_of_region": 2.6,
+    "coverage_px": 20412,
+    "coverage_pct_of_region": 2.78,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 38,
@@ -40,10 +40,10 @@
    "clean": {
     "outline_px_repainted": 12001,
     "outside_px_before": 0,
-    "faint_px_removed": 0,
-    "island_px_removed": 1,
+    "faint_px_removed": 485,
+    "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 19082
+    "coverage_px": 20412
    },
    "notes": [],
    "description": "Orange Maple Leaf Mark Right \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
@@ -81,8 +81,8 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 19082,
-    "coverage_pct_of_region": 2.6,
+    "coverage_px": 20412,
+    "coverage_pct_of_region": 2.78,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 38,
@@ -93,7 +93,7 @@
     "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 19082
+    "coverage_px": 20412
    },
    "notes": [
     "mirrored copy (Left/Right pair)"

@@ -2,7 +2,7 @@
  "slug": "orange-sun-mark",
  "name": "Orange Sun Mark",
  "template": "realistic",
- "built_at": "2026-12-14T13:03:29Z",
+ "built_at": "2026-12-14T15:10:32Z",
  "look_issues": [
   [
    "info",
@@ -30,20 +30,20 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 15191,
-    "coverage_pct_of_region": 2.07,
+    "coverage_px": 16095,
+    "coverage_pct_of_region": 2.19,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 9,
-    "min_edge_distance_px": 27.29
+    "min_edge_distance_px": 26.4
    },
    "clean": {
     "outline_px_repainted": 9419,
     "outside_px_before": 0,
-    "faint_px_removed": 0,
+    "faint_px_removed": 312,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 15191
+    "coverage_px": 16095
    },
    "notes": [],
    "description": "Orange Sun Mark Left \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
@@ -80,19 +80,19 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 15191,
-    "coverage_pct_of_region": 2.07,
+    "coverage_px": 16095,
+    "coverage_pct_of_region": 2.19,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 9,
-    "min_edge_distance_px": 28.65
+    "min_edge_distance_px": 27.78
    },
    "clean": {
     "outside_px_before": 0,
     "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 15191
+    "coverage_px": 16095
    },
    "notes": [
     "mirrored copy (Left/Right pair)"
