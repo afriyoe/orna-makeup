@@ -3,8 +3,9 @@ ORNA Makeup – uji makeup di banyak kepala Roblox sekaligus (Studio)
 
 CARA PAKAI
 1. Buka place kosong / MakeupBeta.rbxl di Roblox Studio.
-2. Home → Import 3D → pilih <slug>.fbx dari paket ORNA. Ganti nama Model hasil import jadi "ORNA_Makeup"
-   dan biarkan di Workspace (script mengambil semua Decal yang punya WrapTextureTransfer).
+2. Home → Import 3D → pilih file FBX dari dashboard. Buat Folder "ORNA_Makeup" di Workspace dan taruh Decal-nya
+   (mis. Face_01) di dalamnya — atau ganti nama Model hasil import jadi "ORNA_Makeup". Script mengambil semua Decal
+   yang punya WrapTextureTransfer di dalamnya.
 3. Taruh script ini di ServerScriptService (Script biasa).
 4. Tekan Play. Baris depan = DENGAN makeup, baris belakang = TANPA makeup (pembanding).
    Kepala diambil langsung dari katalog Roblox lewat HumanoidDescription (tidak menyalin mesh siapa pun).
@@ -51,6 +52,8 @@ local ORIGIN = Vector3.new(0, 3, 0)
 local MAKEUP_MODEL_NAME = "ORNA_Makeup"
 
 local HEAD_TYPES = { [17] = true, [79] = true } -- Head, DynamicHead
+-- warna kulit bergantian per kolom (terang, sedang, sawo matang, gelap) supaya kontras makeup bisa dicek
+local SKINS = { Color3.fromRGB(255, 224, 200), Color3.fromRGB(234, 184, 146), Color3.fromRGB(176, 120, 82), Color3.fromRGB(96, 60, 40) }
 
 local function resolveHeadId(entry)
 	if entry.accessory then
@@ -158,8 +161,11 @@ local function collectMakeupDecals()
 	return list
 end
 
-local function spawnCharacter(headId, pos, label, withMakeup, decals, accessory)
+local function spawnCharacter(headId, pos, label, withMakeup, decals, accessory, skin)
 	local desc = Instance.new("HumanoidDescription")
+	if skin then
+		desc.HeadColor, desc.TorsoColor, desc.LeftArmColor, desc.RightArmColor, desc.LeftLegColor, desc.RightLegColor = skin, skin, skin, skin, skin, skin
+	end
 	if headId and headId ~= 0 then desc.Head = headId end
 	if accessory then desc.HatAccessory = tostring(accessory) end
 	local ok, model = pcall(Players.CreateHumanoidModelFromDescription, Players, desc, Enum.HumanoidRigType.R15)
@@ -192,8 +198,9 @@ for i, entry in HEADS do
 		local id = resolveHeadId(entry)
 		if id == nil then return end
 		local x = (i - (#HEADS + 1) / 2) * SPACING
-		spawnCharacter(id, ORIGIN + Vector3.new(x, 0, 0), entry.label, true, decals, entry.accessory)
-		spawnCharacter(id, ORIGIN + Vector3.new(x, 0, ROW_GAP), entry.label .. " (tanpa)", false, decals, entry.accessory)
+		local skin = SKINS[(i - 1) % #SKINS + 1]
+		spawnCharacter(id, ORIGIN + Vector3.new(x, 0, 0), entry.label, true, decals, entry.accessory, skin)
+		spawnCharacter(id, ORIGIN + Vector3.new(x, 0, ROW_GAP), entry.label .. " (tanpa)", false, decals, entry.accessory, skin)
 	end)
 end
 print("[ORNA] Head test: " .. #HEADS .. " kepala. Baris depan = dengan makeup.")
