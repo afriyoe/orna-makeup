@@ -12,7 +12,7 @@ from scipy import ndimage as ndi
 from .common import Template
 
 
-def remove_outline(out: np.ndarray, edge_px: int = 6, sigma: float = 3.0) -> int:
+def remove_outline(out: np.ndarray, edge_px: int = 7, sigma: float = 4.0) -> int:
     """Remove dark contours/bevels along the edge of every painted shape.
 
     Painted art often has a dark rim along its edge; under Roblox lighting that reads as an ugly outline.
@@ -32,11 +32,15 @@ def remove_outline(out: np.ndarray, edge_px: int = 6, sigma: float = 3.0) -> int
     if have.any():
         idx = ndi.distance_transform_edt(~have, return_distances=False, return_indices=True)
         fill = fill[idx[0], idx[1]]
+    # the whole rim gets the smooth interior colour (no darker contour, no lighter bevel line), blended in
+    # gradually so the colour runs solid all the way to the cut
+    d_in = ndi.distance_transform_edt(solid)
     band = (a > 0) & ~core
-    lum = lambda x: x[..., 0] * 0.299 + x[..., 1] * 0.587 + x[..., 2] * 0.114
-    darker = band & (lum(rgb) < lum(fill) - 0.02)
-    rgb[darker] = fill[darker]
-    return int(darker.sum())
+    t = np.clip(d_in / float(edge_px), 0, 1)[..., None]      # 0 at the cut -> 1 at the core
+    keep = t * t  # stay close to the fill colour near the edge, return to original detail inside
+    mixed = fill * (1 - keep) + rgb * keep
+    rgb[band] = mixed[band]
+    return int(band.sum())
 
 
 def clean_layer(rgba: np.ndarray, t: Template, region: str, margin: int = 2, feather: float = 2.0,
@@ -51,7 +55,7 @@ def clean_layer(rgba: np.ndarray, t: Template, region: str, margin: int = 2, fea
         # instead of a jagged/dotted staircase
         a0 = out[..., 3]
         a_s = ndi.gaussian_filter(a0, 0.9)
-        x = np.clip((a_s - 0.2) / 0.6, 0, 1)
+        x = np.clip((a_s - 0.35) / 0.3, 0, 1)  # narrow transition: crisp, solid edge
         out[..., 3] = x * x * (3 - 2 * x)
     a = out[..., 3]
     allowed = t.masks[region]
