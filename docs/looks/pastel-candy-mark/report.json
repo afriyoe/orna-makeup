@@ -2,7 +2,7 @@
  "slug": "pastel-candy-mark",
  "name": "Pastel Candy Mark",
  "template": "realistic",
- "built_at": "2026-12-13T11:56:42Z",
+ "built_at": "2026-12-14T10:52:23Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 25.94
    },
    "clean": {
+    "outline_px_repainted": 4593,
     "outside_px_before": 0,
     "faint_px_removed": 162,
     "island_px_removed": 0,

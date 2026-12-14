@@ -2,7 +2,7 @@
  "slug": "black-tribal-mark",
  "name": "Black Tribal Mark",
  "template": "realistic",
- "built_at": "2026-12-13T11:04:41Z",
+ "built_at": "2026-12-14T10:08:22Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 20.59
    },
    "clean": {
+    "outline_px_repainted": 6482,
     "outside_px_before": 0,
     "faint_px_removed": 287,
     "island_px_removed": 0,

@@ -2,7 +2,7 @@
  "slug": "blue-wave-mark",
  "name": "Blue Wave Mark",
  "template": "realistic",
- "built_at": "2026-12-13T11:10:16Z",
+ "built_at": "2026-12-14T10:12:05Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 33.0
    },
    "clean": {
+    "outline_px_repainted": 12400,
     "outside_px_before": 0,
     "faint_px_removed": 431,
     "island_px_removed": 0,

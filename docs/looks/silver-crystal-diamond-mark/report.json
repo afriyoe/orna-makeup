@@ -2,7 +2,7 @@
  "slug": "silver-crystal-diamond-mark",
  "name": "Silver Crystal Diamond Mark",
  "template": "realistic",
- "built_at": "2026-12-13T12:26:28Z",
+ "built_at": "2026-12-14T11:14:50Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 35.36
    },
    "clean": {
+    "outline_px_repainted": 4570,
     "outside_px_before": 0,
     "faint_px_removed": 234,
     "island_px_removed": 0,

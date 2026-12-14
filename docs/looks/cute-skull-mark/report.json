@@ -2,7 +2,7 @@
  "slug": "cute-skull-mark",
  "name": "Cute Skull Mark",
  "template": "realistic",
- "built_at": "2026-12-13T11:19:31Z",
+ "built_at": "2026-12-14T10:18:12Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 30.53
    },
    "clean": {
+    "outline_px_repainted": 3761,
     "outside_px_before": 0,
     "faint_px_removed": 151,
     "island_px_removed": 0,

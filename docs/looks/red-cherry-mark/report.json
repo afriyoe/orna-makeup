@@ -2,7 +2,7 @@
  "slug": "red-cherry-mark",
  "name": "Red Cherry Mark",
  "template": "realistic",
- "built_at": "2026-12-13T12:15:17Z",
+ "built_at": "2026-12-14T11:04:52Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 24.21
    },
    "clean": {
+    "outline_px_repainted": 6772,
     "outside_px_before": 0,
     "faint_px_removed": 273,
     "island_px_removed": 0,

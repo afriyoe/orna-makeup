@@ -2,7 +2,7 @@
  "slug": "gold-royal-filigree-mark",
  "name": "Gold Royal Filigree Mark",
  "template": "realistic",
- "built_at": "2026-12-13T11:23:14Z",
+ "built_at": "2026-12-14T10:27:56Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 2.24
    },
    "clean": {
+    "outline_px_repainted": 12167,
     "outside_px_before": 0,
     "faint_px_removed": 488,
     "island_px_removed": 0,

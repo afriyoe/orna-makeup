@@ -2,7 +2,7 @@
  "slug": "rainbow-music-note-mark",
  "name": "Rainbow Music Note Mark",
  "template": "realistic",
- "built_at": "2026-12-13T12:13:23Z",
+ "built_at": "2026-12-14T11:03:36Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 27.29
    },
    "clean": {
+    "outline_px_repainted": 5576,
     "outside_px_before": 0,
     "faint_px_removed": 266,
     "island_px_removed": 0,

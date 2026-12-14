@@ -3,12 +3,22 @@
 Template: **realistic** · Status: **PASS**
 
 ## Langkah upload (Roblox Studio)
-1. Buka **MakeupBeta.rbxl** (Reference place resmi Roblox) atau place kamu sendiri di Studio.
-2. **Home → Import 3D** → pilih **satu** file per item: `blue-wave-mark_Left.fbx` atau `blue-wave-mark_Right.fbx` (masing-masing berisi 1 decal saja). File `blue-wave-mark.fbx` berisi SEMUA item sekaligus (Left + Right) — hanya untuk cek, jangan diupload sebagai satu item.
-3. Di Explorer, buka Model hasil import: pastikan ada `Decal` per item, masing-masing punya anak `WrapTextureTransfer`.
-4. Tes: **Avatar → Setup** → pilih avatar → + tambahkan decal → pilih tipe (Face/Eyes/Lips) → cek di tab Face › Makeup + Animations.
-5. Upload tiap decal sebagai item Marketplace (Avatar Setup → **Publish/Upload**). Biaya upload **80 Robux per item**; publishing advance sesuai kalkulator harga Creator Hub.
-6. Isi nama, deskripsi, tag dari tabel di bawah. Harga pasar saat ini: **30 Robux** (harga dasar global; di akun Indonesia tampil ±24 karena harga regional).
+**Sebelum mulai:** akun sudah verifikasi ID + punya Roblox Plus/Premium (syarat publish), dan siapkan Robux: biaya upload **80 Robux per item** (tidak kembali kalau ditolak) + advance publish sesuai kategori (dikembalikan dari penjualan; lihat angkanya saat Publish di Creator Hub).
+
+**A. Import**
+1. Download place tes resmi Roblox: github.com/Roblox/avatar → folder **Makeup** → buka file .rbxl-nya di Studio.
+2. Tab **Home → Import 3D** → pilih **satu** file: `blue-wave-mark_Left.fbx` ATAU `blue-wave-mark_Right.fbx` (1 file = 1 item). Jangan pakai `blue-wave-mark.fbx` (gabungan, hanya untuk cek).
+3. Tunggu preview Importer muncul, pastikan tidak ada error merah → klik **Import**.
+4. Di **Explorer** buka Model hasil import → harus ada 1 **Decal** yang punya anak **WrapTextureTransfer**.
+
+**B. Coba di karakter (2 cara, pilih salah satu)**
+- Cara cepat: drag **Decal** itu ke folder **Makeup** di salah satu karakter di place tes → tekan **Play** → lihat wajahnya.
+- Lewat Avatar Setup: tab **Avatar → Setup** → klik karakter → klik Decal di Explorer → di panel Avatar Setup klik **+** → pilih tipe **Face** → buka **Face › Makeup** untuk lihat, **Animations** untuk tes ekspresi.
+
+**C. Upload & jual**
+1. Klik kanan **Decal** di Explorer → **Save to Roblox** → **Submit As: Avatar Asset** → **Asset type: Face Makeup** (validasi otomatis berjalan) → isi nama & deskripsi (tabel di bawah) → **Submit** (bayar 80 Robux).
+2. Tunggu lolos moderasi → buka **Creator Hub → Creations → Avatar Items** → item kamu → **Publish/On Sale** → harga minimal **30 Robux** (di akun Indonesia tampil ±24 karena harga regional).
+3. Ulangi langkah A–C untuk file sisi satunya kalau mau jual Left dan Right terpisah.
 
 ## Item
 

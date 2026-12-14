@@ -2,7 +2,7 @@
  "slug": "chocolate-drip-heart-mark",
  "name": "Chocolate Drip Heart Mark",
  "template": "realistic",
- "built_at": "2026-12-13T11:12:04Z",
+ "built_at": "2026-12-14T10:13:15Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 36.24
    },
    "clean": {
+    "outline_px_repainted": 6967,
     "outside_px_before": 0,
     "faint_px_removed": 183,
     "island_px_removed": 0,

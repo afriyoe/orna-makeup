@@ -2,7 +2,7 @@
  "slug": "strawberry-kawaii-berry",
  "name": "Strawberry Kawaii Berry",
  "template": "blocky",
- "built_at": "2026-12-13T13:18:54Z",
+ "built_at": "2026-12-14T11:21:44Z",
  "look_issues": [],
  "items": [
   {
@@ -33,6 +33,7 @@
     "min_edge_distance_px": 5.39
    },
    "clean": {
+    "outline_px_repainted": 60613,
     "outside_px_before": 4849,
     "faint_px_removed": 29394,
     "island_px_removed": 0,
@@ -80,6 +81,7 @@
     "min_edge_distance_px": 2.24
    },
    "clean": {
+    "outline_px_repainted": 22462,
     "outside_px_before": 146,
     "faint_px_removed": 25532,
     "island_px_removed": 0,
@@ -126,6 +128,7 @@
     "min_edge_distance_px": 22.63
    },
    "clean": {
+    "outline_px_repainted": 3345,
     "outside_px_before": 0,
     "faint_px_removed": 2483,
     "island_px_removed": 0,

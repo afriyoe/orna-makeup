@@ -2,7 +2,7 @@
  "slug": "navy-compass-star-mark",
  "name": "Navy Compass Star Mark",
  "template": "realistic",
- "built_at": "2026-12-13T11:43:39Z",
+ "built_at": "2026-12-14T10:43:36Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 21.95
    },
    "clean": {
+    "outline_px_repainted": 12917,
     "outside_px_before": 0,
     "faint_px_removed": 552,
     "island_px_removed": 2,

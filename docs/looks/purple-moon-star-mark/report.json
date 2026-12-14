@@ -2,7 +2,7 @@
  "slug": "purple-moon-star-mark",
  "name": "Purple Moon Star Mark",
  "template": "realistic",
- "built_at": "2026-12-13T12:09:41Z",
+ "built_at": "2026-12-14T11:01:08Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 36.0
    },
    "clean": {
+    "outline_px_repainted": 9374,
     "outside_px_before": 0,
     "faint_px_removed": 349,
     "island_px_removed": 0,

@@ -2,7 +2,7 @@
  "slug": "douyin-doll-lilac",
  "name": "Douyin Doll Lilac",
  "template": "realistic",
- "built_at": "2026-12-13T12:52:00Z",
+ "built_at": "2026-12-14T10:21:27Z",
  "look_issues": [],
  "items": [
   {
@@ -33,6 +33,7 @@
     "min_edge_distance_px": 10.3
    },
    "clean": {
+    "outline_px_repainted": 23073,
     "outside_px_before": 0,
     "faint_px_removed": 60166,
     "island_px_removed": 0,
@@ -81,6 +82,7 @@
     "min_edge_distance_px": 19.65
    },
    "clean": {
+    "outline_px_repainted": 28154,
     "outside_px_before": 2,
     "faint_px_removed": 24895,
     "island_px_removed": 0,
@@ -128,6 +130,7 @@
     "min_edge_distance_px": 29.0
    },
    "clean": {
+    "outline_px_repainted": 305,
     "outside_px_before": 0,
     "faint_px_removed": 2599,
     "island_px_removed": 0,

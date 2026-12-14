@@ -2,7 +2,7 @@
  "slug": "shadow-black-flame-mark",
  "name": "Shadow Black Flame Mark",
  "template": "realistic",
- "built_at": "2026-12-13T12:22:46Z",
+ "built_at": "2026-12-14T11:12:21Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 10.3
    },
    "clean": {
+    "outline_px_repainted": 22541,
     "outside_px_before": 0,
     "faint_px_removed": 5896,
     "island_px_removed": 11,

@@ -2,7 +2,7 @@
  "slug": "chrome-silver-flame-mark",
  "name": "Chrome Silver Flame Mark",
  "template": "realistic",
- "built_at": "2026-12-13T12:45:50Z",
+ "built_at": "2026-12-14T10:14:27Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 10.77
    },
    "clean": {
+    "outline_px_repainted": 17159,
     "outside_px_before": 0,
     "faint_px_removed": 5899,
     "island_px_removed": 7,

@@ -2,7 +2,7 @@
  "slug": "orange-maple-leaf-mark",
  "name": "Orange Maple Leaf Mark",
  "template": "realistic",
- "built_at": "2026-12-13T11:53:01Z",
+ "built_at": "2026-12-14T10:49:54Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 26.4
    },
    "clean": {
+    "outline_px_repainted": 7532,
     "outside_px_before": 0,
     "faint_px_removed": 400,
     "island_px_removed": 0,

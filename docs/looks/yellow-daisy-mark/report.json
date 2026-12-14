@@ -2,7 +2,7 @@
  "slug": "yellow-daisy-mark",
  "name": "Yellow Daisy Mark",
  "template": "realistic",
- "built_at": "2026-12-13T12:33:49Z",
+ "built_at": "2026-12-14T11:24:56Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 25.06
    },
    "clean": {
+    "outline_px_repainted": 5412,
     "outside_px_before": 0,
     "faint_px_removed": 288,
     "island_px_removed": 0,

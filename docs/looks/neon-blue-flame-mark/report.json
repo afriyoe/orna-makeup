@@ -2,7 +2,7 @@
  "slug": "neon-blue-flame-mark",
  "name": "Neon Blue Flame Mark",
  "template": "realistic",
- "built_at": "2026-12-13T11:45:29Z",
+ "built_at": "2026-12-14T10:44:49Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 10.77
    },
    "clean": {
+    "outline_px_repainted": 52342,
     "outside_px_before": 0,
     "faint_px_removed": 26789,
     "island_px_removed": 15,

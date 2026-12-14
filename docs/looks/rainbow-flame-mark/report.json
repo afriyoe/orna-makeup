@@ -2,7 +2,7 @@
  "slug": "rainbow-flame-mark",
  "name": "Rainbow Flame Mark",
  "template": "realistic",
- "built_at": "2026-12-13T12:11:30Z",
+ "built_at": "2026-12-14T11:02:21Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 10.77
    },
    "clean": {
+    "outline_px_repainted": 18080,
     "outside_px_before": 0,
     "faint_px_removed": 5899,
     "island_px_removed": 7,

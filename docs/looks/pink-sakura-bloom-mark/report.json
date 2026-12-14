@@ -2,7 +2,7 @@
  "slug": "pink-sakura-bloom-mark",
  "name": "Pink Sakura Bloom Mark",
  "template": "realistic",
- "built_at": "2026-12-13T13:05:18Z",
+ "built_at": "2026-12-14T11:09:54Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 2.24
    },
    "clean": {
+    "outline_px_repainted": 30240,
     "outside_px_before": 1047,
     "faint_px_removed": 9754,
     "island_px_removed": 8,

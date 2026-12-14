@@ -2,7 +2,7 @@
  "slug": "green-wind-mark",
  "name": "Green Wind Mark",
  "template": "realistic",
- "built_at": "2026-12-13T11:28:45Z",
+ "built_at": "2026-12-14T10:31:39Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 2.24
    },
    "clean": {
+    "outline_px_repainted": 14359,
     "outside_px_before": 90,
     "faint_px_removed": 494,
     "island_px_removed": 0,

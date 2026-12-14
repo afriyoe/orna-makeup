@@ -2,7 +2,7 @@
  "slug": "blue-raindrop-mark",
  "name": "Blue Raindrop Mark",
  "template": "realistic",
- "built_at": "2026-12-13T11:08:23Z",
+ "built_at": "2026-12-14T10:10:50Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 29.41
    },
    "clean": {
+    "outline_px_repainted": 3531,
     "outside_px_before": 0,
     "faint_px_removed": 151,
     "island_px_removed": 0,

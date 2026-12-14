@@ -2,7 +2,7 @@
  "slug": "hot-pink-flame-mark",
  "name": "Hot Pink Flame Mark",
  "template": "realistic",
- "built_at": "2026-12-13T11:30:33Z",
+ "built_at": "2026-12-14T10:32:51Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 10.3
    },
    "clean": {
+    "outline_px_repainted": 22327,
     "outside_px_before": 0,
     "faint_px_removed": 5896,
     "island_px_removed": 11,

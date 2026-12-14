@@ -2,7 +2,7 @@
  "slug": "neon-pink-flame-mark",
  "name": "Neon Pink Flame Mark",
  "template": "realistic",
- "built_at": "2026-12-13T11:49:17Z",
+ "built_at": "2026-12-14T10:47:23Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 10.77
    },
    "clean": {
+    "outline_px_repainted": 53000,
     "outside_px_before": 0,
     "faint_px_removed": 26789,
     "island_px_removed": 15,

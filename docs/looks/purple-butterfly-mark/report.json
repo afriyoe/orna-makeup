@@ -2,7 +2,7 @@
  "slug": "purple-butterfly-mark",
  "name": "Purple Butterfly Mark",
  "template": "realistic",
- "built_at": "2026-12-13T12:06:00Z",
+ "built_at": "2026-12-14T10:58:40Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 15.62
    },
    "clean": {
+    "outline_px_repainted": 12682,
     "outside_px_before": 0,
     "faint_px_removed": 486,
     "island_px_removed": 0,

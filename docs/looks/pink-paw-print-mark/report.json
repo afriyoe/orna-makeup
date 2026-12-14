@@ -2,7 +2,7 @@
  "slug": "pink-paw-print-mark",
  "name": "Pink Paw Print Mark",
  "template": "realistic",
- "built_at": "2026-12-13T12:02:20Z",
+ "built_at": "2026-12-14T10:56:11Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 30.89
    },
    "clean": {
+    "outline_px_repainted": 7998,
     "outside_px_before": 0,
     "faint_px_removed": 215,
     "island_px_removed": 0,

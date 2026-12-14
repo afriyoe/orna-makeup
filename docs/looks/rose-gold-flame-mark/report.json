@@ -2,7 +2,7 @@
  "slug": "rose-gold-flame-mark",
  "name": "Rose Gold Flame Mark",
  "template": "realistic",
- "built_at": "2026-12-13T12:20:53Z",
+ "built_at": "2026-12-14T11:08:37Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 10.77
    },
    "clean": {
+    "outline_px_repainted": 22997,
     "outside_px_before": 0,
     "faint_px_removed": 5899,
     "island_px_removed": 7,

@@ -2,7 +2,7 @@
  "slug": "face-painting-water-pinky",
  "name": "face painting water pinky",
  "template": "realistic",
- "built_at": "2026-12-13T12:59:19Z",
+ "built_at": "2026-12-14T10:25:28Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 6.32
    },
    "clean": {
+    "outline_px_repainted": 11959,
     "outside_px_before": 0,
     "faint_px_removed": 13656,
     "island_px_removed": 0,

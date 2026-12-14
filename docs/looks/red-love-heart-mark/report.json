@@ -2,7 +2,7 @@
  "slug": "red-love-heart-mark",
  "name": "Red Love Heart Mark",
  "template": "realistic",
- "built_at": "2026-12-13T12:19:00Z",
+ "built_at": "2026-12-14T11:07:21Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 29.97
    },
    "clean": {
+    "outline_px_repainted": 5618,
     "outside_px_before": 0,
     "faint_px_removed": 244,
     "island_px_removed": 0,

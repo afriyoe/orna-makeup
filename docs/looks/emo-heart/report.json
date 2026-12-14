@@ -2,7 +2,7 @@
  "slug": "emo-heart",
  "name": "Emo Heart",
  "template": "blocky",
- "built_at": "2026-12-13T12:55:39Z",
+ "built_at": "2026-12-14T10:23:28Z",
  "look_issues": [],
  "items": [
   {
@@ -33,6 +33,7 @@
     "min_edge_distance_px": 2.24
    },
    "clean": {
+    "outline_px_repainted": 11076,
     "outside_px_before": 1089,
     "faint_px_removed": 26323,
     "island_px_removed": 0,
@@ -80,6 +81,7 @@
     "min_edge_distance_px": 3.0
    },
    "clean": {
+    "outline_px_repainted": 4555,
     "outside_px_before": 4126,
     "faint_px_removed": 15710,
     "island_px_removed": 0,
@@ -128,6 +130,7 @@
     "min_edge_distance_px": 22.63
    },
    "clean": {
+    "outline_px_repainted": 2851,
     "outside_px_before": 0,
     "faint_px_removed": 2420,
     "island_px_removed": 0,

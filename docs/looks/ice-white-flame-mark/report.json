@@ -2,7 +2,7 @@
  "slug": "ice-white-flame-mark",
  "name": "Ice White Flame Mark",
  "template": "realistic",
- "built_at": "2026-12-13T11:34:15Z",
+ "built_at": "2026-12-14T10:35:20Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 10.77
    },
    "clean": {
+    "outline_px_repainted": 22347,
     "outside_px_before": 0,
     "faint_px_removed": 5899,
     "island_px_removed": 7,

@@ -2,7 +2,7 @@
  "slug": "mint-cloud-mark",
  "name": "Mint Cloud Mark",
  "template": "realistic",
- "built_at": "2026-12-13T11:39:53Z",
+ "built_at": "2026-12-14T10:41:04Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 25.06
    },
    "clean": {
+    "outline_px_repainted": 4397,
     "outside_px_before": 0,
     "faint_px_removed": 165,
     "island_px_removed": 0,

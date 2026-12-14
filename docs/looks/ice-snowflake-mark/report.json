@@ -2,7 +2,7 @@
  "slug": "ice-snowflake-mark",
  "name": "Ice Snowflake Mark",
  "template": "realistic",
- "built_at": "2026-12-13T11:32:22Z",
+ "built_at": "2026-12-14T10:34:05Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 25.5
    },
    "clean": {
+    "outline_px_repainted": 10538,
     "outside_px_before": 0,
     "faint_px_removed": 244,
     "island_px_removed": 0,

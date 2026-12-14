@@ -2,7 +2,7 @@
  "slug": "aqua-bubble-mark",
  "name": "Aqua Bubble Mark",
  "template": "realistic",
- "built_at": "2026-12-13T11:02:48Z",
+ "built_at": "2026-12-14T10:07:06Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 26.83
    },
    "clean": {
+    "outline_px_repainted": 6047,
     "outside_px_before": 0,
     "faint_px_removed": 134,
     "island_px_removed": 0,

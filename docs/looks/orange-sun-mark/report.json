@@ -2,7 +2,7 @@
  "slug": "orange-sun-mark",
  "name": "Orange Sun Mark",
  "template": "realistic",
- "built_at": "2026-12-13T11:54:50Z",
+ "built_at": "2026-12-14T10:51:07Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 25.94
    },
    "clean": {
+    "outline_px_repainted": 7173,
     "outside_px_before": 0,
     "faint_px_removed": 255,
     "island_px_removed": 0,

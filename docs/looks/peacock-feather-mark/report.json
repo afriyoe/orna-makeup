@@ -2,7 +2,7 @@
  "slug": "peacock-feather-mark",
  "name": "Peacock Feather Mark",
  "template": "realistic",
- "built_at": "2026-12-13T11:58:36Z",
+ "built_at": "2026-12-14T10:53:40Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 16.49
    },
    "clean": {
+    "outline_px_repainted": 5708,
     "outside_px_before": 0,
     "faint_px_removed": 264,
     "island_px_removed": 0,

@@ -2,7 +2,7 @@
  "slug": "yellow-lightning-mark",
  "name": "Yellow Lightning Mark",
  "template": "realistic",
- "built_at": "2026-12-13T12:35:42Z",
+ "built_at": "2026-12-14T11:26:10Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 4.47
    },
    "clean": {
+    "outline_px_repainted": 10971,
     "outside_px_before": 0,
     "faint_px_removed": 416,
     "island_px_removed": 4,

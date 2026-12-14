@@ -2,7 +2,7 @@
  "slug": "blue-flame-mark",
  "name": "Blue Flame Mark",
  "template": "realistic",
- "built_at": "2026-12-13T11:06:34Z",
+ "built_at": "2026-12-14T10:09:37Z",
  "look_issues": [
   [
    "info",
@@ -38,6 +38,7 @@
     "min_edge_distance_px": 10.3
    },
    "clean": {
+    "outline_px_repainted": 24080,
     "outside_px_before": 0,
     "faint_px_removed": 5896,
     "island_px_removed": 11,
