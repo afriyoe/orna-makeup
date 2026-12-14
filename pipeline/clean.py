@@ -47,6 +47,12 @@ def clean_layer(rgba: np.ndarray, t: Template, region: str, margin: int = 2, fea
     stats = {}
     if no_outline:
         stats["outline_px_repainted"] = remove_outline(out)
+        # smooth the cut: blur + re-sharpen the alpha so the contour is a clean anti-aliased line
+        # instead of a jagged/dotted staircase
+        a0 = out[..., 3]
+        a_s = ndi.gaussian_filter(a0, 0.9)
+        x = np.clip((a_s - 0.2) / 0.6, 0, 1)
+        out[..., 3] = x * x * (3 - 2 * x)
     a = out[..., 3]
     allowed = t.masks[region]
     stats["outside_px_before"] = int(((a > 0) & ~allowed).sum())
@@ -79,6 +85,11 @@ def clean_layer(rgba: np.ndarray, t: Template, region: str, margin: int = 2, fea
     if covered.any():
         idx = ndi.distance_transform_edt(~covered, return_distances=False, return_indices=True)
         out[..., :3] = out[..., :3][tuple(idx)]
+    # edge-colour halo: a 1-px ring just outside the shape keeps the design colour at alpha 12/255, so when
+    # Roblox resamples the texture onto the head the edge never blends with black (no dark fringe)
+    if no_outline and covered.any():
+        ring = ndi.binary_dilation(a > 0, iterations=1) & (a == 0) & (dist > margin + 1)
+        a[ring] = 12 / 255
     out[..., 3] = np.round(a * 255) / 255  # quantise exactly like the saved PNG
     stats["outside_px_after"] = int(((out[..., 3] > 0) & ~allowed).sum())
     stats["coverage_px"] = int((out[..., 3] > 0).sum())
