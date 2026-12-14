@@ -85,8 +85,8 @@ def check_texture(alb_path, region: str, template: str = "blocky", strict_size: 
 def check_gray(path, label):
     im = Image.open(path)
     issues = []
-    if im.mode != "L":
-        issues.append(("warn", f"{label} should be single-channel 8-bit grayscale (got {im.mode})."))
+    if im.mode not in ("L", "RGBA"):
+        issues.append(("warn", f"{label} should be grayscale (or RGBA carrying the colour map's alpha), got {im.mode}."))
     if max(im.size) > 1024:
         issues.append(("error", f"{label} exceeds 1024 px."))
     return issues

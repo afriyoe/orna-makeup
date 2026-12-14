@@ -28,7 +28,7 @@ import numpy as np
 from . import ai_modes, procedural, validate
 from .clean import clean_layer
 from .common import (MAX_DECALS, REGION_ASSET_TYPE, REGION_MESH, ROOT, TEMPLATES, empty_layer, load_template,
-                     over, save_gray, save_rgb, save_rgba, slugify)
+                     over, save_gray, save_map_with_alpha, save_rgb, save_rgba, slugify)
 from .pbr import dilate_values, finish_maps, height_to_normal
 from .preview import face_preview, layer_thumb, tone_grid
 
@@ -240,9 +240,9 @@ def build(look_path: Path, run_blender: bool = False, render: bool = True, publi
             "NOR": out / "textures" / f"{base}_NOR.png",
         }
         save_rgba(clean, paths["ALB"])
-        save_gray(metal, paths["MET"])
-        save_gray(rough, paths["RGH"])
-        save_rgb(nor, paths["NOR"])
+        save_map_with_alpha(metal, clean[..., 3], paths["MET"])
+        save_map_with_alpha(rough, clean[..., 3], paths["RGH"])
+        save_map_with_alpha(nor, clean[..., 3], paths["NOR"])
         issues, info, overlay = validate.check_texture(paths["ALB"], region, tname)
         issues += validate.check_gray(paths["MET"], "Metalness") + validate.check_gray(paths["RGH"], "Roughness")
         desc = L.get("description") or look.get("description") or default_description(name, region)

@@ -127,8 +127,7 @@ def main():
             img.name = os.path.basename(path)
             if key != "ALB":
                 img.colorspace_settings.name = "Non-Color"
-            else:
-                img.alpha_mode = "STRAIGHT"
+            img.alpha_mode = "STRAIGHT"
             node.image = img
         report.append(f"{name}: textures assigned")
 

@@ -177,6 +177,15 @@ def save_gray(arr: np.ndarray, path) -> None:
     Image.fromarray((np.clip(arr, 0, 1) * 255 + 0.5).astype(np.uint8), "L").save(path, optimize=True)
 
 
+def save_map_with_alpha(arr: np.ndarray, alpha: np.ndarray, path) -> None:
+    """Save a PBR map (gray or RGB) as RGBA carrying the colour map's exact alpha. Without its own alpha,
+    Roblox derives one for the map that does not match the design edge, which shows as a dark dotted rim."""
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    rgb = arr if arr.ndim == 3 else np.repeat(arr[..., None], 3, -1)
+    rgba = np.dstack([np.clip(rgb[..., :3], 0, 1), np.clip(alpha, 0, 1)])
+    Image.fromarray((rgba * 255 + 0.5).astype(np.uint8), "RGBA").save(path)
+
+
 def slugify(s: str) -> str:
     import re
     s = re.sub(r"[^a-zA-Z0-9]+", "-", s.lower()).strip("-")
