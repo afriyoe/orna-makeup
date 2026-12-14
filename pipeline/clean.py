@@ -12,12 +12,42 @@ from scipy import ndimage as ndi
 from .common import Template
 
 
+def remove_outline(out: np.ndarray, edge_px: int = 6, sigma: float = 3.0) -> int:
+    """Remove dark contours/bevels along the edge of every painted shape.
+
+    Painted art often has a dark rim along its edge; under Roblox lighting that reads as an ugly outline.
+    We estimate a smooth "interior colour" (normalised blur of the solid core) and, inside an edge band,
+    replace any pixel that is DARKER than that interior colour with it. Bright edge highlights are kept,
+    the silhouette and alpha are untouched, only dark rims disappear."""
+    a = out[..., 3]
+    solid = a > 0.5
+    core = ndi.binary_erosion(solid, iterations=edge_px)
+    if not core.any():
+        return 0
+    rgb = out[..., :3]
+    w = ndi.gaussian_filter(core.astype(np.float32), sigma)
+    fill = np.stack([ndi.gaussian_filter(rgb[..., c] * core, sigma) for c in range(3)], -1) / np.maximum(w, 1e-6)[..., None]
+    # thin parts far from any core: grow the fill outwards
+    have = w > 0.02
+    if have.any():
+        idx = ndi.distance_transform_edt(~have, return_distances=False, return_indices=True)
+        fill = fill[idx[0], idx[1]]
+    band = (a > 0) & ~core
+    lum = lambda x: x[..., 0] * 0.299 + x[..., 1] * 0.587 + x[..., 2] * 0.114
+    darker = band & (lum(rgb) < lum(fill) - 0.02)
+    rgb[darker] = fill[darker]
+    return int(darker.sum())
+
+
 def clean_layer(rgba: np.ndarray, t: Template, region: str, margin: int = 2, feather: float = 2.0,
-                min_alpha: float = 10 / 255, min_island_px: int = 3, min_island_alpha_sum: float = 1.5):
+                min_alpha: float = 10 / 255, min_island_px: int = 3, min_island_alpha_sum: float = 1.5,
+                no_outline: bool = True):
     """Return (clean_rgba, stats)."""
     out = rgba.copy()
-    a = out[..., 3]
     stats = {}
+    if no_outline:
+        stats["outline_px_repainted"] = remove_outline(out)
+    a = out[..., 3]
     allowed = t.masks[region]
     stats["outside_px_before"] = int(((a > 0) & ~allowed).sum())
 

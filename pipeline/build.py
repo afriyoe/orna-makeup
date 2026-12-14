@@ -119,7 +119,7 @@ def build_layer(t, layer: dict, look_dir: Path, seed: int):
         height = np.maximum(height * (1 - a), h * a)
         wsum = wsum * (1 - a) + a
         rgba = over(rgba, part.rgba)
-    clean, stats = clean_layer(rgba, t, region, margin=layer.get("margin", 2))
+    clean, stats = clean_layer(rgba, t, region, margin=layer.get("margin", 2), no_outline=layer.get("outline", "none") != "keep")
     a = clean[..., 3]
     norm = np.maximum(wsum, 1e-4)
     rough = dilate_values(np.where(wsum > 0, rough / norm, 0.55), a, 0.55)
@@ -149,7 +149,7 @@ def flip_maps(t, clean, rough, metal, nor, stats, notes):
     c2 = fl(clean).copy()
     n2 = fl(nor).copy()
     n2[..., 0] = 1.0 - n2[..., 0]  # tangent-space X flips with the mirror
-    c2, st2 = clean_layer(c2, t, "face")  # re-clip: the face mask is only ~symmetric
+    c2, st2 = clean_layer(c2, t, "face", no_outline=False)  # re-clip: the face mask is only ~symmetric
     return c2, fl(rough).copy(), fl(metal).copy(), n2, st2, notes + ["mirrored copy (Left/Right pair)"]
 
 
