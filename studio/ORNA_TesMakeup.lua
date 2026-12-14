@@ -46,10 +46,14 @@ local HEADS = {
 	{ label = "Zeslin BOY face MAKEUP (aksesori)", accessory = 90890980630324, base = { bundle = 270725561525593 } },
 	{ label = "zeslin makeup (aksesori)", accessory = 117224491980509, base = { bundle = 121593389387479 } },
 }
-local SPACING = 5      -- jarak antar karakter (stud)
-local ROW_GAP = 9      -- jarak baris dengan vs tanpa makeup
-local ORIGIN = Vector3.new(0, 3, 0)
+local COLUMNS = 5          -- karakter per baris
+local SPACING = 8          -- jarak antar karakter kiri-kanan (stud)
+local ROW_GAP = 10         -- jarak antar baris depan-belakang (stud)
+local START_Z = -18        -- barisan berdiri di depan SpawnLocation (bukan di atasnya)
+local GROUND_Y = 0.5       -- tinggi permukaan Baseplate
+local SHOW_COMPARE = false -- true = tiap kepala juga dibuat versi TANPA makeup (di sebelahnya)
 local MAKEUP_MODEL_NAME = "ORNA_Makeup"
+local folder -- dibuat di bawah
 
 local HEAD_TYPES = { [17] = true, [79] = true } -- Head, DynamicHead
 -- warna kulit bergantian per kolom (terang, sedang, sawo matang, gelap) supaya kontras makeup bisa dicek
@@ -83,9 +87,10 @@ local function makeLabel(model, text, color)
 	local head = model:FindFirstChild("Head")
 	if not head then return end
 	local gui = Instance.new("BillboardGui")
-	gui.Size = UDim2.fromOffset(220, 40)
-	gui.StudsOffset = Vector3.new(0, 2.6, 0)
-	gui.AlwaysOnTop = true
+	gui.Size = UDim2.fromOffset(160, 26)
+	gui.StudsOffset = Vector3.new(0, 2.2, 0)
+	gui.MaxDistance = 60
+	gui.AlwaysOnTop = false
 	local t = Instance.new("TextLabel")
 	t.Size = UDim2.fromScale(1, 1)
 	t.BackgroundTransparency = 1
@@ -174,11 +179,15 @@ local function spawnCharacter(headId, pos, label, withMakeup, decals, accessory,
 		return
 	end
 	model.Name = label
-	model:PivotTo(CFrame.new(pos) * CFrame.Angles(0, math.pi, 0)) -- menghadap -Z (kamera default)
 	for _, p in model:GetDescendants() do
-		if p:IsA("BasePart") then p.Anchored = true end
+		if p:IsA("BasePart") then p.Anchored = true; p.CanCollide = false end
 	end
-	model.Parent = workspace
+	model:PivotTo(CFrame.new(pos) * CFrame.Angles(0, math.pi, 0)) -- menghadap ke arah SpawnLocation
+	model.Parent = folder
+	-- turunkan/naikkan supaya kaki tepat di lantai (tinggi badan tiap bundle beda-beda)
+	local cf, size = model:GetBoundingBox()
+	local bottom = cf.Position.Y - size.Y / 2
+	model:PivotTo(model:GetPivot() + Vector3.new(0, GROUND_Y - bottom, 0))
 	makeLabel(model, label, withMakeup and Color3.fromRGB(255, 120, 180) or Color3.fromRGB(220, 220, 220))
 	if withMakeup and #decals > 0 then
 		local clones = {}
@@ -193,14 +202,28 @@ local function spawnCharacter(headId, pos, label, withMakeup, decals, accessory,
 end
 
 local decals = collectMakeupDecals()
+local old = workspace:FindFirstChild("ORNA_TesKarakter")
+if old then old:Destroy() end
+folder = Instance.new("Folder")
+folder.Name = "ORNA_TesKarakter"
+folder.Parent = workspace
+
+local slots = {}
 for i, entry in HEADS do
+	table.insert(slots, { entry = entry, makeup = true, i = i })
+	if SHOW_COMPARE then table.insert(slots, { entry = entry, makeup = false, i = i }) end
+end
+for n, slot in slots do
+	local col = (n - 1) % COLUMNS
+	local row = math.floor((n - 1) / COLUMNS)
+	local x = (col - (COLUMNS - 1) / 2) * SPACING
+	local pos = Vector3.new(x, 10, START_Z - row * ROW_GAP)
 	task.spawn(function()
-		local id = resolveHeadId(entry)
+		local id = resolveHeadId(slot.entry)
 		if id == nil then return end
-		local x = (i - (#HEADS + 1) / 2) * SPACING
-		local skin = SKINS[(i - 1) % #SKINS + 1]
-		spawnCharacter(id, ORIGIN + Vector3.new(x, 0, 0), entry.label, true, decals, entry.accessory, skin)
-		spawnCharacter(id, ORIGIN + Vector3.new(x, 0, ROW_GAP), entry.label .. " (tanpa)", false, decals, entry.accessory, skin)
+		local skin = SKINS[(slot.i - 1) % #SKINS + 1]
+		local label = slot.makeup and slot.entry.label or (slot.entry.label .. " (tanpa)")
+		spawnCharacter(id, pos, label, slot.makeup, decals, slot.entry.accessory, skin)
 	end)
 end
-print("[ORNA] Head test: " .. #HEADS .. " kepala. Baris depan = dengan makeup.")
+print(("[ORNA] Tes makeup: %d karakter, %d per baris, di depan SpawnLocation."):format(#slots, COLUMNS))
