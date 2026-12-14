@@ -64,7 +64,8 @@ def clean_layer(rgba: np.ndarray, t: Template, region: str, margin: int = 2, fea
         a_s = ndi.gaussian_filter(a0, 0.9)
         # binary alpha: Roblox darkens semi-transparent edge pixels (they show as a dark fringe), so every
         # pixel is either fully opaque or fully empty. The blur before the threshold keeps the contour smooth.
-        out[..., 3] = (a_s >= 0.5).astype(np.float32)
+        x = np.clip((a_s - 0.25) / 0.5, 0, 1)
+        out[..., 3] = x * x * (3 - 2 * x)  # smooth anti-aliased contour (Marketplace makeup uses soft edges too)
     a = out[..., 3]
     allowed = t.masks[region]
     stats["outside_px_before"] = int(((a > 0) & ~allowed).sum())
@@ -72,8 +73,6 @@ def clean_layer(rgba: np.ndarray, t: Template, region: str, margin: int = 2, fea
     # 1) hard clip to the region, keeping a safety margin + soft feather inside the edge
     dist = ndi.distance_transform_edt(allowed)
     ramp = np.clip((dist - margin) / max(feather, 1e-3), 0, 1)
-    if no_outline:
-        ramp = (ramp >= 0.5).astype(np.float32)
     a = a * ramp
 
     # 2) kill faint pixels (the #1 cause of rejection)
