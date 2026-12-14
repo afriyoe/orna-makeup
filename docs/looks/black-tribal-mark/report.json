@@ -2,7 +2,7 @@
  "slug": "black-tribal-mark",
  "name": "Black Tribal Mark",
  "template": "realistic",
- "built_at": "2026-12-14T10:08:22Z",
+ "built_at": "2026-12-14T11:40:31Z",
  "look_issues": [
   [
    "info",
@@ -30,20 +30,20 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 13442,
-    "coverage_pct_of_region": 1.83,
+    "coverage_px": 12264,
+    "coverage_pct_of_region": 1.67,
     "outside_px": 0,
     "faint_px": 0,
-    "islands": 13,
-    "min_edge_distance_px": 20.59
+    "islands": 14,
+    "min_edge_distance_px": 21.47
    },
    "clean": {
-    "outline_px_repainted": 6482,
+    "outline_px_repainted": 11471,
     "outside_px_before": 0,
-    "faint_px_removed": 287,
+    "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 13442
+    "coverage_px": 12264
    },
    "notes": [],
    "description": "Black Tribal Mark Left \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
@@ -80,19 +80,19 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 13442,
-    "coverage_pct_of_region": 1.83,
+    "coverage_px": 12264,
+    "coverage_pct_of_region": 1.67,
     "outside_px": 0,
     "faint_px": 0,
-    "islands": 13,
-    "min_edge_distance_px": 21.93
+    "islands": 14,
+    "min_edge_distance_px": 22.83
    },
    "clean": {
     "outside_px_before": 0,
     "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 13442
+    "coverage_px": 12264
    },
    "notes": [
     "mirrored copy (Left/Right pair)"

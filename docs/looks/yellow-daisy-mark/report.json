@@ -2,7 +2,7 @@
  "slug": "yellow-daisy-mark",
  "name": "Yellow Daisy Mark",
  "template": "realistic",
- "built_at": "2026-12-14T11:24:56Z",
+ "built_at": "2026-12-14T14:09:28Z",
  "look_issues": [
   [
    "info",
@@ -30,20 +30,20 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 18927,
-    "coverage_pct_of_region": 2.58,
+    "coverage_px": 17871,
+    "coverage_pct_of_region": 2.44,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 9,
-    "min_edge_distance_px": 25.06
+    "min_edge_distance_px": 25.94
    },
    "clean": {
-    "outline_px_repainted": 5412,
+    "outline_px_repainted": 11163,
     "outside_px_before": 0,
-    "faint_px_removed": 288,
+    "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 18927
+    "coverage_px": 17871
    },
    "notes": [],
    "description": "Yellow Daisy Mark Left \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
@@ -80,19 +80,19 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 18927,
-    "coverage_pct_of_region": 2.58,
+    "coverage_px": 17871,
+    "coverage_pct_of_region": 2.44,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 9,
-    "min_edge_distance_px": 26.42
+    "min_edge_distance_px": 27.29
    },
    "clean": {
     "outside_px_before": 0,
     "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 18927
+    "coverage_px": 17871
    },
    "notes": [
     "mirrored copy (Left/Right pair)"

@@ -2,7 +2,7 @@
  "slug": "pink-flame-mark",
  "name": "Pink Flame Mark",
  "template": "realistic",
- "built_at": "2026-12-14T10:54:57Z",
+ "built_at": "2026-12-14T13:10:59Z",
  "look_issues": [
   [
    "info",
@@ -30,20 +30,20 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 122649,
-    "coverage_pct_of_region": 16.71,
+    "coverage_px": 110185,
+    "coverage_pct_of_region": 15.02,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 3,
-    "min_edge_distance_px": 2.24
+    "min_edge_distance_px": 3.0
    },
    "clean": {
-    "outline_px_repainted": 33395,
-    "outside_px_before": 970,
-    "faint_px_removed": 5218,
-    "island_px_removed": 1,
+    "outline_px_repainted": 64897,
+    "outside_px_before": 821,
+    "faint_px_removed": 0,
+    "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 122649
+    "coverage_px": 110185
    },
    "notes": [
     "placed artwork at (690,485) w=520px rot=0\u00b0 key=black"
@@ -81,19 +81,19 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 122649,
-    "coverage_pct_of_region": 16.71,
+    "coverage_px": 110185,
+    "coverage_pct_of_region": 15.02,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 3,
-    "min_edge_distance_px": 2.83
+    "min_edge_distance_px": 4.24
    },
    "clean": {
     "outside_px_before": 0,
     "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 122649
+    "coverage_px": 110185
    },
    "notes": [
     "placed artwork at (690,485) w=520px rot=0\u00b0 key=black",

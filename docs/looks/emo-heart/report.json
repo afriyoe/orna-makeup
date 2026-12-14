@@ -2,7 +2,7 @@
  "slug": "emo-heart",
  "name": "Emo Heart",
  "template": "blocky",
- "built_at": "2026-12-14T10:23:28Z",
+ "built_at": "2026-12-14T12:09:54Z",
  "look_issues": [],
  "items": [
   {
@@ -25,20 +25,20 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 43964,
-    "coverage_pct_of_region": 46.57,
+    "coverage_px": 20668,
+    "coverage_pct_of_region": 21.89,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 2,
-    "min_edge_distance_px": 2.24
+    "min_edge_distance_px": 3.0
    },
    "clean": {
-    "outline_px_repainted": 11076,
-    "outside_px_before": 1089,
-    "faint_px_removed": 26323,
+    "outline_px_repainted": 57119,
+    "outside_px_before": 23,
+    "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 43964
+    "coverage_px": 20668
    },
    "notes": [],
    "description": "Emo Heart Smokey Eyes \u2014 eye makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
@@ -73,20 +73,20 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 20275,
-    "coverage_pct_of_region": 3.14,
+    "coverage_px": 1158,
+    "coverage_pct_of_region": 0.18,
     "outside_px": 0,
     "faint_px": 0,
-    "islands": 3,
-    "min_edge_distance_px": 3.0
+    "islands": 1,
+    "min_edge_distance_px": 74.0
    },
    "clean": {
-    "outline_px_repainted": 4555,
-    "outside_px_before": 4126,
-    "faint_px_removed": 15710,
+    "outline_px_repainted": 40239,
+    "outside_px_before": 0,
+    "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 20275
+    "coverage_px": 1158
    },
    "notes": [],
    "description": "Emo Heart Tear Hearts \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
@@ -122,20 +122,20 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 16610,
-    "coverage_pct_of_region": 48.92,
+    "coverage_px": 15523,
+    "coverage_pct_of_region": 45.72,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 1,
-    "min_edge_distance_px": 22.63
+    "min_edge_distance_px": 24.76
    },
    "clean": {
-    "outline_px_repainted": 2851,
+    "outline_px_repainted": 7041,
     "outside_px_before": 0,
-    "faint_px_removed": 2420,
+    "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 16610
+    "coverage_px": 15523
    },
    "notes": [],
    "description": "Emo Heart Black Lips \u2014 lip makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",

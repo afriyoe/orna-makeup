@@ -2,7 +2,7 @@
  "slug": "douyin-doll-lilac",
  "name": "Douyin Doll Lilac",
  "template": "realistic",
- "built_at": "2026-12-14T10:21:27Z",
+ "built_at": "2026-12-14T12:06:15Z",
  "look_issues": [],
  "items": [
   {
@@ -25,20 +25,20 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 71844,
-    "coverage_pct_of_region": 9.79,
+    "coverage_px": 2906,
+    "coverage_pct_of_region": 0.4,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 7,
-    "min_edge_distance_px": 10.3
+    "min_edge_distance_px": 14.32
    },
    "clean": {
-    "outline_px_repainted": 23073,
+    "outline_px_repainted": 131274,
     "outside_px_before": 0,
-    "faint_px_removed": 60166,
+    "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 71844
+    "coverage_px": 2906
    },
    "notes": [],
    "description": "Douyin Doll Blush Lilac \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
@@ -74,20 +74,20 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 40811,
-    "coverage_pct_of_region": 30.77,
+    "coverage_px": 23185,
+    "coverage_pct_of_region": 17.48,
     "outside_px": 0,
     "faint_px": 0,
-    "islands": 2,
-    "min_edge_distance_px": 19.65
+    "islands": 13,
+    "min_edge_distance_px": 33.96
    },
    "clean": {
-    "outline_px_repainted": 28154,
-    "outside_px_before": 2,
-    "faint_px_removed": 24895,
+    "outline_px_repainted": 49249,
+    "outside_px_before": 0,
+    "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 40811
+    "coverage_px": 23185
    },
    "notes": [],
    "description": "Douyin Doll Eyes Lilac \u2014 eye makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
@@ -122,20 +122,20 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 14022,
-    "coverage_pct_of_region": 35.91,
+    "coverage_px": 12088,
+    "coverage_pct_of_region": 30.96,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 1,
-    "min_edge_distance_px": 29.0
+    "min_edge_distance_px": 33.0
    },
    "clean": {
-    "outline_px_repainted": 305,
+    "outline_px_repainted": 7305,
     "outside_px_before": 0,
-    "faint_px_removed": 2599,
+    "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 14022
+    "coverage_px": 12088
    },
    "notes": [],
    "description": "Douyin Doll Gradient Lips Lilac \u2014 lip makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",

@@ -2,7 +2,7 @@
  "slug": "green-clover-mark",
  "name": "Green Clover Mark",
  "template": "realistic",
- "built_at": "2026-12-14T10:29:09Z",
+ "built_at": "2026-12-14T12:20:49Z",
  "look_issues": [
   [
    "info",
@@ -30,20 +30,20 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 16334,
-    "coverage_pct_of_region": 2.23,
+    "coverage_px": 14816,
+    "coverage_pct_of_region": 2.02,
     "outside_px": 0,
     "faint_px": 0,
-    "islands": 9,
-    "min_edge_distance_px": 25.06
+    "islands": 27,
+    "min_edge_distance_px": 25.5
    },
    "clean": {
-    "outline_px_repainted": 7367,
+    "outline_px_repainted": 12164,
     "outside_px_before": 0,
-    "faint_px_removed": 356,
+    "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 16334
+    "coverage_px": 14816
    },
    "notes": [],
    "description": "Green Clover Mark Left \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
@@ -80,19 +80,19 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 16334,
-    "coverage_pct_of_region": 2.23,
+    "coverage_px": 14816,
+    "coverage_pct_of_region": 2.02,
     "outside_px": 0,
     "faint_px": 0,
-    "islands": 9,
-    "min_edge_distance_px": 26.63
+    "islands": 27,
+    "min_edge_distance_px": 26.93
    },
    "clean": {
     "outside_px_before": 0,
     "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 16334
+    "coverage_px": 14816
    },
    "notes": [
     "mirrored copy (Left/Right pair)"

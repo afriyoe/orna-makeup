@@ -2,7 +2,7 @@
  "slug": "pink-paw-print-mark",
  "name": "Pink Paw Print Mark",
  "template": "realistic",
- "built_at": "2026-12-14T10:56:11Z",
+ "built_at": "2026-12-14T13:13:22Z",
  "look_issues": [
   [
    "info",
@@ -30,20 +30,20 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 11822,
-    "coverage_pct_of_region": 1.61,
+    "coverage_px": 10963,
+    "coverage_pct_of_region": 1.49,
     "outside_px": 0,
     "faint_px": 0,
-    "islands": 9,
-    "min_edge_distance_px": 30.89
+    "islands": 11,
+    "min_edge_distance_px": 31.76
    },
    "clean": {
-    "outline_px_repainted": 7998,
+    "outline_px_repainted": 9047,
     "outside_px_before": 0,
-    "faint_px_removed": 215,
+    "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 11822
+    "coverage_px": 10963
    },
    "notes": [],
    "description": "Pink Paw Print Mark Left \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
@@ -81,19 +81,19 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 11822,
-    "coverage_pct_of_region": 1.61,
+    "coverage_px": 10963,
+    "coverage_pct_of_region": 1.49,
     "outside_px": 0,
     "faint_px": 0,
-    "islands": 9,
-    "min_edge_distance_px": 32.45
+    "islands": 11,
+    "min_edge_distance_px": 33.29
    },
    "clean": {
     "outside_px_before": 0,
     "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 11822
+    "coverage_px": 10963
    },
    "notes": [
     "mirrored copy (Left/Right pair)"

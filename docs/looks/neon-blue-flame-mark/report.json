@@ -2,7 +2,7 @@
  "slug": "neon-blue-flame-mark",
  "name": "Neon Blue Flame Mark",
  "template": "realistic",
- "built_at": "2026-12-14T10:44:49Z",
+ "built_at": "2026-12-14T12:51:18Z",
  "look_issues": [
   [
    "info",
@@ -30,20 +30,20 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 93329,
-    "coverage_pct_of_region": 12.72,
+    "coverage_px": 52821,
+    "coverage_pct_of_region": 7.2,
     "outside_px": 0,
     "faint_px": 0,
-    "islands": 10,
-    "min_edge_distance_px": 10.77
+    "islands": 17,
+    "min_edge_distance_px": 13.0
    },
    "clean": {
-    "outline_px_repainted": 52342,
+    "outline_px_repainted": 97289,
     "outside_px_before": 0,
-    "faint_px_removed": 26789,
-    "island_px_removed": 15,
+    "faint_px_removed": 0,
+    "island_px_removed": 3,
     "outside_px_after": 0,
-    "coverage_px": 93329
+    "coverage_px": 52821
    },
    "notes": [
     "placed artwork at (690,485) w=519px rot=0\u00b0 key=none"
@@ -83,19 +83,19 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 93329,
-    "coverage_pct_of_region": 12.72,
+    "coverage_px": 52821,
+    "coverage_pct_of_region": 7.2,
     "outside_px": 0,
     "faint_px": 0,
-    "islands": 10,
-    "min_edge_distance_px": 10.77
+    "islands": 17,
+    "min_edge_distance_px": 13.0
    },
    "clean": {
     "outside_px_before": 0,
     "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 93329
+    "coverage_px": 52821
    },
    "notes": [
     "placed artwork at (690,485) w=519px rot=0\u00b0 key=none",

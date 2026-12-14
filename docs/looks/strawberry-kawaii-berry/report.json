@@ -2,7 +2,7 @@
  "slug": "strawberry-kawaii-berry",
  "name": "Strawberry Kawaii Berry",
  "template": "blocky",
- "built_at": "2026-12-14T11:21:44Z",
+ "built_at": "2026-12-14T14:03:24Z",
  "look_issues": [],
  "items": [
   {
@@ -25,20 +25,20 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 54063,
-    "coverage_pct_of_region": 8.37,
+    "coverage_px": 8694,
+    "coverage_pct_of_region": 1.35,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 2,
-    "min_edge_distance_px": 5.39
+    "min_edge_distance_px": 51.43
    },
    "clean": {
-    "outline_px_repainted": 60613,
-    "outside_px_before": 4849,
-    "faint_px_removed": 29394,
+    "outline_px_repainted": 84591,
+    "outside_px_before": 0,
+    "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 54063
+    "coverage_px": 8694
    },
    "notes": [],
    "description": "Strawberry Kawaii Blush Berry \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
@@ -73,20 +73,20 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 35702,
-    "coverage_pct_of_region": 37.82,
+    "coverage_px": 17124,
+    "coverage_pct_of_region": 18.14,
     "outside_px": 0,
     "faint_px": 0,
-    "islands": 2,
-    "min_edge_distance_px": 2.24
+    "islands": 14,
+    "min_edge_distance_px": 11.05
    },
    "clean": {
-    "outline_px_repainted": 22462,
-    "outside_px_before": 146,
-    "faint_px_removed": 25532,
+    "outline_px_repainted": 50352,
+    "outside_px_before": 0,
+    "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 35702
+    "coverage_px": 17124
    },
    "notes": [],
    "description": "Strawberry Kawaii Eyes Berry \u2014 eye makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
@@ -120,20 +120,20 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 16547,
-    "coverage_pct_of_region": 48.73,
+    "coverage_px": 14821,
+    "coverage_pct_of_region": 43.65,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 1,
-    "min_edge_distance_px": 22.63
+    "min_edge_distance_px": 26.17
    },
    "clean": {
-    "outline_px_repainted": 3345,
+    "outline_px_repainted": 7663,
     "outside_px_before": 0,
-    "faint_px_removed": 2483,
+    "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 16547
+    "coverage_px": 14821
    },
    "notes": [],
    "description": "Strawberry Kawaii Gloss Berry \u2014 lip makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",

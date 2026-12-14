@@ -2,7 +2,7 @@
  "slug": "red-love-heart-mark",
  "name": "Red Love Heart Mark",
  "template": "realistic",
- "built_at": "2026-12-14T11:07:21Z",
+ "built_at": "2026-12-14T13:35:19Z",
  "look_issues": [
   [
    "info",
@@ -30,20 +30,20 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 13674,
-    "coverage_pct_of_region": 1.86,
+    "coverage_px": 12669,
+    "coverage_pct_of_region": 1.73,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 17,
-    "min_edge_distance_px": 29.97
+    "min_edge_distance_px": 30.41
    },
    "clean": {
-    "outline_px_repainted": 5618,
+    "outline_px_repainted": 8097,
     "outside_px_before": 0,
-    "faint_px_removed": 244,
+    "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 13674
+    "coverage_px": 12669
    },
    "notes": [],
    "description": "Red Love Heart Mark Left \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
@@ -81,19 +81,19 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 13674,
-    "coverage_pct_of_region": 1.86,
+    "coverage_px": 12669,
+    "coverage_pct_of_region": 1.73,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 17,
-    "min_edge_distance_px": 31.3
+    "min_edge_distance_px": 31.76
    },
    "clean": {
     "outside_px_before": 0,
     "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 13674
+    "coverage_px": 12669
    },
    "notes": [
     "mirrored copy (Left/Right pair)"

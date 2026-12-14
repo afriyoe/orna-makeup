@@ -2,7 +2,7 @@
  "slug": "midnight-glam",
  "name": "Midnight Glam",
  "template": "realistic",
- "built_at": "2026-12-14T10:39:07Z",
+ "built_at": "2026-12-14T12:40:20Z",
  "look_issues": [],
  "items": [
   {
@@ -25,20 +25,20 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 46761,
-    "coverage_pct_of_region": 35.25,
+    "coverage_px": 29713,
+    "coverage_pct_of_region": 22.4,
     "outside_px": 0,
     "faint_px": 0,
-    "islands": 4,
-    "min_edge_distance_px": 2.83
+    "islands": 2,
+    "min_edge_distance_px": 22.8
    },
    "clean": {
-    "outline_px_repainted": 5492,
+    "outline_px_repainted": 32613,
     "outside_px_before": 0,
-    "faint_px_removed": 8491,
+    "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 46761
+    "coverage_px": 29713
    },
    "notes": [
     "colour drift corrected (gain [0.9649999737739563, 1.0219999551773071, 1.062999963760376])",
@@ -75,20 +75,20 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 14496,
-    "coverage_pct_of_region": 37.12,
+    "coverage_px": 13248,
+    "coverage_pct_of_region": 33.93,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 1,
-    "min_edge_distance_px": 28.0
+    "min_edge_distance_px": 31.0
    },
    "clean": {
-    "outline_px_repainted": 673,
+    "outline_px_repainted": 7489,
     "outside_px_before": 0,
-    "faint_px_removed": 3205,
+    "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 14496
+    "coverage_px": 13248
    },
    "notes": [
     "colour drift corrected (gain [0.9649999737739563, 1.0219999551773071, 1.062999963760376])",
@@ -125,20 +125,20 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 24131,
-    "coverage_pct_of_region": 3.29,
+    "coverage_px": 23193,
+    "coverage_pct_of_region": 3.16,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 2,
-    "min_edge_distance_px": 89.19
+    "min_edge_distance_px": 90.55
    },
    "clean": {
-    "outline_px_repainted": 387,
+    "outline_px_repainted": 8109,
     "outside_px_before": 0,
-    "faint_px_removed": 1902,
+    "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 24131
+    "coverage_px": 23193
    },
    "notes": [
     "colour drift corrected (gain [0.9649999737739563, 1.0219999551773071, 1.062999963760376])",

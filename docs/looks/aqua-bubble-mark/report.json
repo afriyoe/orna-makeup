@@ -2,7 +2,7 @@
  "slug": "aqua-bubble-mark",
  "name": "Aqua Bubble Mark",
  "template": "realistic",
- "built_at": "2026-12-14T10:07:06Z",
+ "built_at": "2026-12-14T11:38:01Z",
  "look_issues": [
   [
    "info",
@@ -30,20 +30,20 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 18354,
-    "coverage_pct_of_region": 2.5,
+    "coverage_px": 17708,
+    "coverage_pct_of_region": 2.41,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 9,
-    "min_edge_distance_px": 26.83
+    "min_edge_distance_px": 27.73
    },
    "clean": {
-    "outline_px_repainted": 6047,
+    "outline_px_repainted": 7463,
     "outside_px_before": 0,
-    "faint_px_removed": 134,
+    "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 18354
+    "coverage_px": 17708
    },
    "notes": [],
    "description": "Aqua Bubble Mark Left \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
@@ -80,19 +80,19 @@
      1024
     ],
     "mode": "RGBA",
-    "coverage_px": 18354,
-    "coverage_pct_of_region": 2.5,
+    "coverage_px": 17708,
+    "coverage_pct_of_region": 2.41,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 9,
-    "min_edge_distance_px": 28.3
+    "min_edge_distance_px": 29.07
    },
    "clean": {
     "outside_px_before": 0,
     "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 18354
+    "coverage_px": 17708
    },
    "notes": [
     "mirrored copy (Left/Right pair)"
