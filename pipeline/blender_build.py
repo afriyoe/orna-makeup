@@ -281,7 +281,7 @@ def render_previews(out_dir, base, report, view_side="left"):
     cam = bpy.data.objects.new("PreviewCam", cam_data)
     scene.collection.objects.link(cam)
     scene.camera = cam
-    for lname, loc, energy in (("Key", (-1.2, -2.2, 1.4), 900), ("Rim", (1.6, 1.4, 1.2), 500), ("FillL", (1.8, -1.6, 0.2), 350)):
+    for lname, loc, energy in (("Key", (-1.2, -2.2, 1.4), 650), ("Rim", (1.6, 1.4, 1.2), 380), ("FillL", (1.8, -1.6, 0.2), 300)):
         ld = bpy.data.lights.new(lname, "AREA")
         ld.energy = energy * (size ** 2)
         ld.size = size * 1.5
@@ -301,7 +301,13 @@ def render_previews(out_dir, base, report, view_side="left"):
     scene.render.resolution_x = 900
     scene.render.resolution_y = 900
     scene.render.film_transparent = False
-    scene.view_settings.view_transform = "Standard"
+    # AgX keeps light colours (silver, white, pastel) from blowing out to flat white under the key light,
+    # so the still renders look like the 3D viewer / Roblox instead of overexposed
+    try:
+        scene.view_settings.view_transform = "AgX"
+    except TypeError:
+        scene.view_settings.view_transform = "Filmic"
+    scene.view_settings.exposure = 0.0
     shots = {"front": 0, "three_quarter": 32, "side": 70}
     dist = size * 3.6
     for nm, ang in shots.items():
