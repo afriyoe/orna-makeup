@@ -58,12 +58,13 @@ def clean_layer(rgba: np.ndarray, t: Template, region: str, margin: int = 2, fea
         out[..., :3][m] = sm[m]
     if no_outline and flatten <= 0:
         stats["outline_px_repainted"] = remove_outline(out, edge_px=edge_px, sigma=max(4.0, edge_px * 0.4))
-        # smooth the cut: blur + re-sharpen the alpha so the contour is a clean anti-aliased line
-        # instead of a jagged/dotted staircase
+    if no_outline:
+        # smooth the cut: blur the alpha, then threshold, so the contour is smooth (no staircase/dots)
         a0 = out[..., 3]
         a_s = ndi.gaussian_filter(a0, 0.9)
-        x = np.clip((a_s - 0.35) / 0.3, 0, 1)  # narrow transition: crisp, solid edge
-        out[..., 3] = x * x * (3 - 2 * x)
+        # binary alpha: Roblox darkens semi-transparent edge pixels (they show as a dark fringe), so every
+        # pixel is either fully opaque or fully empty. The blur before the threshold keeps the contour smooth.
+        out[..., 3] = (a_s >= 0.5).astype(np.float32)
     a = out[..., 3]
     allowed = t.masks[region]
     stats["outside_px_before"] = int(((a > 0) & ~allowed).sum())
@@ -71,6 +72,8 @@ def clean_layer(rgba: np.ndarray, t: Template, region: str, margin: int = 2, fea
     # 1) hard clip to the region, keeping a safety margin + soft feather inside the edge
     dist = ndi.distance_transform_edt(allowed)
     ramp = np.clip((dist - margin) / max(feather, 1e-3), 0, 1)
+    if no_outline:
+        ramp = (ramp >= 0.5).astype(np.float32)
     a = a * ramp
 
     # 2) kill faint pixels (the #1 cause of rejection)
@@ -98,9 +101,6 @@ def clean_layer(rgba: np.ndarray, t: Template, region: str, margin: int = 2, fea
         out[..., :3] = out[..., :3][tuple(idx)]
     # edge-colour halo: a 1-px ring just outside the shape keeps the design colour at alpha 12/255, so when
     # Roblox resamples the texture onto the head the edge never blends with black (no dark fringe)
-    if no_outline and covered.any():
-        ring = ndi.binary_dilation(a > 0, iterations=1) & (a == 0) & (dist > margin + 1)
-        a[ring] = 12 / 255
     out[..., 3] = np.round(a * 255) / 255  # quantise exactly like the saved PNG
     stats["outside_px_after"] = int(((out[..., 3] > 0) & ~allowed).sum())
     stats["coverage_px"] = int((out[..., 3] > 0).sum())
