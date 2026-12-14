@@ -326,7 +326,7 @@ def default_tags(region, look):
 def upload_sheet(look, report):
     L = [f"# Upload sheet — {look['name']}", "", f"Template: **{report['template']}** · Status: **{report['status'].upper()}**", "",
          "## Langkah upload (Roblox Studio)",
-         "**Sebelum mulai:** akun sudah verifikasi ID + punya Roblox Plus/Premium (syarat publish), dan siapkan Robux: biaya upload **300 Robux per item** + advance publish **1.000 Robux** (non-Limited, dikembalikan dari penjualan).",
+         "**Sebelum mulai:** akun sudah verifikasi ID + punya Roblox Plus/Premium (syarat publish), dan siapkan Robux: biaya upload **80 Robux per item** (tidak kembali kalau ditolak) + advance publish sesuai kategori (dikembalikan dari penjualan; lihat angkanya saat Publish di Creator Hub).",
          "",
          "**A. Import**",
          "1. Download place tes resmi Roblox: github.com/Roblox/avatar → folder **Makeup** → buka file .rbxl-nya di Studio.",
@@ -339,7 +339,7 @@ def upload_sheet(look, report):
          "- Lewat Avatar Setup: tab **Avatar → Setup** → klik karakter → klik Decal di Explorer → di panel Avatar Setup klik **+** → pilih tipe **Face** → buka **Face › Makeup** untuk lihat, **Animations** untuk tes ekspresi.",
          "",
          "**C. Upload & jual**",
-         "1. Klik kanan **Decal** di Explorer → **Save to Roblox** → pilih kategori **Face Makeup** → isi nama & deskripsi (tabel di bawah) → **Submit** (bayar 300 Robux).",
+         "1. Klik kanan **Decal** di Explorer → **Save to Roblox** → **Submit As: Avatar Asset** → **Asset type: Face Makeup** (validasi otomatis berjalan) → isi nama & deskripsi (tabel di bawah) → **Submit** (bayar 80 Robux).",
          "2. Tunggu lolos moderasi → buka **Creator Hub → Creations → Avatar Items** → item kamu → **Publish/On Sale** → harga minimal **30 Robux** (di akun Indonesia tampil ±24 karena harga regional).",
          "3. Ulangi langkah A–C untuk file sisi satunya kalau mau jual Left dan Right terpisah.",
          "", "## Item", ""]
