@@ -14,8 +14,9 @@
           "mode": "paint",
           "image": "paint_1.png"
         }
-      ]
+      ],
+      "flatten": 5
     }
   ],
-  "rev": 7
+  "rev": 9
 }

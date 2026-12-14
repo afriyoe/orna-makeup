@@ -119,7 +119,7 @@ def build_layer(t, layer: dict, look_dir: Path, seed: int):
         height = np.maximum(height * (1 - a), h * a)
         wsum = wsum * (1 - a) + a
         rgba = over(rgba, part.rgba)
-    clean, stats = clean_layer(rgba, t, region, margin=layer.get("margin", 2), no_outline=layer.get("outline", "none") != "keep")
+    clean, stats = clean_layer(rgba, t, region, margin=layer.get("margin", 2), no_outline=layer.get("outline", "none") != "keep", edge_px=int(layer.get("edge_flatten", 7)), flatten=float(layer.get("flatten", 0)))
     a = clean[..., 3]
     norm = np.maximum(wsum, 1e-4)
     rough = dilate_values(np.where(wsum > 0, rough / norm, 0.55), a, 0.55)

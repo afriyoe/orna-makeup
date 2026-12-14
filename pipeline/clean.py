@@ -45,12 +45,19 @@ def remove_outline(out: np.ndarray, edge_px: int = 7, sigma: float = 4.0) -> int
 
 def clean_layer(rgba: np.ndarray, t: Template, region: str, margin: int = 2, feather: float = 2.0,
                 min_alpha: float = 10 / 255, min_island_px: int = 3, min_island_alpha_sum: float = 1.5,
-                no_outline: bool = True):
+                no_outline: bool = True, edge_px: int = 7, flatten: float = 0.0):
     """Return (clean_rgba, stats)."""
     out = rgba.copy()
     stats = {}
-    if no_outline:
-        stats["outline_px_repainted"] = remove_outline(out)
+    if flatten > 0:
+        # even out the colour of the whole design (removes painted bevels / inner lines entirely)
+        w = out[..., 3] > 0.5
+        wf = ndi.gaussian_filter(w.astype(np.float32), flatten)
+        sm = np.stack([ndi.gaussian_filter(out[..., c] * w, flatten) for c in range(3)], -1) / np.maximum(wf, 1e-6)[..., None]
+        m = (out[..., 3] > 0) & (wf > 1e-3)
+        out[..., :3][m] = sm[m]
+    if no_outline and flatten <= 0:
+        stats["outline_px_repainted"] = remove_outline(out, edge_px=edge_px, sigma=max(4.0, edge_px * 0.4))
         # smooth the cut: blur + re-sharpen the alpha so the contour is a clean anti-aliased line
         # instead of a jagged/dotted staircase
         a0 = out[..., 3]
