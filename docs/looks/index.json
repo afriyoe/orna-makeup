@@ -1,5 +1,36 @@
 [
  {
+  "slug": "purple-butterfly-clear-eyes",
+  "name": "Purple Butterfly Clear Eyes",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-16T16:10:51Z",
+  "items": [
+   {
+    "name": "Purple Butterfly Mark Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_purple_butterfly_clear_eyes_Face01.png",
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
+   },
+   {
+    "name": "Purple Butterfly Mark Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_purple_butterfly_clear_eyes_Face02.png",
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
   "slug": "silver-fire-nobrow",
   "name": "Silver Fire No Brow",
   "template": "realistic",
