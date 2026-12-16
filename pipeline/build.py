@@ -128,7 +128,7 @@ def build_layer(t, layer: dict, look_dir: Path, seed: int):
     return clean, rough, metal, nor, stats, notes
 
 
-def avoid_brows(clean, t, margin=8, taper=40, min_island=600):
+def avoid_brows(clean, t, margin=8, taper=40, min_island=600, eyes=0, mode="taper"):
     """Keep the design off the eyebrow meshes (mask_brows.png = eyebrows projected to face UV).
     Strokes are not chopped: they get thinner as they approach the brow and end in a smooth point
     (like a flame tip); small leftover pieces are removed entirely."""
@@ -138,7 +138,17 @@ def avoid_brows(clean, t, margin=8, taper=40, min_island=600):
     if not d.exists():
         return clean
     brow = np.asarray(Image.open(d).convert("L").resize(clean.shape[1::-1])) > 127
+    if eyes > 0:  # also keep clear of the eyes (eye openings + lids) by `eyes` px
+        e = np.asarray(Image.open(TEMPLATES / t.name / "core_eyes.png").convert("L").resize(clean.shape[1::-1])) > 127
+        brow = brow | (ndi.distance_transform_edt(~e) <= eyes)
     a = clean[..., 3].astype(np.float32)
+    if mode == "remove":  # separate motifs (butterflies, stars...): drop every motif that enters the zone
+        zone = ndi.distance_transform_edt(~brow) <= margin
+        lab, n = ndi.label(ndi.binary_dilation(a > 0.02, iterations=3))
+        hit = np.unique(lab[zone & (lab > 0)])
+        clean = clean.copy()
+        clean[..., 3] = np.where(np.isin(lab, hit) & (lab > 0), 0, a)
+        return clean
     inside = a > 0.5
     half_w = ndi.distance_transform_edt(inside)              # stroke half-width at each pixel
     dist = ndi.distance_transform_edt(~brow) - margin         # distance to the brow (+ margin)
@@ -292,8 +302,9 @@ def build(look_path: Path, run_blender: bool = False, render: bool = True, publi
             "RGH": out / "textures" / f"{base}_RGH.png",
             "NOR": out / "textures" / f"{base}_NOR.png",
         }
-        if L.get("avoid_brows") or look.get("avoid_brows"):
-            clean = avoid_brows(clean, t, int(L.get("brow_margin", look.get("brow_margin", 8))))
+        if L.get("avoid_brows") or look.get("avoid_brows") or look.get("avoid_eyes"):
+            clean = avoid_brows(clean, t, int(L.get("brow_margin", look.get("brow_margin", 8))),
+                                eyes=int(look.get("avoid_eyes", 0)), mode=look.get("avoid_mode", "taper"))
         if look.get("edge_pad", True):
             clean, rough, metal, nor = pad_edges(clean, rough, metal, nor, t.masks[region])
         save_rgba(clean, paths["ALB"])

@@ -1,0 +1,32 @@
+{
+  "name": "Purple Butterfly Clear Eyes",
+  "template": "realistic",
+  "price": 30,
+  "rev": 1,
+  "tags": [
+    "butterfly",
+    "kupu-kupu",
+    "purple",
+    "face mark"
+  ],
+  "layers": [
+    {
+      "id": "face1",
+      "region": "face",
+      "name": "Purple Butterfly Mark",
+      "side": "left",
+      "mirror_pair": true,
+      "parts": [
+        {
+          "mode": "texture",
+          "image": "motif_uv.png",
+          "finish": "satin"
+        }
+      ]
+    }
+  ],
+  "avoid_brows": true,
+  "avoid_eyes": 18,
+  "avoid_mode": "remove",
+  "brow_margin": 6
+}
