@@ -128,6 +128,30 @@ def build_layer(t, layer: dict, look_dir: Path, seed: int):
     return clean, rough, metal, nor, stats, notes
 
 
+def avoid_brows(clean, t, margin=8):
+    """Cut the design away from under the eyebrow meshes (mask_brows.png = eyebrows projected to face UV),
+    with a soft edge so the cut blends like the rest of the design."""
+    from scipy import ndimage as ndi
+    from PIL import Image
+    d = TEMPLATES / t.name / "mask_brows.png"
+    if not d.exists():
+        return clean
+    m = np.asarray(Image.open(d).convert("L").resize(clean.shape[1::-1])) > 127
+    if margin > 0:
+        m = ndi.binary_dilation(m, iterations=margin)
+    soft = ndi.gaussian_filter(m.astype(np.float32), 1.2)
+    clean = clean.copy()
+    a = clean[..., 3] * np.clip(1.0 - soft * 1.6, 0, 1)
+    a[a < 10 / 255] = 0
+    lab, n = ndi.label(a > 0)
+    if n:
+        sizes = ndi.sum(np.ones_like(a), lab, range(1, n + 1))
+        small = np.isin(lab, np.nonzero(sizes < 40)[0] + 1)
+        a[small] = 0
+    clean[..., 3] = a
+    return clean
+
+
 def pad_edges(clean, rough, metal, nor, allowed, px=4):
     """Roblox zeroes RGB of fully transparent texels on upload. Texture filtering at the design edge then mixes
     in black colour and a (0,0,0) normal, which shows as a dark dotted rim in Studio/game (proven in Studio
@@ -260,6 +284,8 @@ def build(look_path: Path, run_blender: bool = False, render: bool = True, publi
             "RGH": out / "textures" / f"{base}_RGH.png",
             "NOR": out / "textures" / f"{base}_NOR.png",
         }
+        if L.get("avoid_brows") or look.get("avoid_brows"):
+            clean = avoid_brows(clean, t, int(L.get("brow_margin", look.get("brow_margin", 8))))
         if look.get("edge_pad", True):
             clean, rough, metal, nor = pad_edges(clean, rough, metal, nor, t.masks[region])
         save_rgba(clean, paths["ALB"])

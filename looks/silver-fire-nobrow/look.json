@@ -1,0 +1,23 @@
+{
+  "name": "Silver Fire No Brow",
+  "slug": "silver-fire-nobrow",
+  "template": "realistic",
+  "price": 30,
+  "tags": [],
+  "layers": [
+    {
+      "id": "face1",
+      "name": "silver fire",
+      "region": "face",
+      "parts": [
+        {
+          "mode": "paint",
+          "image": "paint_1.png"
+        }
+      ],
+      "flatten": 5
+    }
+  ],
+  "rev": 1,
+  "avoid_brows": true
+}
