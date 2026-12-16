@@ -2,7 +2,7 @@
  "slug": "black-tribal-mark",
  "name": "Black Tribal Mark",
  "template": "realistic",
- "built_at": "2026-12-14T14:27:35Z",
+ "built_at": "2026-12-16T04:07:56Z",
  "look_issues": [
   [
    "info",
@@ -30,6 +30,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 8133,
     "coverage_px": 13340,
     "coverage_pct_of_region": 1.82,
     "outside_px": 0,
@@ -80,6 +81,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 8133,
     "coverage_px": 13340,
     "coverage_pct_of_region": 1.82,
     "outside_px": 0,

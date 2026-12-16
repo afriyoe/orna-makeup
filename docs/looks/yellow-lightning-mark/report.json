@@ -2,7 +2,7 @@
  "slug": "yellow-lightning-mark",
  "name": "Yellow Lightning Mark",
  "template": "realistic",
- "built_at": "2026-12-14T15:45:45Z",
+ "built_at": "2026-12-16T06:03:46Z",
  "look_issues": [
   [
    "info",
@@ -30,6 +30,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 12692,
     "coverage_px": 27026,
     "coverage_pct_of_region": 3.68,
     "outside_px": 0,
@@ -81,6 +82,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 12692,
     "coverage_px": 27026,
     "coverage_pct_of_region": 3.68,
     "outside_px": 0,

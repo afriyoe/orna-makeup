@@ -2,7 +2,7 @@
  "slug": "ice-snowflake-mark",
  "name": "Ice Snowflake Mark",
  "template": "realistic",
- "built_at": "2026-12-14T14:53:24Z",
+ "built_at": "2026-12-16T04:46:02Z",
  "look_issues": [
   [
    "info",
@@ -30,12 +30,13 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 6806,
     "coverage_px": 20928,
     "coverage_pct_of_region": 2.85,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 9,
-    "min_edge_distance_px": 26.25
+    "min_edge_distance_px": 25.5
    },
    "clean": {
     "outline_px_repainted": 15660,
@@ -80,6 +81,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 6806,
     "coverage_px": 20928,
     "coverage_pct_of_region": 2.85,
     "outside_px": 0,

@@ -2,7 +2,7 @@
  "slug": "chrome-silver-flame-mark",
  "name": "Chrome Silver Flame Mark",
  "template": "realistic",
- "built_at": "2026-12-14T14:33:47Z",
+ "built_at": "2026-12-16T04:17:15Z",
  "look_issues": [
   [
    "info",
@@ -30,6 +30,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 22057,
     "coverage_px": 57381,
     "coverage_pct_of_region": 7.82,
     "outside_px": 0,
@@ -84,6 +85,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 22057,
     "coverage_px": 57381,
     "coverage_pct_of_region": 7.82,
     "outside_px": 0,

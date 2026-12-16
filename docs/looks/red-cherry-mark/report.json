@@ -2,7 +2,7 @@
  "slug": "red-cherry-mark",
  "name": "Red Cherry Mark",
  "template": "realistic",
- "built_at": "2026-12-14T15:24:17Z",
+ "built_at": "2026-12-16T05:31:57Z",
  "look_issues": [
   [
    "info",
@@ -30,12 +30,13 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 6732,
     "coverage_px": 10142,
     "coverage_pct_of_region": 1.38,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 9,
-    "min_edge_distance_px": 24.41
+    "min_edge_distance_px": 24.21
    },
    "clean": {
     "outline_px_repainted": 8238,
@@ -81,12 +82,13 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 6732,
     "coverage_px": 10142,
     "coverage_pct_of_region": 1.38,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 9,
-    "min_edge_distance_px": 26.25
+    "min_edge_distance_px": 26.17
    },
    "clean": {
     "outside_px_before": 0,

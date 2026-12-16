@@ -2,7 +2,7 @@
  "slug": "navy-compass-star-mark",
  "name": "Navy Compass Star Mark",
  "template": "realistic",
- "built_at": "2026-12-14T15:03:00Z",
+ "built_at": "2026-12-16T05:00:06Z",
  "look_issues": [
   [
    "info",
@@ -30,6 +30,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 14263,
     "coverage_px": 18112,
     "coverage_pct_of_region": 2.47,
     "outside_px": 0,
@@ -82,6 +83,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 14263,
     "coverage_px": 18112,
     "coverage_pct_of_region": 2.47,
     "outside_px": 0,

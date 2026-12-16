@@ -2,7 +2,7 @@
  "slug": "peacock-feather-mark",
  "name": "Peacock Feather Mark",
  "template": "realistic",
- "built_at": "2026-12-14T15:13:06Z",
+ "built_at": "2026-12-16T05:15:07Z",
  "look_issues": [
   [
    "info",
@@ -30,6 +30,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 6223,
     "coverage_px": 18145,
     "coverage_pct_of_region": 2.47,
     "outside_px": 0,
@@ -80,6 +81,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 6223,
     "coverage_px": 18145,
     "coverage_pct_of_region": 2.47,
     "outside_px": 0,

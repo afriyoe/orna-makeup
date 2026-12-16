@@ -2,7 +2,7 @@
  "slug": "orange-maple-leaf-mark",
  "name": "Orange Maple Leaf Mark",
  "template": "realistic",
- "built_at": "2026-12-14T15:09:18Z",
+ "built_at": "2026-12-16T05:09:28Z",
  "look_issues": [
   [
    "info",
@@ -30,12 +30,13 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 10278,
     "coverage_px": 20412,
     "coverage_pct_of_region": 2.78,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 38,
-    "min_edge_distance_px": 26.83
+    "min_edge_distance_px": 26.4
    },
    "clean": {
     "outline_px_repainted": 12001,
@@ -81,12 +82,13 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 10278,
     "coverage_px": 20412,
     "coverage_pct_of_region": 2.78,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 38,
-    "min_edge_distance_px": 25.5
+    "min_edge_distance_px": 25.06
    },
    "clean": {
     "outside_px_before": 0,

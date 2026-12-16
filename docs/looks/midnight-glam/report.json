@@ -2,7 +2,7 @@
  "slug": "midnight-glam",
  "name": "Midnight Glam",
  "template": "realistic",
- "built_at": "2026-12-14T14:58:29Z",
+ "built_at": "2026-12-16T04:53:36Z",
  "look_issues": [],
  "items": [
   {
@@ -25,6 +25,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 4147,
     "coverage_px": 33327,
     "coverage_pct_of_region": 25.13,
     "outside_px": 0,
@@ -75,6 +76,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 1844,
     "coverage_px": 13638,
     "coverage_pct_of_region": 34.93,
     "outside_px": 0,
@@ -125,6 +127,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 3254,
     "coverage_px": 23746,
     "coverage_pct_of_region": 3.24,
     "outside_px": 0,

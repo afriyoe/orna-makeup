@@ -2,7 +2,7 @@
  "slug": "hot-pink-flame-mark",
  "name": "Hot Pink Flame Mark",
  "template": "realistic",
- "built_at": "2026-12-14T14:52:11Z",
+ "built_at": "2026-12-16T04:44:11Z",
  "look_issues": [
   [
    "info",
@@ -30,6 +30,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 22055,
     "coverage_px": 57404,
     "coverage_pct_of_region": 7.82,
     "outside_px": 0,
@@ -83,6 +84,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 22055,
     "coverage_px": 57404,
     "coverage_pct_of_region": 7.82,
     "outside_px": 0,

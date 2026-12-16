@@ -2,7 +2,7 @@
  "slug": "purple-butterfly-mark",
  "name": "Purple Butterfly Mark",
  "template": "realistic",
- "built_at": "2026-12-14T15:18:05Z",
+ "built_at": "2026-12-16T05:22:36Z",
  "look_issues": [
   [
    "info",
@@ -30,12 +30,13 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 12021,
     "coverage_px": 43092,
     "coverage_pct_of_region": 5.87,
     "outside_px": 0,
     "faint_px": 0,
-    "islands": 10,
-    "min_edge_distance_px": 16.28
+    "islands": 8,
+    "min_edge_distance_px": 15.62
    },
    "clean": {
     "outline_px_repainted": 21300,
@@ -79,12 +80,13 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 12021,
     "coverage_px": 43092,
     "coverage_pct_of_region": 5.87,
     "outside_px": 0,
     "faint_px": 0,
-    "islands": 10,
-    "min_edge_distance_px": 18.38
+    "islands": 8,
+    "min_edge_distance_px": 17.69
    },
    "clean": {
     "outside_px_before": 0,

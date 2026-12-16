@@ -2,7 +2,7 @@
  "slug": "orange-sun-mark",
  "name": "Orange Sun Mark",
  "template": "realistic",
- "built_at": "2026-12-14T15:10:32Z",
+ "built_at": "2026-12-16T05:11:18Z",
  "look_issues": [
   [
    "info",
@@ -30,6 +30,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 6280,
     "coverage_px": 16095,
     "coverage_pct_of_region": 2.19,
     "outside_px": 0,
@@ -80,6 +81,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 6280,
     "coverage_px": 16095,
     "coverage_pct_of_region": 2.19,
     "outside_px": 0,

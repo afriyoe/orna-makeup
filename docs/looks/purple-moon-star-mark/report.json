@@ -2,7 +2,7 @@
  "slug": "purple-moon-star-mark",
  "name": "Purple Moon Star Mark",
  "template": "realistic",
- "built_at": "2026-12-14T15:20:33Z",
+ "built_at": "2026-12-16T05:26:19Z",
  "look_issues": [
   [
    "info",
@@ -30,11 +30,12 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 10982,
     "coverage_px": 14747,
     "coverage_pct_of_region": 2.01,
     "outside_px": 0,
     "faint_px": 0,
-    "islands": 50,
+    "islands": 48,
     "min_edge_distance_px": 36.0
    },
    "clean": {
@@ -82,11 +83,12 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 10982,
     "coverage_px": 14747,
     "coverage_pct_of_region": 2.01,
     "outside_px": 0,
     "faint_px": 0,
-    "islands": 50,
+    "islands": 48,
     "min_edge_distance_px": 36.0
    },
    "clean": {

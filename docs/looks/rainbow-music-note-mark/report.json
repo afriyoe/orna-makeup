@@ -2,7 +2,7 @@
  "slug": "rainbow-music-note-mark",
  "name": "Rainbow Music Note Mark",
  "template": "realistic",
- "built_at": "2026-12-14T15:23:01Z",
+ "built_at": "2026-12-16T05:30:03Z",
  "look_issues": [
   [
    "info",
@@ -30,12 +30,13 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 7725,
     "coverage_px": 11066,
     "coverage_pct_of_region": 1.51,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 9,
-    "min_edge_distance_px": 28.18
+    "min_edge_distance_px": 27.29
    },
    "clean": {
     "outline_px_repainted": 9929,
@@ -80,12 +81,13 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 7725,
     "coverage_px": 11066,
     "coverage_pct_of_region": 1.51,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 9,
-    "min_edge_distance_px": 29.53
+    "min_edge_distance_px": 28.64
    },
    "clean": {
     "outside_px_before": 0,

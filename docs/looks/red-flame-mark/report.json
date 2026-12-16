@@ -2,7 +2,7 @@
  "slug": "red-flame-mark",
  "name": "Red Flame Mark",
  "template": "realistic",
- "built_at": "2026-12-14T15:25:34Z",
+ "built_at": "2026-12-16T05:33:52Z",
  "look_issues": [
   [
    "info",
@@ -30,6 +30,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 22055,
     "coverage_px": 57404,
     "coverage_pct_of_region": 7.82,
     "outside_px": 0,
@@ -81,6 +82,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 22055,
     "coverage_px": 57404,
     "coverage_pct_of_region": 7.82,
     "outside_px": 0,

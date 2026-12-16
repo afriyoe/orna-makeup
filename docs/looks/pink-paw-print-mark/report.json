@@ -2,7 +2,7 @@
  "slug": "pink-paw-print-mark",
  "name": "Pink Paw Print Mark",
  "template": "realistic",
- "built_at": "2026-12-14T15:15:36Z",
+ "built_at": "2026-12-16T05:18:52Z",
  "look_issues": [
   [
    "info",
@@ -30,12 +30,13 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 5278,
     "coverage_px": 11780,
     "coverage_pct_of_region": 1.61,
     "outside_px": 0,
     "faint_px": 0,
-    "islands": 11,
-    "min_edge_distance_px": 31.76
+    "islands": 9,
+    "min_edge_distance_px": 30.89
    },
    "clean": {
     "outline_px_repainted": 9047,
@@ -81,12 +82,13 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 5278,
     "coverage_px": 11780,
     "coverage_pct_of_region": 1.61,
     "outside_px": 0,
     "faint_px": 0,
-    "islands": 11,
-    "min_edge_distance_px": 33.29
+    "islands": 9,
+    "min_edge_distance_px": 32.45
    },
    "clean": {
     "outside_px_before": 0,

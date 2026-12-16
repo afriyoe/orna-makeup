@@ -2,7 +2,7 @@
  "slug": "yellow-daisy-mark",
  "name": "Yellow Daisy Mark",
  "template": "realistic",
- "built_at": "2026-12-14T15:44:29Z",
+ "built_at": "2026-12-16T06:01:52Z",
  "look_issues": [
   [
    "info",
@@ -30,6 +30,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 6338,
     "coverage_px": 18837,
     "coverage_pct_of_region": 2.57,
     "outside_px": 0,
@@ -80,6 +81,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 6338,
     "coverage_px": 18837,
     "coverage_pct_of_region": 2.57,
     "outside_px": 0,

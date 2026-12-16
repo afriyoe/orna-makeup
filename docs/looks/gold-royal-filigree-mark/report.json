@@ -2,7 +2,7 @@
  "slug": "gold-royal-filigree-mark",
  "name": "Gold Royal Filigree Mark",
  "template": "realistic",
- "built_at": "2026-12-14T14:47:17Z",
+ "built_at": "2026-12-16T04:36:47Z",
  "look_issues": [
   [
    "info",
@@ -30,12 +30,13 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 12858,
     "coverage_px": 25586,
     "coverage_pct_of_region": 3.49,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 11,
-    "min_edge_distance_px": 3.0
+    "min_edge_distance_px": 2.24
    },
    "clean": {
     "outline_px_repainted": 21175,
@@ -81,16 +82,17 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 12861,
     "coverage_px": 25585,
     "coverage_pct_of_region": 3.49,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 11,
-    "min_edge_distance_px": 3.0
+    "min_edge_distance_px": 2.83
    },
    "clean": {
     "outside_px_before": 0,
-    "faint_px_removed": 0,
+    "faint_px_removed": 1,
     "island_px_removed": 0,
     "outside_px_after": 0,
     "coverage_px": 25585

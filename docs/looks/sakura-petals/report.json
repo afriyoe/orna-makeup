@@ -2,7 +2,7 @@
  "slug": "sakura-petals",
  "name": "Sakura Petals",
  "template": "blocky",
- "built_at": "2026-12-14T15:30:28Z",
+ "built_at": "2026-12-16T05:41:15Z",
  "look_issues": [
   [
    "info",
@@ -30,12 +30,13 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 6555,
     "coverage_px": 8935,
     "coverage_pct_of_region": 1.38,
     "outside_px": 0,
     "faint_px": 0,
-    "islands": 24,
-    "min_edge_distance_px": 3.0
+    "islands": 23,
+    "min_edge_distance_px": 2.24
    },
    "clean": {
     "outline_px_repainted": 8390,

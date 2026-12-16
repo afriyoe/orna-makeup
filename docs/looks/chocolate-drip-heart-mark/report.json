@@ -2,7 +2,7 @@
  "slug": "chocolate-drip-heart-mark",
  "name": "Chocolate Drip Heart Mark",
  "template": "realistic",
- "built_at": "2026-12-14T14:32:33Z",
+ "built_at": "2026-12-16T04:15:25Z",
  "look_issues": [
   [
    "info",
@@ -30,6 +30,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 8149,
     "coverage_px": 21866,
     "coverage_pct_of_region": 2.98,
     "outside_px": 0,
@@ -81,12 +82,13 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 8149,
     "coverage_px": 21866,
     "coverage_pct_of_region": 2.98,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 11,
-    "min_edge_distance_px": 35.23
+    "min_edge_distance_px": 34.67
    },
    "clean": {
     "outside_px_before": 0,

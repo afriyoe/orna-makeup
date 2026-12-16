@@ -2,7 +2,7 @@
  "slug": "green-clover-mark",
  "name": "Green Clover Mark",
  "template": "realistic",
- "built_at": "2026-12-14T14:48:30Z",
+ "built_at": "2026-12-16T04:38:38Z",
  "look_issues": [
   [
    "info",
@@ -30,6 +30,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 7952,
     "coverage_px": 16184,
     "coverage_pct_of_region": 2.21,
     "outside_px": 0,
@@ -80,6 +81,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 7952,
     "coverage_px": 16184,
     "coverage_pct_of_region": 2.21,
     "outside_px": 0,

@@ -2,7 +2,7 @@
  "slug": "neon-pink-flame-mark",
  "name": "Neon Pink Flame Mark",
  "template": "realistic",
- "built_at": "2026-12-14T15:06:47Z",
+ "built_at": "2026-12-16T05:05:44Z",
  "look_issues": [
   [
    "info",
@@ -30,6 +30,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 21194,
     "coverage_px": 58532,
     "coverage_pct_of_region": 7.98,
     "outside_px": 0,
@@ -83,6 +84,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 21194,
     "coverage_px": 58532,
     "coverage_pct_of_region": 7.98,
     "outside_px": 0,

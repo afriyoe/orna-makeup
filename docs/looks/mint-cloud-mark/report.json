@@ -2,7 +2,7 @@
  "slug": "mint-cloud-mark",
  "name": "Mint Cloud Mark",
  "template": "realistic",
- "built_at": "2026-12-14T15:00:28Z",
+ "built_at": "2026-12-16T04:56:18Z",
  "look_issues": [
   [
    "info",
@@ -30,12 +30,13 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 4744,
     "coverage_px": 13741,
     "coverage_pct_of_region": 1.87,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 9,
-    "min_edge_distance_px": 25.94
+    "min_edge_distance_px": 25.06
    },
    "clean": {
     "outline_px_repainted": 7389,
@@ -80,12 +81,13 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 4744,
     "coverage_px": 13741,
     "coverage_pct_of_region": 1.87,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 9,
-    "min_edge_distance_px": 27.29
+    "min_edge_distance_px": 26.4
    },
    "clean": {
     "outside_px_before": 0,

@@ -2,7 +2,7 @@
  "slug": "blue-raindrop-mark",
  "name": "Blue Raindrop Mark",
  "template": "realistic",
- "built_at": "2026-12-14T14:30:04Z",
+ "built_at": "2026-12-16T04:11:40Z",
  "look_issues": [
   [
    "info",
@@ -30,6 +30,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 3856,
     "coverage_px": 9976,
     "coverage_pct_of_region": 1.36,
     "outside_px": 0,
@@ -80,6 +81,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 3856,
     "coverage_px": 9976,
     "coverage_pct_of_region": 1.36,
     "outside_px": 0,

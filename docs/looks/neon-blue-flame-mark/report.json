@@ -2,7 +2,7 @@
  "slug": "neon-blue-flame-mark",
  "name": "Neon Blue Flame Mark",
  "template": "realistic",
- "built_at": "2026-12-14T15:04:14Z",
+ "built_at": "2026-12-16T05:01:57Z",
  "look_issues": [
   [
    "info",
@@ -30,6 +30,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 21194,
     "coverage_px": 58532,
     "coverage_pct_of_region": 7.98,
     "outside_px": 0,
@@ -83,6 +84,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 21194,
     "coverage_px": 58532,
     "coverage_pct_of_region": 7.98,
     "outside_px": 0,

@@ -2,7 +2,7 @@
  "slug": "blue-wave-mark",
  "name": "Blue Wave Mark",
  "template": "realistic",
- "built_at": "2026-12-14T14:31:20Z",
+ "built_at": "2026-12-16T04:13:35Z",
  "look_issues": [
   [
    "info",
@@ -30,12 +30,13 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 14376,
     "coverage_px": 35178,
     "coverage_pct_of_region": 4.79,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 19,
-    "min_edge_distance_px": 34.0
+    "min_edge_distance_px": 33.0
    },
    "clean": {
     "outline_px_repainted": 22743,
@@ -81,12 +82,13 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 14376,
     "coverage_px": 35178,
     "coverage_pct_of_region": 4.79,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 19,
-    "min_edge_distance_px": 34.0
+    "min_edge_distance_px": 33.0
    },
    "clean": {
     "outside_px_before": 0,

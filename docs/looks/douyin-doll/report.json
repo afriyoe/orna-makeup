@@ -2,7 +2,7 @@
  "slug": "douyin-doll",
  "name": "Douyin Doll",
  "template": "realistic",
- "built_at": "2026-12-14T14:38:50Z",
+ "built_at": "2026-12-16T04:24:50Z",
  "look_issues": [],
  "items": [
   {
@@ -25,6 +25,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 6280,
     "coverage_px": 27238,
     "coverage_pct_of_region": 3.71,
     "outside_px": 0,
@@ -74,6 +75,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 3892,
     "coverage_px": 29124,
     "coverage_pct_of_region": 21.96,
     "outside_px": 0,
@@ -122,6 +124,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 1802,
     "coverage_px": 12870,
     "coverage_pct_of_region": 32.96,
     "outside_px": 0,

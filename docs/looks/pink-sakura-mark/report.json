@@ -2,7 +2,7 @@
  "slug": "pink-sakura-mark",
  "name": "Pink Sakura Mark",
  "template": "realistic",
- "built_at": "2026-12-14T15:16:53Z",
+ "built_at": "2026-12-16T05:20:47Z",
  "look_issues": [
   [
    "info",
@@ -30,6 +30,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 20960,
     "coverage_px": 64246,
     "coverage_pct_of_region": 8.76,
     "outside_px": 0,
@@ -83,6 +84,7 @@
      1024
     ],
     "mode": "RGBA",
+    "edge_pad_px": 20960,
     "coverage_px": 64246,
     "coverage_pct_of_region": 8.76,
     "outside_px": 0,
