@@ -23,12 +23,14 @@
           "at": "side_full",
           "side": "left",
           "key": "none",
-          "finish": "satin"
+          "finish": "satin",
+          "x": 563,
+          "width": 660
         }
       ]
     }
   ],
-  "rev": 1,
+  "rev": 2,
   "avoid_brows": true,
   "avoid_eyes": 18
 }

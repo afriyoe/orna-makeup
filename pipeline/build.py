@@ -128,6 +128,38 @@ def build_layer(t, layer: dict, look_dir: Path, seed: int):
     return clean, rough, metal, nor, stats, notes
 
 
+def reach_center(clean, rough, metal, nor, t, gap=45.0):
+    """Stretch a one-side design toward the face centre so it reaches the middle of the forehead and the side
+    of the nose (visible from the front, not only from the side). The outer edge stays where it is; the inner
+    edge moves to `gap` px from the centre line."""
+    import cv2
+    a = clean[..., 3]
+    ys, xs = np.nonzero(a > 0.05)
+    if not len(xs):
+        return clean, rough, metal, nor
+    cx = float(t.anchors()["center_x"])
+    H, W = a.shape
+    if xs.mean() < cx:   # design on the image-left half: inner edge = max x
+        x_out, x_in, tgt = float(xs.min()), float(xs.max()), cx - gap
+    else:
+        x_out, x_in, tgt = float(xs.max()), float(xs.min()), cx + gap
+    if abs(tgt - x_out) <= abs(x_in - x_out):
+        return clean, rough, metal, nor
+    k = (x_in - x_out) / (tgt - x_out)
+    X = np.arange(W, dtype=np.float32)
+    srcx = (x_out + (X - x_out) * k).astype(np.float32)
+    mapx = np.repeat(srcx[None, :], H, 0)
+    mapy = np.repeat(np.arange(H, dtype=np.float32)[:, None], W, 1)
+    def w(img):
+        img = np.ascontiguousarray(img.astype(np.float32))
+        out = cv2.remap(img, mapx, mapy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+        return out.reshape(img.shape)
+    c2 = w(clean)
+    allowed = t.masks["face"]
+    c2[..., 3] *= allowed
+    return c2, w(rough), w(metal), w(nor)
+
+
 def avoid_brows(clean, t, margin=8, taper=40, min_island=600, eyes=0, mode="taper"):
     """Keep the design off the eyebrow meshes (mask_brows.png = eyebrows projected to face UV).
     Strokes are not chopped: they get thinner as they approach the brow and end in a smooth point
@@ -302,6 +334,8 @@ def build(look_path: Path, run_blender: bool = False, render: bool = True, publi
             "RGH": out / "textures" / f"{base}_RGH.png",
             "NOR": out / "textures" / f"{base}_NOR.png",
         }
+        if look.get("reach_center") is not None:
+            clean, rough, metal, nor = reach_center(clean, rough, metal, nor, t, float(look["reach_center"]))
         if L.get("avoid_brows") or look.get("avoid_brows") or look.get("avoid_eyes"):
             clean = avoid_brows(clean, t, int(L.get("brow_margin", look.get("brow_margin", 8))),
                                 eyes=int(look.get("avoid_eyes", 0)), mode=look.get("avoid_mode", "taper"))
