@@ -128,27 +128,35 @@ def build_layer(t, layer: dict, look_dir: Path, seed: int):
     return clean, rough, metal, nor, stats, notes
 
 
-def avoid_brows(clean, t, margin=8):
-    """Cut the design away from under the eyebrow meshes (mask_brows.png = eyebrows projected to face UV),
-    with a soft edge so the cut blends like the rest of the design."""
+def avoid_brows(clean, t, margin=8, taper=40, min_island=600):
+    """Keep the design off the eyebrow meshes (mask_brows.png = eyebrows projected to face UV).
+    Strokes are not chopped: they get thinner as they approach the brow and end in a smooth point
+    (like a flame tip); small leftover pieces are removed entirely."""
     from scipy import ndimage as ndi
     from PIL import Image
     d = TEMPLATES / t.name / "mask_brows.png"
     if not d.exists():
         return clean
-    m = np.asarray(Image.open(d).convert("L").resize(clean.shape[1::-1])) > 127
-    if margin > 0:
-        m = ndi.binary_dilation(m, iterations=margin)
-    soft = ndi.gaussian_filter(m.astype(np.float32), 1.2)
-    clean = clean.copy()
-    a = clean[..., 3] * np.clip(1.0 - soft * 1.6, 0, 1)
-    a[a < 10 / 255] = 0
-    lab, n = ndi.label(a > 0)
+    brow = np.asarray(Image.open(d).convert("L").resize(clean.shape[1::-1])) > 127
+    a = clean[..., 3].astype(np.float32)
+    inside = a > 0.5
+    half_w = ndi.distance_transform_edt(inside)              # stroke half-width at each pixel
+    dist = ndi.distance_transform_edt(~brow) - margin         # distance to the brow (+ margin)
+    need = np.clip((taper - dist) / taper, 0, None) * (half_w.max() + 2)
+    keep = inside & (half_w > need) & (dist > 0)
+    # grow back the kept core so tips stay rounded but never re-enter the brow zone
+    grow = ndi.distance_transform_edt(~keep) <= np.maximum(0, np.minimum(half_w, need + 1.5))
+    keep = (keep | (grow & inside)) & (dist > 0)
+    lab, n = ndi.label(keep)
     if n:
         sizes = ndi.sum(np.ones_like(a), lab, range(1, n + 1))
-        small = np.isin(lab, np.nonzero(sizes < 40)[0] + 1)
-        a[small] = 0
-    clean[..., 3] = a
+        keep &= np.isin(lab, np.nonzero(sizes >= min_island)[0] + 1)
+    soft = ndi.gaussian_filter(keep.astype(np.float32), 0.9)
+    soft = np.clip((soft - 0.25) / 0.5, 0, 1)
+    soft = soft * soft * (3 - 2 * soft)
+    clean = clean.copy()
+    clean[..., 3] = np.minimum(a, soft)
+    clean[..., 3][clean[..., 3] < 10 / 255] = 0
     return clean
 
 
