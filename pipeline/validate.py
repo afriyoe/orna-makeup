@@ -43,16 +43,18 @@ def check_texture(alb_path, region: str, template: str = "blocky", strict_size: 
         return issues, info, None
     a = np.asarray(im.resize((1024, 1024)) if im.size != (1024, 1024) else im)[..., 3]
     allowed = t.masks[region]
-    vis = a > 0
+    pad = a == 1  # deliberate 1/255 edge pad (keeps RGB through Roblox upload; invisible)
+    info["edge_pad_px"] = int(pad.sum())
+    vis = a > 1
     info["coverage_px"] = int(vis.sum())
     info["coverage_pct_of_region"] = round(100 * float((vis & allowed).sum()) / max(1, allowed.sum()), 2)
     if not vis.any():
         issues.append(("error", "Layer is empty (fully transparent)."))
-    outside = vis & ~allowed
+    outside = (a > 0) & ~allowed
     info["outside_px"] = int(outside.sum())
     if outside.any():
         issues.append(("error", f"{int(outside.sum())} visible pixels lie outside the {region} region (forbidden zone). Run clean."))
-    faint = (a > 0) & (a < 10)
+    faint = (a > 1) & (a < 10)
     info["faint_px"] = int(faint.sum())
     if faint.sum() > 0:
         lvl = "error" if (faint & ~ndi.binary_dilation(a >= 10, iterations=2)).sum() > 20 else "warn"

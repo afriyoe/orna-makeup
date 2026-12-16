@@ -128,6 +128,27 @@ def build_layer(t, layer: dict, look_dir: Path, seed: int):
     return clean, rough, metal, nor, stats, notes
 
 
+def pad_edges(clean, rough, metal, nor, allowed, px=4):
+    """Roblox zeroes RGB of fully transparent texels on upload. Texture filtering at the design edge then mixes
+    in black colour and a (0,0,0) normal, which shows as a dark dotted rim in Studio/game (proven in Studio
+    2026-12-16). Fix: give every texel the nearest design value, and lift alpha to 1/255 (invisible) in a thin
+    band around the design so those texels keep their RGB after upload."""
+    from scipy import ndimage as ndi
+    a = clean[..., 3]
+    vis = a > 0
+    if not vis.any():
+        return clean, rough, metal, nor
+    _, (iy, ix) = ndi.distance_transform_edt(~vis, return_indices=True)
+    clean = clean.copy()
+    clean[..., :3] = np.where(vis[..., None], clean[..., :3], clean[iy, ix, :3])
+    rough = np.where(vis.reshape(vis.shape + (1,) * (rough.ndim - 2)), rough, rough[iy, ix])
+    metal = np.where(vis.reshape(vis.shape + (1,) * (metal.ndim - 2)), metal, metal[iy, ix])
+    nor = np.where(vis.reshape(vis.shape + (1,) * (nor.ndim - 2)), nor, nor[iy, ix])
+    band = ndi.binary_dilation(vis, iterations=px) & ~vis & allowed
+    clean[..., 3] = np.where(band, 1.0 / 255.0, a)
+    return clean, rough, metal, nor
+
+
 def _sided(name: str, side: str) -> str:
     """'Blue Flame Mark' + left -> 'Blue Flame Mark Left' (swaps an existing Left/Right word)."""
     import re
@@ -239,6 +260,8 @@ def build(look_path: Path, run_blender: bool = False, render: bool = True, publi
             "RGH": out / "textures" / f"{base}_RGH.png",
             "NOR": out / "textures" / f"{base}_NOR.png",
         }
+        if look.get("edge_pad", True):
+            clean, rough, metal, nor = pad_edges(clean, rough, metal, nor, t.masks[region])
         save_rgba(clean, paths["ALB"])
         save_map_with_alpha(metal, clean[..., 3], paths["MET"])
         save_map_with_alpha(rough, clean[..., 3], paths["RGH"])
