@@ -1,5 +1,28 @@
 [
  {
+  "slug": "silver-fire-nobrow",
+  "name": "Silver Fire No Brow",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-16T10:17:10Z",
+  "items": [
+   {
+    "name": "silver fire",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_silver_fire_no_brow_Face01.png",
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
   "slug": "yellow-lightning-mark",
   "name": "Yellow Lightning Mark",
   "template": "realistic",
