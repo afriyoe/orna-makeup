@@ -462,6 +462,8 @@ def upload_sheet(look, report):
 
 
 def package(out: Path, slug: str):
+    if (look_dir / "LICENSE.txt").exists():
+        shutil.copy(look_dir / "LICENSE.txt", out / "LICENSE.txt")
     z = out / f"{slug}_package.zip"
     with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
         for p in out.rglob("*"):

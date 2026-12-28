@@ -1,0 +1,31 @@
+{
+  "name": "Phoenix Wing",
+  "template": "realistic",
+  "price": 30,
+  "rev": 1,
+  "tags": [
+    "phoenix",
+    "wing",
+    "sayap",
+    "fire",
+    "fantasy",
+    "face mark"
+  ],
+  "layers": [
+    {
+      "id": "face1",
+      "region": "face",
+      "name": "Phoenix Wing",
+      "side": "right",
+      "mirror_pair": true,
+      "outline": "keep",
+      "parts": [
+        {
+          "mode": "texture",
+          "image": "phoenix_uv.png",
+          "finish": "satin"
+        }
+      ]
+    }
+  ]
+}
