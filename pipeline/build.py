@@ -289,6 +289,8 @@ def build(look_path: Path, run_blender: bool = False, render: bool = True, publi
     if out.exists():
         shutil.rmtree(out)
     (out / "textures").mkdir(parents=True)
+    if (look_dir / "LICENSE.txt").exists():
+        shutil.copy(look_dir / "LICENSE.txt", out / "LICENSE.txt")
     layers = look["layers"]
     report = {"slug": slug, "name": look["name"], "template": tname, "built_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
               "look_issues": validate.check_look(layers), "items": []}
@@ -462,8 +464,6 @@ def upload_sheet(look, report):
 
 
 def package(out: Path, slug: str):
-    if (look_dir / "LICENSE.txt").exists():
-        shutil.copy(look_dir / "LICENSE.txt", out / "LICENSE.txt")
     z = out / f"{slug}_package.zip"
     with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
         for p in out.rglob("*"):
