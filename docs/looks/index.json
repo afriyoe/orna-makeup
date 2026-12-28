@@ -1,5 +1,98 @@
 [
  {
+  "slug": "phoenix-wing",
+  "name": "Phoenix Wing",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-28T03:03:52Z",
+  "items": [
+   {
+    "name": "Phoenix Wing Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_phoenix_wing_Face01.png",
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
+   },
+   {
+    "name": "Phoenix Wing Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_phoenix_wing_Face02.png",
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "galaxy-wave",
+  "name": "Galaxy Wave",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-28T03:01:54Z",
+  "items": [
+   {
+    "name": "Galaxy Wave Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_galaxy_wave_Face01.png",
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
+   },
+   {
+    "name": "Galaxy Wave Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_galaxy_wave_Face02.png",
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "crimson-rose-vine",
+  "name": "Crimson Rose Vine",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-28T02:59:56Z",
+  "items": [
+   {
+    "name": "Crimson Rose Vine Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_crimson_rose_vine_Face01.png",
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
+   },
+   {
+    "name": "Crimson Rose Vine Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_crimson_rose_vine_Face02.png",
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
   "slug": "yellow-lightning-mark-clear-eyes",
   "name": "Yellow Lightning Mark Clear Eyes",
   "template": "realistic",
