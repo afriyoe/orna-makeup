@@ -1,0 +1,31 @@
+{
+  "name": "Nine Tail Kitsune",
+  "template": "realistic",
+  "price": 30,
+  "rev": 1,
+  "tags": [
+    "kitsune",
+    "fox",
+    "rubah",
+    "nine tails",
+    "red",
+    "face mark"
+  ],
+  "layers": [
+    {
+      "id": "face1",
+      "region": "face",
+      "name": "Nine Tail Kitsune",
+      "side": "right",
+      "mirror_pair": true,
+      "outline": "keep",
+      "parts": [
+        {
+          "mode": "texture",
+          "image": "kitsune_uv.png",
+          "finish": "satin"
+        }
+      ]
+    }
+  ]
+}

@@ -60,4 +60,6 @@ class Canvas:
         s.rgb[y0:y1, x0:x1] += (hexc(col) - s.rgb[y0:y1, x0:x1]) * np.clip(g, 0, 1)
     def save(s, path):
         rgb = s.rgb.clip(0, 1); a = cv2.resize(s.a, (1024, 1024), interpolation=cv2.INTER_AREA); p = cv2.resize(rgb*s.a[..., None], (1024, 1024), interpolation=cv2.INTER_AREA)
+        n, l, st, _ = cv2.connectedComponentsWithStats((a > .04).astype(np.uint8), connectivity=8)  # one piece only: drop stray specks
+        a = np.where(l == 1+int(np.argmax(st[1:, 4])), a, 0)
         p = p / np.maximum(a, 1e-4)[..., None]; out = np.dstack([p[..., ::-1].clip(0, 1), a]); cv2.imwrite(path, (out*255 + .5).astype(np.uint8))
