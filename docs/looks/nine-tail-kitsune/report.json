@@ -2,7 +2,7 @@
  "slug": "nine-tail-kitsune",
  "name": "Nine Tail Kitsune",
  "template": "realistic",
- "built_at": "2026-12-28T03:30:43Z",
+ "built_at": "2026-12-28T03:39:15Z",
  "look_issues": [
   [
    "info",
@@ -30,20 +30,20 @@
      1024
     ],
     "mode": "RGBA",
-    "edge_pad_px": 16439,
-    "coverage_px": 83493,
-    "coverage_pct_of_region": 11.38,
+    "edge_pad_px": 18884,
+    "coverage_px": 84801,
+    "coverage_pct_of_region": 11.56,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 1,
-    "min_edge_distance_px": 2.24
+    "min_edge_distance_px": 6.0
    },
    "clean": {
-    "outside_px_before": 304,
-    "faint_px_removed": 2,
+    "outside_px_before": 0,
+    "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 83493
+    "coverage_px": 84801
    },
    "notes": [],
    "description": "Nine Tail Kitsune Right \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
@@ -81,20 +81,20 @@
      1024
     ],
     "mode": "RGBA",
-    "edge_pad_px": 16454,
-    "coverage_px": 83472,
-    "coverage_pct_of_region": 11.37,
+    "edge_pad_px": 18884,
+    "coverage_px": 84801,
+    "coverage_pct_of_region": 11.56,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 1,
-    "min_edge_distance_px": 2.24
+    "min_edge_distance_px": 6.0
    },
    "clean": {
     "outside_px_before": 0,
-    "faint_px_removed": 15,
+    "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 83472
+    "coverage_px": 84801
    },
    "notes": [
     "mirrored copy (Left/Right pair)"

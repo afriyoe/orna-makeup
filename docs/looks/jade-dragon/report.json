@@ -2,7 +2,7 @@
  "slug": "jade-dragon",
  "name": "Jade Dragon",
  "template": "realistic",
- "built_at": "2026-12-28T03:28:54Z",
+ "built_at": "2026-12-28T03:37:19Z",
  "look_issues": [
   [
    "info",
@@ -30,20 +30,20 @@
      1024
     ],
     "mode": "RGBA",
-    "edge_pad_px": 18423,
-    "coverage_px": 71812,
-    "coverage_pct_of_region": 9.79,
+    "edge_pad_px": 18666,
+    "coverage_px": 74319,
+    "coverage_pct_of_region": 10.13,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 1,
     "min_edge_distance_px": 2.24
    },
    "clean": {
-    "outside_px_before": 26,
-    "faint_px_removed": 0,
+    "outside_px_before": 51,
+    "faint_px_removed": 3,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 71812
+    "coverage_px": 74319
    },
    "notes": [],
    "description": "Jade Dragon Right \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
@@ -81,9 +81,9 @@
      1024
     ],
     "mode": "RGBA",
-    "edge_pad_px": 18418,
-    "coverage_px": 71806,
-    "coverage_pct_of_region": 9.79,
+    "edge_pad_px": 18670,
+    "coverage_px": 74313,
+    "coverage_pct_of_region": 10.13,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 1,
@@ -91,10 +91,10 @@
    },
    "clean": {
     "outside_px_before": 0,
-    "faint_px_removed": 5,
+    "faint_px_removed": 6,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 71806
+    "coverage_px": 74313
    },
    "notes": [
     "mirrored copy (Left/Right pair)"

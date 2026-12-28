@@ -2,7 +2,7 @@
  "slug": "abyss-kraken",
  "name": "Abyss Kraken",
  "template": "realistic",
- "built_at": "2026-12-28T03:27:06Z",
+ "built_at": "2026-12-28T03:35:25Z",
  "look_issues": [
   [
    "info",
@@ -30,20 +30,20 @@
      1024
     ],
     "mode": "RGBA",
-    "edge_pad_px": 17578,
-    "coverage_px": 83172,
-    "coverage_pct_of_region": 11.33,
+    "edge_pad_px": 16499,
+    "coverage_px": 89980,
+    "coverage_pct_of_region": 12.26,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 1,
-    "min_edge_distance_px": 13.93
+    "min_edge_distance_px": 8.0
    },
    "clean": {
     "outside_px_before": 0,
     "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 83172
+    "coverage_px": 89980
    },
    "notes": [],
    "description": "Abyss Kraken Right \u2014 face makeup by ORNA. Works on Roblox dynamic heads & blocky heads. Mix & match with other ORNA makeup for a full look! \ud83d\udc84",
@@ -81,20 +81,20 @@
      1024
     ],
     "mode": "RGBA",
-    "edge_pad_px": 17578,
-    "coverage_px": 83172,
-    "coverage_pct_of_region": 11.33,
+    "edge_pad_px": 16499,
+    "coverage_px": 89980,
+    "coverage_pct_of_region": 12.26,
     "outside_px": 0,
     "faint_px": 0,
     "islands": 1,
-    "min_edge_distance_px": 13.6
+    "min_edge_distance_px": 8.0
    },
    "clean": {
     "outside_px_before": 0,
     "faint_px_removed": 0,
     "island_px_removed": 0,
     "outside_px_after": 0,
-    "coverage_px": 83172
+    "coverage_px": 89980
    },
    "notes": [
     "mirrored copy (Left/Right pair)"
