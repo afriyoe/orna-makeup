@@ -1,339 +1,339 @@
 {
- "generated_at": "2026-12-21T07:24:19Z",
- "total": 531,
+ "generated_at": "2026-12-28T08:18:11Z",
+ "total": 486,
  "types": {
   "FaceMakeup": {
-   "count": 92,
-   "favorites_total": 225851,
-   "favorites_per_item": 2454.9,
+   "count": 114,
+   "favorites_total": 252054,
+   "favorites_per_item": 2211.0,
    "top": [
     {
      "id": 123316458229208,
      "name": "Cute Light Blush",
      "creator": "fearFaerie",
-     "favorites": 34441,
+     "favorites": 34936,
      "price": 30
     },
     {
      "id": 133520807586498,
      "name": "Shy Kawaii Face V2",
      "creator": "Too Accessible",
-     "favorites": 19977,
+     "favorites": 20284,
      "price": 30
     },
     {
      "id": 114364952007410,
      "name": "Blush",
      "creator": "fearFaerie",
-     "favorites": 11414,
+     "favorites": 11870,
      "price": 30
     },
     {
      "id": 80645451556160,
      "name": "Blood Splatter Halloween",
      "creator": "frenchrxses",
-     "favorites": 9430,
+     "favorites": 9628,
+     "price": 30
+    },
+    {
+     "id": 102000343258556,
+     "name": "Gaara Red Kanji Marking Naruto",
+     "creator": "Dokun's Wardrobe",
+     "favorites": 9479,
      "price": 30
     },
     {
      "id": 100275989221618,
      "name": "Red Lipstick Kiss Marks",
      "creator": "Respawn Beauty",
-     "favorites": 9168,
+     "favorites": 9457,
      "price": 30
     },
     {
      "id": 109736098880351,
      "name": "cute pink blush kawai face UwU",
      "creator": "Sweet dolls !",
-     "favorites": 8300,
+     "favorites": 9149,
      "price": 30
     },
     {
      "id": 101765962851559,
      "name": "Cursed Markings Face Tattoo",
      "creator": "Zerphy's Faces",
-     "favorites": 8053,
-     "price": 30
-    },
-    {
-     "id": 134050108612954,
-     "name": "Clown",
-     "creator": "helfiart",
-     "favorites": 7214,
-     "price": 30
-    },
-    {
-     "id": 132893787840269,
-     "name": "Anime Burn Scar Left",
-     "creator": "FACIN",
-     "favorites": 7077,
-     "price": 30
-    },
-    {
-     "id": 101498227072468,
-     "name": "Red Splatters Paint On Face",
-     "creator": "Project - Realization",
-     "favorites": 7011,
+     "favorites": 8336,
      "price": 30
     },
     {
      "id": 136404869962138,
      "name": "Strawberry Fairy Blush",
      "creator": "frenchrxses",
-     "favorites": 6836,
+     "favorites": 7582,
+     "price": 30
+    },
+    {
+     "id": 132893787840269,
+     "name": "Anime Burn Scar Left",
+     "creator": "FACIN",
+     "favorites": 7266,
      "price": 30
     },
     {
      "id": 100014777490530,
      "name": "Blush - Red",
      "creator": "Nepeta Art",
-     "favorites": 6561,
+     "favorites": 6799,
      "price": 30
     },
     {
      "id": 93274609399388,
      "name": "Anime Girl Blush",
      "creator": "frenchrxses",
-     "favorites": 6116,
+     "favorites": 6317,
      "price": 30
     },
     {
      "id": 84314818586708,
      "name": "Cute girl Light Blush KAWAI",
      "creator": "Sweet dolls !",
-     "favorites": 5993,
+     "favorites": 6162,
      "price": 30
     },
     {
      "id": 122420832722145,
      "name": "Cute Freckles and Blushes",
      "creator": "Face Up Collection",
-     "favorites": 5184,
+     "favorites": 5517,
+     "price": 30
+    },
+    {
+     "id": 120526727839676,
+     "name": "Brown Chocolate Face Makeup",
+     "creator": "Glow District Studio",
+     "favorites": 5176,
      "price": 30
     }
    ]
   },
   "EyeMakeup": {
-   "count": 350,
-   "favorites_total": 70373,
-   "favorites_per_item": 201.1,
+   "count": 223,
+   "favorites_total": 68119,
+   "favorites_per_item": 305.5,
    "top": [
-    {
-     "id": 84342331128376,
-     "name": "Kawaii Hearts Blush Eyeshadow",
-     "creator": "Superfacial",
-     "favorites": 4763,
-     "price": 30
-    },
     {
      "id": 128012015026356,
      "name": "Bear Claw Scar",
      "creator": "Kreemod",
-     "favorites": 4675,
+     "favorites": 4994,
+     "price": 30
+    },
+    {
+     "id": 84342331128376,
+     "name": "Kawaii Hearts Blush Eyeshadow",
+     "creator": "Superfacial",
+     "favorites": 4832,
      "price": 30
     },
     {
      "id": 101478199390369,
      "name": "Eye Scar",
      "creator": "Bundle Outlet",
-     "favorites": 3376,
+     "favorites": 3459,
      "price": 30
     },
     {
      "id": 85132397559503,
      "name": "Strawberry makeup eyeshadow",
      "creator": "Gabipreset",
-     "favorites": 2913,
+     "favorites": 2984,
      "price": 30
     },
     {
      "id": 93837555505771,
      "name": "Emo Black Mask Eyeshadow",
      "creator": "PotatoPaws",
-     "favorites": 2358,
+     "favorites": 2411,
      "price": 30
     },
     {
      "id": 87844660140166,
      "name": "Baddie Lashes Eyeliner",
      "creator": "M4nele",
-     "favorites": 2289,
+     "favorites": 2352,
      "price": 30
     },
     {
      "id": 112216240798271,
      "name": "Single Eye Scar",
      "creator": "Bundle Outlet",
-     "favorites": 2046,
+     "favorites": 2248,
      "price": 30
     },
     {
      "id": 126798543005585,
      "name": "Eye Scar",
      "creator": "dépaysemenť",
-     "favorites": 2041,
+     "favorites": 2081,
      "price": 30
     },
     {
      "id": 106239229067079,
      "name": "Void Scars",
      "creator": "Kreemod",
-     "favorites": 1555,
+     "favorites": 1605,
      "price": 30
     },
     {
      "id": 133938101632994,
      "name": "Eye Scar",
      "creator": "dépaysemenť",
-     "favorites": 1536,
+     "favorites": 1574,
      "price": 30
     },
     {
      "id": 110814909141314,
      "name": "Glowy Summer Eyeshadow",
      "creator": "frenchrxses",
-     "favorites": 1425,
+     "favorites": 1472,
      "price": 30
     },
     {
      "id": 88643053858216,
      "name": "Vampire Goth Eyeliner",
      "creator": "Superfacial",
-     "favorites": 1246,
+     "favorites": 1272,
      "price": 30
     },
     {
      "id": 110981453343109,
      "name": "Frost Eye Scars",
      "creator": "Kreemod",
-     "favorites": 1243,
+     "favorites": 1270,
      "price": 30
     },
     {
      "id": 95224958451758,
      "name": "Glowy Zara Eyeshadow Makeup",
      "creator": "frenchrxses",
-     "favorites": 1137,
+     "favorites": 1165,
      "price": 30
     },
     {
      "id": 89994332045717,
      "name": "large eyeliner",
      "creator": "WhoseTrade",
-     "favorites": 975,
+     "favorites": 1010,
      "price": 30
     }
    ]
   },
   "LipMakeup": {
-   "count": 89,
-   "favorites_total": 106064,
-   "favorites_per_item": 1191.7,
+   "count": 149,
+   "favorites_total": 155383,
+   "favorites_per_item": 1042.8,
    "top": [
     {
      "id": 137367697075060,
      "name": "Left Anime Scar Teeth",
      "creator": "FACIN",
-     "favorites": 13051,
+     "favorites": 14219,
      "price": 30
     },
     {
      "id": 140026503407612,
      "name": "Baddie Overlined Red Glossy Lip Combo",
      "creator": "fearFaerie",
-     "favorites": 12175,
+     "favorites": 12593,
      "price": 30
     },
     {
      "id": 82397905227636,
      "name": "Macho Mustache Lips",
      "creator": "Superfacial",
-     "favorites": 8525,
+     "favorites": 8666,
      "price": 30
     },
     {
      "id": 80098409521091,
      "name": "Vertical Labret Lip Piercing",
      "creator": "Respawn Beauty",
-     "favorites": 6917,
+     "favorites": 7381,
      "price": 30
     },
     {
      "id": 134499201953485,
      "name": "Pink Lips",
      "creator": "LoveCute UGC",
-     "favorites": 3976,
-     "price": 30
-    },
-    {
-     "id": 88062987849480,
-     "name": "Soft Natural Everyday Skin Color Lips Light Matte",
-     "creator": "Style Stars UGC",
-     "favorites": 3703,
+     "favorites": 4064,
      "price": 30
     },
     {
      "id": 110984407692876,
      "name": "Doll lips",
      "creator": "Bundle Place",
-     "favorites": 3670,
+     "favorites": 3817,
      "price": 30
     },
     {
-     "id": 95223134563362,
-     "name": "Doll lips",
-     "creator": "Bundle Place",
-     "favorites": 3607,
+     "id": 88062987849480,
+     "name": "Soft Natural Everyday Skin Color Lips Light Matte",
+     "creator": "Style Stars UGC",
+     "favorites": 3783,
      "price": 30
     },
     {
      "id": 79896756826929,
      "name": "Doll lips",
      "creator": "Bundle Place",
-     "favorites": 3456,
+     "favorites": 3750,
+     "price": 30
+    },
+    {
+     "id": 95223134563362,
+     "name": "Doll lips",
+     "creator": "Bundle Place",
+     "favorites": 3695,
      "price": 30
     },
     {
      "id": 137185194404418,
      "name": "♾️ Black lip gloss",
      "creator": "Blue infinity studios",
-     "favorites": 3415,
+     "favorites": 3582,
      "price": 30
     },
     {
      "id": 134566867477122,
      "name": "♾️ Dark red lip gloss",
      "creator": "Blue infinity studios",
-     "favorites": 3180,
+     "favorites": 3416,
+     "price": 30
+    },
+    {
+     "id": 86563826495204,
+     "name": "Brown Smudged Lips",
+     "creator": "Face Up Collection",
+     "favorites": 3092,
      "price": 30
     },
     {
      "id": 108343566038945,
      "name": "Cherry Blossom Lips",
      "creator": "Superfacial",
-     "favorites": 2853,
-     "price": 30
-    },
-    {
-     "id": 109173349637862,
-     "name": "Vampire Queen Dark Lips Combo",
-     "creator": "fearFaerie",
-     "favorites": 2503,
+     "favorites": 3074,
      "price": 30
     },
     {
      "id": 80663541262608,
      "name": "Anime Pink Lips",
      "creator": "FACIN",
-     "favorites": 2474,
+     "favorites": 2671,
      "price": 30
     },
     {
-     "id": 138577748015277,
-     "name": "Butter Gloss Madeline NYX Cosmetics x MiracleDrop",
-     "creator": "NYX PROFESSIONAL MAKEUP",
-     "favorites": 1973,
+     "id": 109173349637862,
+     "name": "Vampire Queen Dark Lips Combo",
+     "creator": "fearFaerie",
+     "favorites": 2564,
      "price": 30
     }
    ]
@@ -342,194 +342,194 @@
  "top_creators": [
   [
    "fearFaerie",
-   67084
+   68907
   ],
   [
    "FACIN",
-   39157
+   49928
   ],
   [
    "frenchrxses",
-   36304
-  ],
-  [
-   "Superfacial",
-   24952
+   42034
   ],
   [
    "Style Stars UGC",
-   20974
+   32788
+  ],
+  [
+   "Superfacial",
+   27146
   ],
   [
    "Respawn Beauty",
-   20693
+   25470
   ],
   [
    "Too Accessible",
-   19977
-  ],
-  [
-   "Sweet dolls !",
-   14293
-  ],
-  [
-   "Bundle Outlet",
-   13077
-  ],
-  [
-   "WhoseTrade",
-   11671
-  ],
-  [
-   "makeup market",
-   11395
+   20284
   ],
   [
    "Bundle Place",
-   10733
+   17016
+  ],
+  [
+   "WhoseTrade",
+   16278
+  ],
+  [
+   "Sweet dolls !",
+   15311
+  ],
+  [
+   "makeup market",
+   11936
+  ],
+  [
+   "Bundle Outlet",
+   10935
   ]
  ],
  "price_counts": {
-  "30": 530,
+  "30": 485,
   "99": 1
  },
  "hot_words": [
   [
    "blush",
-   107215
-  ],
-  [
-   "face",
-   55850
-  ],
-  [
-   "scar",
-   55489
-  ],
-  [
-   "light",
-   51713
-  ],
-  [
-   "red",
-   50333
+   118154
   ],
   [
    "lips",
-   47072
+   74686
   ],
   [
-   "anime",
-   37476
+   "red",
+   60699
+  ],
+  [
+   "light",
+   55756
   ],
   [
    "lip",
-   34940
+   55399
   ],
   [
-   "eyeshadow",
-   31616
+   "face",
+   51398
+  ],
+  [
+   "scar",
+   45933
+  ],
+  [
+   "anime",
+   37000
   ],
   [
    "pink",
-   29350
-  ],
-  [
-   "kawaii",
-   27918
-  ],
-  [
-   "left",
-   23184
-  ],
-  [
-   "lipstick",
-   22181
-  ],
-  [
-   "shy",
-   19977
-  ],
-  [
-   "eye",
-   19936
-  ],
-  [
-   "eyeliner",
-   17318
-  ],
-  [
-   "natural",
-   16429
-  ],
-  [
-   "baddie",
-   15801
-  ],
-  [
-   "scars",
-   15314
-  ],
-  [
-   "girl",
-   15070
-  ],
-  [
-   "black",
-   15018
-  ],
-  [
-   "combo",
-   14678
-  ],
-  [
-   "kawai",
-   14293
-  ],
-  [
-   "teeth",
-   14112
-  ],
-  [
-   "glossy",
-   12621
-  ],
-  [
-   "overlined",
-   12291
-  ],
-  [
-   "halloween",
-   11919
+   35831
   ],
   [
    "freckles",
-   11917
+   32888
   ],
   [
-   "paint",
-   11841
+   "eyeshadow",
+   32650
   ],
   [
-   "splatter",
-   11605
+   "kawaii",
+   28435
+  ],
+  [
+   "lipstick",
+   22991
+  ],
+  [
+   "natural",
+   22611
+  ],
+  [
+   "left",
+   22590
+  ],
+  [
+   "gloss",
+   20848
+  ],
+  [
+   "shy",
+   20284
+  ],
+  [
+   "baddie",
+   19175
+  ],
+  [
+   "doll",
+   17616
+  ],
+  [
+   "brown",
+   17376
+  ],
+  [
+   "glossy",
+   16127
+  ],
+  [
+   "soft",
+   16093
+  ],
+  [
+   "cursed",
+   16090
+  ],
+  [
+   "eyeliner",
+   15733
+  ],
+  [
+   "girl",
+   15644
+  ],
+  [
+   "black",
+   15620
+  ],
+  [
+   "kawai",
+   15311
+  ],
+  [
+   "combo",
+   15157
+  ],
+  [
+   "markings",
+   14992
+  ],
+  [
+   "teeth",
+   14219
   ]
  ],
  "opportunity": [
   [
    "FaceMakeup",
-   2454.9,
-   92
+   2211.0,
+   114
   ],
   [
    "LipMakeup",
-   1191.7,
-   89
+   1042.8,
+   149
   ],
   [
    "EyeMakeup",
-   201.1,
-   350
+   305.5,
+   223
   ]
  ]
 }
