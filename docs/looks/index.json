@@ -1,5 +1,98 @@
 [
  {
+  "slug": "nine-tail-kitsune",
+  "name": "Nine Tail Kitsune",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-28T03:30:43Z",
+  "items": [
+   {
+    "name": "Nine Tail Kitsune Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_nine_tail_kitsune_Face01.png",
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
+   },
+   {
+    "name": "Nine Tail Kitsune Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_nine_tail_kitsune_Face02.png",
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "jade-dragon",
+  "name": "Jade Dragon",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-28T03:28:54Z",
+  "items": [
+   {
+    "name": "Jade Dragon Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_jade_dragon_Face01.png",
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
+   },
+   {
+    "name": "Jade Dragon Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_jade_dragon_Face02.png",
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
+  "slug": "abyss-kraken",
+  "name": "Abyss Kraken",
+  "template": "realistic",
+  "status": "pass",
+  "built_at": "2026-12-28T03:27:06Z",
+  "items": [
+   {
+    "name": "Abyss Kraken Right",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_abyss_kraken_Face01.png",
+    "status": "pass",
+    "decal": "TransferTexture_Face_01"
+   },
+   {
+    "name": "Abyss Kraken Left",
+    "region": "face",
+    "asset_type": "FaceMakeup",
+    "thumb": "thumb_abyss_kraken_Face02.png",
+    "status": "pass",
+    "decal": "TransferTexture_Face_02"
+   }
+  ],
+  "renders": [
+   "render_front.png",
+   "render_side.png",
+   "render_three_quarter.png"
+  ],
+  "glb": true
+ },
+ {
   "slug": "phoenix-wing",
   "name": "Phoenix Wing",
   "template": "realistic",
